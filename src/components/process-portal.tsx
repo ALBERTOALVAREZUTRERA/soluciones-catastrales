@@ -138,7 +138,12 @@ export function ProcessPortal() {
                 </div>
                 <div>
                   <h3 className="font-bold text-primary">Email Profesional</h3>
-                  <p className="text-muted-foreground break-all">alberto.alvarez.utrera@gmail.com</p>
+                  <a
+                    href="mailto:alberto@solucionescatastrales.app"
+                    className="text-muted-foreground hover:text-accent break-all"
+                  >
+                    alberto@solucionescatastrales.app
+                  </a>
                 </div>
               </div>
 

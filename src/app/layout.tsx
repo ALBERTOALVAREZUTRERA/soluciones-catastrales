@@ -69,7 +69,7 @@ export default function RootLayout({
                 url: SITE_URL,
                 image: absoluteUrl('/og-social.jpg'),
                 telephone: '+34665890608',
-                email: 'alberto.alvarez.utrera@gmail.com',
+                email: 'alberto@solucionescatastrales.app',
                 address: {
                   '@type': 'PostalAddress',
                   streetAddress: 'Calle Nueva, 5',

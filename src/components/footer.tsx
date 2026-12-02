@@ -86,9 +86,9 @@ export function Footer() {
                 <a href="tel:+34665890608" className="hover:text-accent">+34 665 890 608</a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-accent" />
-                <a href="mailto:alberto.alvarez.utrera@gmail.com" className="hover:text-accent text-[11px] sm:text-sm">
-                  alberto.alvarez.utrera@gmail.com
+                <Mail className="h-5 w-5 text-accent shrink-0" />
+                <a href="mailto:alberto@solucionescatastrales.app" className="hover:text-accent text-xs sm:text-sm break-all">
+                  alberto@solucionescatastrales.app
                 </a>
               </li>
               <li className="flex items-center gap-3">

@@ -215,7 +215,7 @@ export function createMailTransport() {
     30_000,
   );
   return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    host: process.env.SMTP_HOST || "smtp.ionos.es",
     port,
     secure: port === 465,
     auth: { user, pass },
