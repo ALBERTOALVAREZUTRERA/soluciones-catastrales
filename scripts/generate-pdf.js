@@ -95,7 +95,7 @@ function generateGuide() {
     doc.setFont("helvetica", "bold");
     doc.setTextColor(30, 58, 138);
     doc.text("Teléfono: 665 890 608", 105, y + 25, { align: "center" });
-    doc.text("Email: alberto.alvarez.utrera@gmail.com", 105, y + 35, { align: "center" });
+    doc.text("Email: alberto@solucionescatastrales.app", 105, y + 35, { align: "center" });
 
     // Save the PDF
     const outputDir = path.join(__dirname, "..", "public", "descargas");

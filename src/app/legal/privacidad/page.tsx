@@ -16,7 +16,7 @@ export default function Privacidad() {
             <section className="mb-8">
                 <h2 className="text-xl font-bold mb-4">1. Responsable del Tratamiento</h2>
                 <p>
-                    El responsable del tratamiento de sus datos personales es <strong>Alberto Álvarez Utrera</strong>, con domicilio profesional en Calle Nueva nº 5, Andújar (Jaén), y email alberto.alvarez.utrera@gmail.com.
+                    El responsable del tratamiento de sus datos personales es <strong>Alberto Álvarez Utrera</strong>, con domicilio profesional en Calle Nueva nº 5, Andújar (Jaén), y email alberto@solucionescatastrales.app.
                 </p>
             </section>
 
@@ -53,7 +53,7 @@ export default function Privacidad() {
                     <li>Solicitar la portabilidad de sus datos.</li>
                 </ul>
                 <p className="mt-4">
-                    Para ejercer estos derechos, puede enviar un correo electrónico a alberto.alvarez.utrera@gmail.com. Solo se solicitará documentación identificativa cuando sea necesaria para verificar la identidad del solicitante.
+                    Para ejercer estos derechos, puede enviar un correo electrónico a alberto@solucionescatastrales.app. Solo se solicitará documentación identificativa cuando sea necesaria para verificar la identidad del solicitante.
                 </p>
             </section>
 

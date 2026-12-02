@@ -24,7 +24,7 @@ export default function AvisoLegal() {
                     <li><strong>Actividad Profesional:</strong> Ingeniero Técnico - Especialista en Catastro</li>
                     <li><strong>Colegio profesional:</strong> {LEGAL_IDENTITY.professionalBody}</li>
                     <li><strong>Número de colegiado:</strong> {LEGAL_IDENTITY.registrationNumber}</li>
-                    <li><strong>Email de contacto:</strong> alberto.alvarez.utrera@gmail.com</li>
+                    <li><strong>Email de contacto:</strong> alberto@solucionescatastrales.app</li>
                 </ul>
             </section>
 
