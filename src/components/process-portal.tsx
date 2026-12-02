@@ -15,6 +15,10 @@ import {
   HoneypotField,
   PrivacyConsent,
 } from "@/components/shared/privacy-consent";
+import {
+  GOOGLE_BUSINESS_MAPS_URL,
+  GOOGLE_BUSINESS_REVIEW_URL,
+} from "@/lib/site-config";
 
 export function ProcessPortal() {
   const { toast } = useToast();
@@ -145,6 +149,24 @@ export function ProcessPortal() {
                 <div>
                   <h3 className="font-bold text-primary">Oficina de Ingeniería</h3>
                   <p className="text-muted-foreground">Calle Nueva nº 5, Andújar (Jaén)</p>
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                    <a
+                      href={GOOGLE_BUSINESS_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary font-semibold hover:text-accent underline decoration-accent/40"
+                    >
+                      Ver en Google Maps
+                    </a>
+                    <a
+                      href={GOOGLE_BUSINESS_REVIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent font-semibold hover:underline"
+                    >
+                      Valorar en Google
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

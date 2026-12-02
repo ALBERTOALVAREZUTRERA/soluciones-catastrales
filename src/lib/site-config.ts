@@ -9,6 +9,14 @@ export const SITE_URL = (
 export const SITE_NAME = "Soluciones Catastrales y Registrales";
 export const SOCIAL_IMAGE_PATH = "/og-social.jpg";
 
+export const GOOGLE_BUSINESS_MAPS_URL =
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
+  "https://www.google.com/maps?cid=16908638816648134393";
+
+export const GOOGLE_BUSINESS_REVIEW_URL =
+  process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ||
+  "https://g.page/r/Cfl-sf1qjafqEBM/review";
+
 export function absoluteUrl(path = "/") {
   return new URL(path, `${SITE_URL}/`).toString();
 }

@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Landmark, Mail, Phone, MapPin } from "lucide-react";
+import { Landmark, Mail, Phone, MapPin, Star } from "lucide-react";
 import { useState, useEffect } from "react";
+import {
+  GOOGLE_BUSINESS_MAPS_URL,
+  GOOGLE_BUSINESS_REVIEW_URL,
+} from "@/lib/site-config";
 
 export function Footer() {
   const [year, setYear] = useState<number | null>(null);
@@ -68,7 +72,14 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-gray-300">
               <li className="flex items-center gap-3">
                 <MapPin className="h-5 w-5 text-accent" />
-                Calle Nueva nº 5, Andújar (Jaén)
+                <a
+                  href={GOOGLE_BUSINESS_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-accent"
+                >
+                  Calle Nueva nº 5, Andújar (Jaén)
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-accent" />
@@ -78,6 +89,17 @@ export function Footer() {
                 <Mail className="h-5 w-5 text-accent" />
                 <a href="mailto:alberto.alvarez.utrera@gmail.com" className="hover:text-accent text-[11px] sm:text-sm">
                   alberto.alvarez.utrera@gmail.com
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Star className="h-5 w-5 text-accent shrink-0" />
+                <a
+                  href={GOOGLE_BUSINESS_REVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-accent font-medium text-accent/90 underline decoration-accent/30"
+                >
+                  Dejar reseña en Google
                 </a>
               </li>
             </ul>

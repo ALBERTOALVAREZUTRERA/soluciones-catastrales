@@ -5,6 +5,7 @@ import { ServicesSection } from "@/components/services-section";
 import { ProcessPortal } from "@/components/process-portal";
 import { CatastroTimeWrapper } from "@/components/catastro-time-wrapper";
 import { TechnicalFaq } from "@/components/technical-faq";
+import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { HistoricalCartography } from "@/components/historical-cartography";
 import { TopographyQuiz } from "@/components/topography-quiz";
 import { LeadMagnet } from "@/components/lead-magnet";
@@ -196,6 +197,7 @@ export default function Home() {
       <TopographyQuiz />
       <LeadMagnet />
       <TechnicalFaq />
+      <GoogleReviewsSection />
       <ProcessPortal />
       <Footer />
       <WhatsAppButton />

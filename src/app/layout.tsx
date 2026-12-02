@@ -10,6 +10,7 @@ import { JsonLd } from '@/components/json-ld';
 import {
   absoluteUrl,
   createPageMetadata,
+  GOOGLE_BUSINESS_MAPS_URL,
   SITE_NAME,
   SITE_URL,
 } from '@/lib/site-config';
@@ -74,8 +75,37 @@ export default function RootLayout({
                   streetAddress: 'Calle Nueva, 5',
                   addressLocality: 'Andújar',
                   addressRegion: 'Jaén',
+                  postalCode: '23740',
                   addressCountry: 'ES',
                 },
+                hasMap: GOOGLE_BUSINESS_MAPS_URL,
+                sameAs: [GOOGLE_BUSINESS_MAPS_URL],
+                openingHoursSpecification: [
+                  {
+                    '@type': 'OpeningHoursSpecification',
+                    dayOfWeek: [
+                      'Monday',
+                      'Tuesday',
+                      'Wednesday',
+                      'Thursday',
+                      'Friday',
+                    ],
+                    opens: '09:00',
+                    closes: '14:00',
+                  },
+                  {
+                    '@type': 'OpeningHoursSpecification',
+                    dayOfWeek: [
+                      'Monday',
+                      'Tuesday',
+                      'Wednesday',
+                      'Thursday',
+                      'Friday',
+                    ],
+                    opens: '17:00',
+                    closes: '20:00',
+                  },
+                ],
                 areaServed: [
                   { '@type': 'AdministrativeArea', name: 'Jaén' },
                   { '@type': 'AdministrativeArea', name: 'Andalucía' },
