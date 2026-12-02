@@ -3,6 +3,8 @@ import { describe, test } from "node:test";
 
 import nextConfig from "../../next.config";
 import {
+  GOOGLE_BUSINESS_MAPS_URL,
+  GOOGLE_BUSINESS_REVIEW_URL,
   SOCIAL_IMAGE_PATH,
   SITE_NAME,
   SITE_URL,
@@ -47,6 +49,17 @@ describe("metadatos SEO", () => {
       "Open Graph debe incluir una imagen descrita",
     );
     assert.equal(firstImage.url, absoluteUrl(SOCIAL_IMAGE_PATH));
+  });
+
+  test("expone las URL verificadas de Google Business Profile", () => {
+    assert.equal(
+      GOOGLE_BUSINESS_MAPS_URL,
+      "https://www.google.com/maps?cid=16908638816648134393",
+    );
+    assert.equal(
+      GOOGLE_BUSINESS_REVIEW_URL,
+      "https://g.page/r/Cfl-sf1qjafqEBM/review",
+    );
   });
 });
 

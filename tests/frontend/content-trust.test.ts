@@ -54,4 +54,20 @@ describe("contenido comercial verificable", () => {
     assert.match(whatsapp, /aria-label="Consultar por WhatsApp"/);
     assert.match(whatsapp, /rel="noopener noreferrer"/);
   });
+
+  test("la sección de opiniones de Google enlaza al perfil verificado sin inventar reseñas", () => {
+    const home = readSource("src/app/page.tsx");
+    const layout = readSource("src/app/layout.tsx");
+    const footer = readSource("src/components/footer.tsx");
+    const googleReviews = readSource("src/components/google-reviews-section.tsx");
+
+    assert.match(home, /<GoogleReviewsSection\s*\/>/);
+    assert.match(layout, /hasMap:\s*GOOGLE_BUSINESS_MAPS_URL/);
+    assert.match(layout, /sameAs:\s*\[GOOGLE_BUSINESS_MAPS_URL\]/);
+    assert.match(footer, /href=\{GOOGLE_BUSINESS_REVIEW_URL\}/);
+    assert.match(googleReviews, /href=\{GOOGLE_BUSINESS_REVIEW_URL\}/);
+    assert.match(googleReviews, /href=\{GOOGLE_BUSINESS_MAPS_URL\}/);
+    assert.match(googleReviews, /rel="noopener noreferrer"/);
+    assert.doesNotMatch(layout, /aggregateRating/i);
+  });
 });
