@@ -43,7 +43,7 @@ describe("contenido comercial verificable", () => {
       footer,
       /href="mailto:alberto@solucionescatastrales\.app"/,
     );
-    assert.doesNotMatch(footer, /gmail\.com/i);
+    assert.equal(footer.includes("alberto.alvarez.utrera"), false);
     assert.match(footer, /Calle Nueva nº 5, Andújar \(Jaén\)/);
     assert.doesNotMatch(footer, /href="#"/);
   });
