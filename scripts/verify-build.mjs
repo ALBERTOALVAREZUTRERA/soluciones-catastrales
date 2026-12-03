@@ -25,6 +25,10 @@ const routes = new Map([
     "herramientas/conversor-edificio.html",
     "/herramientas/conversor-edificio",
   ],
+  [
+    "herramientas/conversor-medidas-agrarias.html",
+    "/herramientas/conversor-medidas-agrarias",
+  ],
   ["herramientas/visor-catastral.html", "/herramientas/visor-catastral"],
 ]);
 

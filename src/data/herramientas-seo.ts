@@ -3,7 +3,8 @@ export type ToolSeoKey =
   | "gml-edificio"
   | "calculadora"
   | "calculadora-rustica"
-  | "visor";
+  | "visor"
+  | "medidas-agrarias";
 
 export interface ToolSeoFaq {
   question: string;
@@ -312,6 +313,67 @@ export const HERRAMIENTAS_SEO: Record<ToolSeoKey, ToolSeoContent> = {
         question: "¿Funciona este visor para parcelas rústicas y urbanas de cualquier provincia?",
         answer:
           "Sí. La conexión WMS consulta en tiempo real la base cartográfica continua de la Dirección General del Catastro en todo el territorio de régimen común.",
+      },
+    ],
+  },
+  "medidas-agrarias": {
+    key: "medidas-agrarias",
+    breadcrumbName: "Conversor de Cuerdas, Fanegas y Celemines a m²",
+    heading: "Equivalencia oficial de cuerdas, fanegas, celemines, aranzadas y marjales en metros cuadrados",
+    resumenTecnico:
+      "En escrituras antiguas, particiones de herencia y notas simples de fincas rústicas de Jaén, Córdoba, Granada, Sevilla y el resto de España es muy habitual que la cabida figure expresada en medidas tradicionales anteriores a la implantación del Sistema Métrico Decimal (Ley de 19 de julio de 1849). Esta calculadora aplica las tablas oficiales aprobadas por la Real Orden de 9 de diciembre de 1852 (Gaceta de Madrid) para transformar medidas simples o compuestas (cuerdas o fanegas, celemines y cuartillos) a metros cuadrados, hectáreas, áreas y centiáreas, y compararlas con la superficie actual del Catastro.",
+    pasosTitulo: "Cómo traducir la cabida de una escritura antigua",
+    pasos: [
+      "Seleccione la unidad tradicional que menciona literalmente su título o nota simple: por ejemplo, cuerda o fanega de Jaén (6.262,78 m²), fanega de Marco Real (6.439,56 m²), aranzada o marjal.",
+      "Introduzca el número de unidades principales y, si la escritura detalla fracciones tradicionales, añada los celemines (de 0 a 11) y cuartillos (de 0 a 3).",
+      "Si conoce los metros cuadrados que le atribuye hoy la Sede Electrónica del Catastro, escríbalos en el comparador opcional para calcular la desviación porcentual y ver qué procedimiento hipotecario corresponde.",
+      "Descargue la hoja resumen en PDF o compártala por WhatsApp; antes de firmar en notaría o inscribir en el Registro, recuerde que solo una medición topográfica en campo acredita la cabida real.",
+    ],
+    casosTitulo: "Cuándo necesita pasar de medidas antiguas a medición georreferenciada",
+    casos: [
+      "Adjudicaciones de herencia y divisiones de olivares o tierras de labor cuyas escrituras datan del siglo XIX o mediados del siglo XX.",
+      "Compraventas rústicas en las que el comprador, el banco o la notaría exigen expresar la superficie real en metros cuadrados y coordinarla con Catastro.",
+      "Rectificaciones de cabida en el Registro de la Propiedad cuando la conversión teórica difiere más de un 5 % o de un 10 % respecto a la parcela real.",
+      "Segregaciones, agrupaciones o deslindes donde es obligatorio aportar archivo GML INSPIRE georreferenciado en ETRS89.",
+    ],
+    enlacesServicios: [
+      { label: "Medición de fincas rústicas y olivar con GNSS", href: "/servicios/medicion-de-fincas" },
+      { label: "Certificado técnico de superficie", href: "/servicios/certificado-de-superficie" },
+      { label: "Representación Gráfica Alternativa y GML", href: "/servicios/representacion-grafica-alternativa" },
+      { label: "Segregación y división de fincas", href: "/servicios/segregacion-de-fincas" },
+    ],
+    enlacesGuias: [
+      { label: "Diferencia de metros entre escritura, Catastro y realidad", href: "/guias/diferencia-metros-escritura-catastro-registro" },
+      { label: "Mi vecino aparece dentro de mi finca u olivar en Catastro", href: "/guias/vecino-mueve-linde-catastro-olivar-finca" },
+    ],
+    enlacesLocales: [
+      { label: "IBI rústico en Andújar", href: "/ibi/andujar" },
+      { label: "IBI rústico en Jaén", href: "/ibi/jaen" },
+      { label: "IBI rústico en Úbeda", href: "/ibi/ubeda" },
+      { label: "IBI rústico en Linares", href: "/ibi/linares" },
+      { label: "IBI rústico en Martos", href: "/ibi/martos" },
+      { label: "IBI rústico en Alcalá la Real", href: "/ibi/alcala-la-real" },
+    ],
+    faqs: [
+      {
+        question: "¿Cuántos metros cuadrados tiene una cuerda de tierra en Jaén?",
+        answer:
+          "Según la tabla oficial de equivalencias de la Real Orden de 9 de diciembre de 1852 para la provincia de Jaén, una fanega o cuerda superficial equivale a 6.262,78 m² (0,6263 hectáreas), dividida en 12 celemines de 521,90 m² cada uno. En algunas comarcas de campiña o protocolos redactados bajo patrón castellano también se empleó la fanega de Marco Real de 6.439,56 m², por lo que siempre conviene comprobar la realidad física sobre el terreno.",
+      },
+      {
+        question: "¿Cuántos celemines y cuartillos tiene una fanega o cuerda?",
+        answer:
+          "En el sistema agrario tradicional castellano y andaluz, 1 fanega (o cuerda) se divide en 12 celemines, y cada celemín se divide a su vez en 4 cuartillos; por tanto, una fanega completa comprende 48 cuartillos.",
+      },
+      {
+        question: "¿Por qué al convertir las cuerdas de la escritura no coinciden los metros con Catastro?",
+        answer:
+          "Las mediciones antiguas se realizaban con cuerdas o pasos sobre terreno quebrado, redondeando linderos o aplicando marcos locales propios de cada término municipal. Por eso la conversión matemática solo orienta sobre la magnitud histórica: la superficie verdadera únicamente se determina midiendo los linderos reales con equipos topográficos GNSS.",
+      },
+      {
+        question: "¿Basta esta conversión matemática para actualizar los metros en el Registro de la Propiedad?",
+        answer:
+          "Cuando se solicita inscribir la superficie actual o rectificar excesos y defectos de cabida relevantes (especialmente por encima del 10 %), el Registro exige certificación catastral coincidente o Representación Gráfica Alternativa en formato GML firmada por técnico competente conforme a los artículos 9, 199 y 201 de la Ley Hipotecaria.",
       },
     ],
   },

@@ -2,6 +2,7 @@ import {
     AlignmentType,
     BorderStyle,
     Document,
+    ExternalHyperlink,
     Footer,
     Header,
     HeadingLevel,
@@ -21,6 +22,7 @@ import {
     WidthType,
 } from "docx";
 import { saveAs } from "file-saver";
+import { notifyFreeToolSuccess } from "./free-tool-feedback";
 
 import {
     formatReportNumber,
@@ -338,7 +340,23 @@ export function createValuationDocx(data: ReportData): Document {
                                 spacing: { before: 0, after: 0 },
                                 children: [
                                     new TextRun({
-                                        text: "Estimación informativa · Página ",
+                                        text: "Soluciones Catastrales · Tel. 665 890 608 · ",
+                                        size: 17,
+                                        color: COLORS.muted,
+                                    }),
+                                    new ExternalHyperlink({
+                                        link: "https://www.solucionescatastrales.app",
+                                        children: [
+                                            new TextRun({
+                                                text: "www.solucionescatastrales.app",
+                                                size: 17,
+                                                color: COLORS.heading,
+                                                underline: {},
+                                            }),
+                                        ],
+                                    }),
+                                    new TextRun({
+                                        text: " · Página ",
                                         size: 17,
                                         color: COLORS.muted,
                                     }),
@@ -428,4 +446,5 @@ export async function createValuationDocxBlob(data: ReportData): Promise<Blob> {
 export async function generateWordReport(data: ReportData): Promise<void> {
     const blob = await createValuationDocxBlob(data);
     saveAs(blob, `Valoracion_${safeReportFilename(data.referenciaCatastral)}.docx`);
+    notifyFreeToolSuccess("Informe de valoración catastral Word");
 }

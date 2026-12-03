@@ -24,6 +24,7 @@ describe("accesibilidad estructural", () => {
       "src/app/herramientas/calculadora-rustica/page.tsx",
       "src/app/herramientas/conversor-edificio/page.tsx",
       "src/app/herramientas/conversor-gml/page.tsx",
+      "src/app/herramientas/conversor-medidas-agrarias/page.tsx",
       "src/app/herramientas/visor-catastral/page.tsx",
       "src/app/legal/aviso-legal/page.tsx",
       "src/app/legal/cookies/page.tsx",

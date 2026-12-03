@@ -2,6 +2,7 @@ import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { GmlFeature } from "./gml-utils";
 import { buildCoordinateExport } from "./coordinate-export";
+import { notifyFreeToolSuccess } from "./free-tool-feedback";
 import {
     type ReportData,
     safeReportFilename,
@@ -10,12 +11,38 @@ import {
 
 export type { ReportData } from "./valuation-report";
 
+const CORPORATE_URL = "https://www.solucionescatastrales.app";
+
 // Extender tipos para jsPDF con autotable
 interface jsPDFWithAutoTable extends jsPDF {
     autoTable: (options: any) => jsPDF;
     lastAutoTable: {
         finalY: number;
     };
+}
+
+function drawCorporatePdfFooter(doc: jsPDF, page: number, pageCount: number, subtitle: string) {
+    doc.setPage(page);
+    doc.setDrawColor(203, 213, 225);
+    doc.line(15, 277, 195, 277);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8);
+    doc.setTextColor(30, 41, 59);
+    doc.text(
+        "Soluciones Catastrales y Registrales · Ing. Alberto Álvarez Utrera · Tel. 665 890 608",
+        105,
+        282,
+        { align: "center" },
+    );
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(37, 99, 235);
+    const linkLabel = "www.solucionescatastrales.app";
+    const fullLine = `${subtitle} · ${linkLabel} · Página ${page} de ${pageCount}`;
+    doc.text(fullLine, 105, 287, { align: "center" });
+    doc.link(55, 283, 100, 6, { url: CORPORATE_URL });
 }
 
 export function createTechnicalReportPdf(features: GmlFeature[], crs: string): jsPDFWithAutoTable {
@@ -127,17 +154,7 @@ export function createTechnicalReportPdf(features: GmlFeature[], crs: string): j
 
     const pageCount = doc.getNumberOfPages();
     for (let page = 1; page <= pageCount; page += 1) {
-        doc.setPage(page);
-        doc.setDrawColor(203, 213, 225);
-        doc.line(15, 280, 195, 280);
-        doc.setFontSize(8);
-        doc.setTextColor(100);
-        doc.text(
-            `Página ${page} de ${pageCount} - Generado en solucionescatastrales.app`,
-            105,
-            286,
-            { align: "center" },
-        );
+        drawCorporatePdfFooter(doc, page, pageCount, "Herramientas GML y topografía");
     }
     return doc;
 }
@@ -154,6 +171,7 @@ export async function generateTechnicalReport(features: GmlFeature[], crs: strin
         : `Informe_Coordenadas_Multiple.pdf`;
 
     doc.save(fileName);
+    notifyFreeToolSuccess("Informe técnico de coordenadas PDF");
 }
 
 export const createValuationPdf = (data: ReportData): jsPDFWithAutoTable => {
@@ -237,13 +255,33 @@ export const createValuationPdf = (data: ReportData): jsPDFWithAutoTable => {
         }
     });
 
-    doc.setFontSize(8);
-    doc.setTextColor(100);
-    doc.text("Estimación informativa - Requiere comprobación profesional", pageWidth / 2, 286, { align: "center" });
+    const afterTableY = (doc.lastAutoTable?.finalY ?? 185) + 12;
+    doc.setFillColor(248, 250, 252);
+    doc.setDrawColor(203, 213, 225);
+    doc.roundedRect(14, afterTableY, pageWidth - 28, 22, 2, 2, "FD");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.5);
+    doc.setTextColor(30, 41, 59);
+    doc.text("¿Detecta exceso de metros, linderos desplazados o un recibo de IBI inflado?", 18, afterTableY + 8);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(37, 99, 235);
+    doc.text(
+        "Revisión técnica en www.solucionescatastrales.app · Tel. / WhatsApp 665 890 608 (Andújar, Jaén).",
+        18,
+        afterTableY + 15,
+    );
+    doc.link(18, afterTableY + 11, pageWidth - 36, 7, { url: CORPORATE_URL });
+
+    const pageCount = doc.getNumberOfPages();
+    for (let page = 1; page <= pageCount; page += 1) {
+        drawCorporatePdfFooter(doc, page, pageCount, "Estimación orientativa de valoración catastral");
+    }
     return doc;
 };
 
 export const generatePDFReport = (data: ReportData) => {
     const doc = createValuationPdf(data);
     doc.save(`Valoracion_${safeReportFilename(data.referenciaCatastral)}.pdf`);
+    notifyFreeToolSuccess("Informe de valoración catastral PDF");
 };

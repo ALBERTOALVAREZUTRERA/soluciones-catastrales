@@ -6,6 +6,7 @@ import {
   AnalyticsScripts,
   CookieConsentBanner,
 } from '@/components/cookie-consent';
+import { PostDownloadReviewDialog } from '@/components/shared/post-download-review-dialog';
 import { JsonLd } from '@/components/json-ld';
 import {
   absoluteUrl,
@@ -158,6 +159,7 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
         {children}
+        <PostDownloadReviewDialog />
         <AnalyticsScripts />
         <FacebookPixel />
         <CookieConsentBanner />

@@ -4,6 +4,12 @@ import { describe, test } from "node:test";
 import sitemap from "../../src/app/sitemap";
 import { GUIAS, getGuia } from "../../src/data/guias";
 import { HERRAMIENTAS_SEO } from "../../src/data/herramientas-seo";
+import {
+  UNIDADES_AGRARIAS,
+  convertMetricToTraditional,
+  convertTraditionalToMetric,
+  evaluateDiscrepancyWithCatastro,
+} from "../../src/data/medidas-agrarias";
 import { SERVICIOS, getServicio } from "../../src/data/servicios";
 import { IBI_MUNICIPIOS, getIbiMunicipio } from "../../src/lib/ibi-municipios";
 import { absoluteUrl, toolJsonLd } from "../../src/lib/site-config";
@@ -39,9 +45,9 @@ describe("guías prácticas SEO", () => {
 });
 
 describe("contenido SEO en herramientas", () => {
-  test("las 5 herramientas tienen FAQs, pasos y enlaces internos verificados", () => {
+  test("las 6 herramientas tienen FAQs, pasos y enlaces internos verificados", () => {
     const entries = Object.values(HERRAMIENTAS_SEO);
-    assert.equal(entries.length, 5);
+    assert.equal(entries.length, 6);
 
     for (const item of entries) {
       assert.ok(item.pasos.length >= 4, item.key);
@@ -87,6 +93,7 @@ describe("cobertura completa del sitemap", () => {
     const urls = new Set(entries.map((entry: { url: string }) => entry.url));
 
     assert.ok(urls.has(absoluteUrl("/guias")));
+    assert.ok(urls.has(absoluteUrl("/herramientas/conversor-medidas-agrarias")));
     for (const guia of GUIAS) {
       assert.ok(urls.has(absoluteUrl(`/guias/${guia.slug}`)), guia.slug);
     }
@@ -99,5 +106,37 @@ describe("cobertura completa del sitemap", () => {
     for (const entry of entries) {
       assert.ok(entry.lastModified instanceof Date, `Falta lastModified en ${entry.url}`);
     }
+  });
+});
+
+describe("conversor de medidas agrarias antiguas", () => {
+  test("convierte cuerdas, celemines y cuartillos de Jaén con precisión oficial", () => {
+    assert.ok(UNIDADES_AGRARIAS.length >= 10);
+    // 1 cuerda + 6 celemines = 1,5 cuerdas de Jaén (6262,78 * 1,5 = 9394,17 m²)
+    const res = convertTraditionalToMetric("cuerda-jaen", 1, 6, 0);
+    assert.ok(Math.abs(res.metrosCuadrados - 9394.17) < 0.01);
+    assert.equal(res.haEnteras, 0);
+    assert.equal(res.areas, 93);
+    assert.ok(Math.abs(res.centiareas - 94.17) < 0.01);
+
+    const inverse = convertMetricToTraditional(9394.17, "cuerda-jaen");
+    assert.equal(inverse.unidadesEnteras, 1);
+    assert.equal(inverse.celeminesEnteros, 6);
+    assert.ok(inverse.cuartillosDecimal < 0.01);
+  });
+
+  test("clasifica la discrepancia frente a Catastro según tramos hipotecarios", () => {
+    assert.equal(
+      evaluateDiscrepancyWithCatastro(10_000, 10_400)?.tramoHipotecario,
+      "hasta-5",
+    );
+    assert.equal(
+      evaluateDiscrepancyWithCatastro(10_000, 10_800)?.tramoHipotecario,
+      "entre-5-y-10",
+    );
+    assert.equal(
+      evaluateDiscrepancyWithCatastro(10_000, 11_500)?.tramoHipotecario,
+      "superior-10",
+    );
   });
 });

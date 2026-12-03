@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Upload, Home, Download, Loader2, FileCode, CheckCircle2, Map as MapIcon, Zap, Sparkles, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { notifyFreeToolSuccess } from "@/lib/free-tool-feedback";
 import { analyzeWithBackend, generateBuildingGMLWithBackend } from "@/lib/backend-api";
 import type { GmlFeature } from "@/lib/gml-utils";
 
@@ -98,6 +99,7 @@ export function BuildingConverter() {
             URL.revokeObjectURL(url);
 
             toast({ title: "GML Generado", description: "El archivo GML de edificio ha sido descargado." });
+            notifyFreeToolSuccess("Conversor GML de edificio");
         } catch (error) {
             toast({
                 title: "Error",
@@ -287,6 +289,7 @@ export function BuildingConverter() {
                                         document.body.removeChild(a);
                                         URL.revokeObjectURL(url);
                                         toast({ title: "KMZ Generado", description: "Visto previa en Google Earth lista." });
+                                        notifyFreeToolSuccess("Conversor GML de edificio");
                                     } catch (error) {
                                         toast({ title: "Error", description: "No se pudo generar el KMZ", variant: "destructive" });
                                     }

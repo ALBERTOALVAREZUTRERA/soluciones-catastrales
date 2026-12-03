@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { notifyFreeToolSuccess } from '@/lib/free-tool-feedback';
 import {
     buildCoordinateExport,
     createCoordinatesCsv,
@@ -31,6 +32,7 @@ export function CoordinatesTable({ features, coordinateSystem = "UTM 30N (EPSG:2
         link.click();
         link.remove();
         globalThis.setTimeout(() => URL.revokeObjectURL(url), 0);
+        notifyFreeToolSuccess('Tabla de coordenadas UTM');
     };
 
     const exportToCSV = () => {
