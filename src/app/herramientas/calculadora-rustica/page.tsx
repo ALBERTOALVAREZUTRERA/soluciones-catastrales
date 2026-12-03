@@ -1,5 +1,8 @@
 import React from 'react'
 import { RusticCalculator } from '@/components/tools/rustic-calculator'
+import { ToolSeoSection } from '@/components/shared/tool-seo-section'
+import { LeadMagnet } from '@/components/shared/lead-magnet'
+import { CrossSelling } from '@/components/shared/cross-selling'
 import { Toaster } from '@/components/ui/toaster'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
@@ -20,6 +23,13 @@ export default function CalculadoraRusticaPage() {
                 </div>
 
                 <RusticCalculator />
+
+                <div className="max-w-5xl mx-auto space-y-8">
+                    <ToolSeoSection toolKey="calculadora-rustica" />
+                    <LeadMagnet />
+                    <CrossSelling currentTool="calculadora-rustica" />
+                </div>
+
                 <Toaster />
                 </div>
             </main>

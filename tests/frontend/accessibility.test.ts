@@ -14,6 +14,10 @@ describe("accesibilidad estructural", () => {
     const pages = [
       "src/app/page.tsx",
       "src/app/servicios/page.tsx",
+      "src/app/servicios/[slug]/page.tsx",
+      "src/app/guias/page.tsx",
+      "src/app/guias/[slug]/page.tsx",
+      "src/app/ibi/[municipio]/page.tsx",
       "src/app/tramites-catastrales/page.tsx",
       "src/app/tramites-registrales/page.tsx",
       "src/app/herramientas/calculadora/page.tsx",

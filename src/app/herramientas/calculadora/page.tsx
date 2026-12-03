@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ToolHeader } from "@/components/shared/tool-header";
+import { ToolSeoSection } from "@/components/shared/tool-seo-section";
 import { LeadMagnet } from "@/components/shared/lead-magnet";
 import { CrossSelling } from "@/components/shared/cross-selling";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
@@ -749,6 +750,7 @@ export default function CalculadoraPage() {
                             <p className="text-slate-500 text-sm">La estimación aplica criterios del RD 1020/1993 con los parámetros que introduzcas; confirma los módulos y coeficientes en la ponencia de valores aplicable.</p>
                         </div>
                     </div>
+                    <ToolSeoSection toolKey="calculadora" />
                     {/* CROSS-SELLING / ENLACES TÉCNICOS */}
                     <CrossSelling currentTool="calculadora" />
                 </div>

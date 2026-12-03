@@ -36,10 +36,11 @@ const navigationGroups = {
     ]
   },
   procedures: {
-    label: "Trámites",
+    label: "Trámites y Guías",
     items: [
-      { name: "Trámites Registrales", href: "/tramites-registrales" },
+      { name: "Guías Prácticas", href: "/guias" },
       { name: "Trámites Catastrales", href: "/tramites-catastrales" },
+      { name: "Trámites Registrales", href: "/tramites-registrales" },
     ]
   },
   map: { name: "Mapa Interactivo", href: "/herramientas/visor-catastral" }
