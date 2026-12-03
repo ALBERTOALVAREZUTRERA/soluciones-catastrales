@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { Calculator, Search, Home, Building2, Map as MapIcon, Landmark, Info, ChevronRight, CalculatorIcon, FileText, FileDown } from "lucide-react";
+import { Calculator, Search, Home, Building2, Map as MapIcon, Landmark, Info, ChevronRight, CalculatorIcon, FileText, FileDown, Share2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -708,7 +708,19 @@ export default function CalculadoraPage() {
                                     </div>
                                 </div>
 
-                                <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-end border-t pt-6 border-slate-200">
+                                <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-8 justify-end border-t pt-6 border-slate-200">
+                                    <Button asChild variant="outline" className="flex items-center gap-2 border-[#25D366] text-[#128C7E] hover:bg-[#25D366]/10">
+                                        <a
+                                            href={`https://wa.me/?text=${encodeURIComponent(
+                                                `Estimación orientativa de Valor Catastral en ${formData.municipio}: ${Number(result.valor_catastral_total).toLocaleString("es-ES")} € (cuota aprox. IBI: ${Number(result.cuota_ibi_anual).toLocaleString("es-ES")} €). Compruébalo gratis en https://www.solucionescatastrales.app/herramientas/calculadora`,
+                                            )}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <Share2 className="h-4 w-4" />
+                                            Compartir cálculo por WhatsApp
+                                        </a>
+                                    </Button>
                                     <Button onClick={handleExportPDF} variant="outline" className="flex items-center gap-2 border-primary text-primary hover:bg-primary/5">
                                         <FileText className="h-4 w-4" />
                                         Exportar Informe (PDF)

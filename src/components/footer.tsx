@@ -61,6 +61,7 @@ export function Footer() {
               <li><Link href="/herramientas/conversor-edificio" className="hover:text-accent">Conversor GML de edificio (ICUC)</Link></li>
               <li><Link href="/herramientas/calculadora" className="hover:text-accent">Calculadora de IBI urbano</Link></li>
               <li><Link href="/herramientas/calculadora-rustica" className="hover:text-accent">Calculadora de IBI rústico y olivar</Link></li>
+              <li><Link href="/herramientas/conversor-medidas-agrarias" className="hover:text-accent">Conversor de cuerdas y fanegas a m²</Link></li>
               <li><Link href="/herramientas/visor-catastral" className="hover:text-accent">Visor cartográfico catastral</Link></li>
               <li><Link href="/ibi" className="hover:text-accent">Tipos de IBI por municipio en Jaén</Link></li>
               <li><Link href="/tramites-catastrales" className="hover:text-accent">Trámites catastrales</Link></li>

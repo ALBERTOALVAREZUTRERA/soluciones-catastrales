@@ -155,6 +155,11 @@ export const GUIAS: readonly Guia[] = [
     ],
     herramientas: [
       {
+        nombre: "Conversor de cuerdas, fanegas y celemines a m²",
+        href: "/herramientas/conversor-medidas-agrarias",
+        descripcion: "Traduzca medidas antiguas de su escritura a metros cuadrados y compárelas con Catastro.",
+      },
+      {
         nombre: "Visor cartográfico catastral",
         href: "/herramientas/visor-catastral",
         descripcion: "Localice su parcela sobre ortofoto oficial y consulte su referencia catastral.",

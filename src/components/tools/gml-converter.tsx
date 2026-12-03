@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Upload, FileCode, Download, Loader2, AlertCircle, CheckCircle2, Map as MapIcon, Zap, Sparkles, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { notifyFreeToolSuccess } from "@/lib/free-tool-feedback";
 
 import type { GmlFeature, TopologyIssue } from "@/lib/gml-utils";
 
@@ -138,6 +139,7 @@ export function GmlConverter() {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        notifyFreeToolSuccess("Generador GML de parcela");
     };
 
     return (
@@ -364,6 +366,7 @@ export function GmlConverter() {
                                             title: "Descargas de archivos individuales iniciadas",
                                             description: "Es posible que el navegador te pida permiso para descargar varios archivos."
                                         });
+                                        notifyFreeToolSuccess("Generador GML de parcela");
                                     }}
                                 >
                                     <Download className="h-5 w-5" />
@@ -392,6 +395,7 @@ export function GmlConverter() {
                                     document.body.removeChild(a);
                                     URL.revokeObjectURL(url);
                                     toast({ title: "Descarga iniciada", description: "El archivo GML se ha guardado en tu equipo." });
+                                    notifyFreeToolSuccess("Generador GML de parcela");
                                 }}
                             >
                                 <Download className="h-5 w-5" />
@@ -436,6 +440,7 @@ export function GmlConverter() {
                                             title: "KML Generado",
                                             description: "Archivo guardado. Ábrelo en Google Earth."
                                         });
+                                        notifyFreeToolSuccess("Conversor GML y KML de parcela");
                                     } catch (error) {
                                         toast({
                                             title: "Error al generar KML",
@@ -480,6 +485,7 @@ export function GmlConverter() {
                                             title: "KMZ Generado",
                                             description: "Archivo comprimido listo para Google Earth."
                                         });
+                                        notifyFreeToolSuccess("Conversor GML y KMZ de parcela");
                                     } catch (error) {
                                         toast({
                                             title: "Error al generar KMZ",
@@ -518,6 +524,7 @@ export function GmlConverter() {
                                         document.body.removeChild(a);
                                         URL.revokeObjectURL(url);
                                         toast({ title: "DXF Generado", description: "Archivo listo para AutoCAD." });
+                                        notifyFreeToolSuccess("Conversor GML y DXF de parcela");
                                     } catch (error) {
                                         toast({ title: "Error al generar DXF", description: error instanceof Error ? error.message : "No se pudo generar el DXF", variant: "destructive" });
                                     }
@@ -552,6 +559,7 @@ export function GmlConverter() {
                                         document.body.removeChild(a);
                                         URL.revokeObjectURL(url);
                                         toast({ title: "Shapefile Generado", description: "Archivo ZIP listo para QGIS/GIS." });
+                                        notifyFreeToolSuccess("Conversor GML y Shapefile de parcela");
                                     } catch (error) {
                                         toast({ title: "Error al generar Shapefile", description: error instanceof Error ? error.message : "No se pudo generar el Shapefile", variant: "destructive" });
                                     }

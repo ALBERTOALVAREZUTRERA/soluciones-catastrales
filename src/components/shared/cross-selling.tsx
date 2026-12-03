@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { whatsappUrl } from "@/components/shared/whatsapp-fallback";
 import type { ToolSeoKey } from "@/data/herramientas-seo";
-import { Calculator, Map as MapIcon, Building2, Trees, MapPin } from "lucide-react";
+import { Calculator, Map as MapIcon, Building2, Trees, MapPin, Scale } from "lucide-react";
 
 interface CrossSellingProps {
     currentTool: ToolSeoKey;
@@ -25,6 +25,12 @@ const OTHER_TOOLS: ReadonlyArray<{
         label: "Calculadora Rústica y Olivar",
         href: "/herramientas/calculadora-rustica",
         Icon: Trees,
+    },
+    {
+        key: "medidas-agrarias",
+        label: "Cuerdas y Fanegas a m²",
+        href: "/herramientas/conversor-medidas-agrarias",
+        Icon: Scale,
     },
     {
         key: "gml-parcela",
