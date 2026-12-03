@@ -146,6 +146,22 @@ export default async function ServicioPage({ params }: Props) {
           <li><Link href="/servicios" className="font-semibold underline">Ver todos los servicios</Link>.</li>
         </ul>
 
+        <h2 className={h2}>Herramientas gratuitas y guías prácticas</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+          <li>
+            <Link href="/herramientas/conversor-gml" className="underline">Generador GML de parcela</Link> y{" "}
+            <Link href="/herramientas/conversor-edificio" className="underline">conversor GML de edificio (ICUC)</Link>.
+          </li>
+          <li>
+            <Link href="/herramientas/calculadora" className="underline">Calculadora de valor catastral urbano</Link>,{" "}
+            <Link href="/herramientas/calculadora-rustica" className="underline">calculadora rústica</Link> y{" "}
+            <Link href="/herramientas/visor-catastral" className="underline">visor cartográfico oficial</Link>.
+          </li>
+          <li>
+            <Link href="/guias" className="font-semibold underline">Guías paso a paso sobre discrepancias catastrales, lindes e IBI</Link>.
+          </li>
+        </ul>
+
         <p className="mt-10 text-sm text-slate-600">
           Información de carácter general. El alcance, el procedimiento y la viabilidad
           de cada trabajo dependen del inmueble y de la normativa aplicable, y se

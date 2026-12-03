@@ -1,11 +1,16 @@
 import { Metadata } from 'next';
 import { JsonLd } from '@/components/json-ld';
+import { HERRAMIENTAS_SEO } from '@/data/herramientas-seo';
 import { createPageMetadata, toolJsonLd } from '@/lib/site-config';
 
+const seo = HERRAMIENTAS_SEO['calculadora-rustica'];
+
 const tool = {
-    title: 'Calculadora de valor catastral e IBI rústico en Jaén',
-    description: 'Obtén una estimación orientativa del valor catastral y el IBI de fincas rústicas en Jaén a partir de tipos evaluatorios y parámetros técnicos.',
+    title: 'Calculadora de valor catastral e IBI rústico (olivar y fincas)',
+    description: 'Obtén una estimación orientativa del valor catastral y la cuota de IBI de fincas rústicas, olivar y construcciones agrarias en Jaén y Andalucía.',
     path: '/herramientas/calculadora-rustica',
+    breadcrumbName: seo.breadcrumbName,
+    faqs: seo.faqs,
 };
 
 export const metadata: Metadata = createPageMetadata(tool);

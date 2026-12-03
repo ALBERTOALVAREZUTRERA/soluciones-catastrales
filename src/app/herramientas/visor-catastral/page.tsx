@@ -3,6 +3,7 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ToolHeader } from "@/components/shared/tool-header";
+import { ToolSeoSection } from "@/components/shared/tool-seo-section";
 import { LeadMagnet } from "@/components/shared/lead-magnet";
 import { CrossSelling } from "@/components/shared/cross-selling";
 import { Toaster } from "@/components/ui/toaster";
@@ -43,6 +44,7 @@ export default function VisorCatastralPage() {
                         </div>
                     </section>
 
+                    <ToolSeoSection toolKey="visor" />
                     <LeadMagnet />
                     <CrossSelling currentTool="visor" />
 

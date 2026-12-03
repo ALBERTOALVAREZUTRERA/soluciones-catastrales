@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { GmlConverter } from "@/components/tools/gml-converter";
 import { Toaster } from "@/components/ui/toaster";
 import { ToolHeader } from "@/components/shared/tool-header";
+import { ToolSeoSection } from "@/components/shared/tool-seo-section";
 import { LeadMagnet } from "@/components/shared/lead-magnet";
 import { CrossSelling } from "@/components/shared/cross-selling";
 import { Map as MapIcon } from "lucide-react";
@@ -26,6 +27,7 @@ export default function GmlConverterPage() {
                         <GmlConverter />
                     </div>
 
+                    <ToolSeoSection toolKey="gml-parcela" />
                     <LeadMagnet />
                     <CrossSelling currentTool="gml-parcela" />
                 </div>

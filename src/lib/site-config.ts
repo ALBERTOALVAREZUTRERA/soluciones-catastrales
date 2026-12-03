@@ -79,19 +79,72 @@ export function createPageMetadata({
   };
 }
 
-/** Datos estructurados de una herramienta gratuita (schema.org WebApplication). */
-export function toolJsonLd({ title, description, path }: PageMetadataOptions) {
-  return {
-    "@context": "https://schema.org",
+type ToolJsonLdOptions = PageMetadataOptions & {
+  breadcrumbName?: string;
+  faqs?: readonly { question: string; answer: string }[];
+};
+
+/** Datos estructurados de una herramienta gratuita (schema.org WebApplication + BreadcrumbList + FAQPage). */
+export function toolJsonLd({
+  title,
+  description,
+  path,
+  breadcrumbName,
+  faqs,
+}: ToolJsonLdOptions) {
+  const url = absoluteUrl(path);
+  const webApp = {
     "@type": "WebApplication",
     name: title,
     description,
-    url: absoluteUrl(path),
+    url,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     inLanguage: "es-ES",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
     provider: { "@id": `${SITE_URL}/#business` },
+  };
+
+  if (!faqs?.length && !breadcrumbName) {
+    return {
+      "@context": "https://schema.org",
+      ...webApp,
+    };
+  }
+
+  const graph: Record<string, unknown>[] = [
+    webApp,
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl("/") },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: breadcrumbName || title,
+          item: url,
+        },
+      ],
+    },
+  ];
+
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
   };
 }

@@ -38,31 +38,35 @@ export function Footer() {
           {/* Links */}
           <div>
             <h2 className="text-lg font-bold mb-6 font-headline">Servicios</h2>
-            <ul className="space-y-4 text-sm text-gray-300">
+            <ul className="space-y-3.5 text-sm text-gray-300">
               <li><Link href="/servicios/levantamiento-topografico" className="hover:text-accent">Levantamientos y planos georreferenciados</Link></li>
+              <li><Link href="/servicios/medicion-de-fincas" className="hover:text-accent">Medición de fincas y deslindes</Link></li>
               <li><Link href="/servicios/representacion-grafica-alternativa" className="hover:text-accent">Representación gráfica alternativa e ICUC</Link></li>
               <li><Link href="/servicios/subsanacion-discrepancias-catastrales" className="hover:text-accent">Subsanación de discrepancias catastrales</Link></li>
+              <li><Link href="/servicios/revision-valor-catastral-ibi" className="hover:text-accent">Revisión de valor catastral e IBI</Link></li>
               <li><Link href="/servicios/nota-simple-registro-propiedad" className="hover:text-accent">Nota simple del Registro</Link></li>
               <li><Link href="/servicios/proyecto-caseta-aperos-nave-agraria" className="hover:text-accent">Proyectos de casetas y naves agrarias</Link></li>
               <li><Link href="/servicios/valoracion-agraria" className="hover:text-accent">Valoraciones agrarias y periciales</Link></li>
               <li><Link href="/servicios/segregacion-de-fincas" className="hover:text-accent">Segregaciones, servidumbres y caminos</Link></li>
-              <li><Link href="/herramientas/conversor-gml" className="hover:text-accent">Archivos GML de parcela</Link></li>
-              <li><Link href="/herramientas/conversor-edificio" className="hover:text-accent">GML de construcción</Link></li>
-              <li><Link href="/tramites-catastrales" className="hover:text-accent">Trámites catastrales</Link></li>
-              <li><Link href="/tramites-registrales" className="hover:text-accent">Trámites registrales</Link></li>
+              <li><Link href="/servicios" className="font-semibold text-accent/90 underline decoration-accent/30 hover:text-accent">Ver los 22 servicios técnicos</Link></li>
             </ul>
           </div>
 
           {/* Resources */}
           <div>
-            <h2 className="text-lg font-bold mb-6 font-headline">Recursos</h2>
-            <ul className="space-y-4 text-sm text-gray-300">
-              <li><a href="https://www.sedecatastro.gob.es/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Sede Electrónica Catastro</a></li>
-              <li><a href="https://www1.sedecatastro.gob.es/Cartografia/mapa.aspx?historica=SI" target="_blank" rel="noopener noreferrer" className="hover:text-accent underline decoration-accent/30 font-semibold text-accent/90">Visor Cartografía Histórica</a></li>
+            <h2 className="text-lg font-bold mb-6 font-headline">Recursos y Herramientas</h2>
+            <ul className="space-y-3.5 text-sm text-gray-300">
+              <li><Link href="/guias" className="font-semibold text-accent/90 underline decoration-accent/30 hover:text-accent">Guías prácticas de Catastro e IBI</Link></li>
+              <li><Link href="/herramientas/conversor-gml" className="hover:text-accent">Conversor GML de parcela</Link></li>
+              <li><Link href="/herramientas/conversor-edificio" className="hover:text-accent">Conversor GML de edificio (ICUC)</Link></li>
+              <li><Link href="/herramientas/calculadora" className="hover:text-accent">Calculadora de IBI urbano</Link></li>
+              <li><Link href="/herramientas/calculadora-rustica" className="hover:text-accent">Calculadora de IBI rústico y olivar</Link></li>
+              <li><Link href="/herramientas/visor-catastral" className="hover:text-accent">Visor cartográfico catastral</Link></li>
+              <li><Link href="/ibi" className="hover:text-accent">Tipos de IBI por municipio en Jaén</Link></li>
+              <li><Link href="/tramites-catastrales" className="hover:text-accent">Trámites catastrales</Link></li>
+              <li><Link href="/tramites-registrales" className="hover:text-accent">Trámites registrales</Link></li>
               <li><a href="/descargas/guia-supervivencia-catastral.pdf" download className="hover:text-accent">Guía catastral en PDF</a></li>
-              <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-7046" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Ley 13/2015 en el BOE</a></li>
-              <li><Link href="/ibi" className="hover:text-accent">Tipos de IBI por municipio</Link></li>
-              <li><Link href="/#preguntas-frecuentes" className="hover:text-accent">Preguntas frecuentes</Link></li>
+              <li><a href="https://www1.sedecatastro.gob.es/Cartografia/mapa.aspx?historica=SI" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Visor Cartografía Histórica</a></li>
             </ul>
           </div>
 
@@ -106,7 +110,28 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 mt-8 text-center text-sm text-gray-400">
+        <div className="border-t border-white/10 pt-6 pb-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-gray-300">
+          <span className="font-semibold text-accent">IBI y topografía en Jaén:</span>
+          <Link href="/ibi/andujar" className="hover:text-accent hover:underline">Andújar</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi/jaen" className="hover:text-accent hover:underline">Jaén</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi/linares" className="hover:text-accent hover:underline">Linares</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi/ubeda" className="hover:text-accent hover:underline">Úbeda</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi/martos" className="hover:text-accent hover:underline">Martos</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi/alcala-la-real" className="hover:text-accent hover:underline">Alcalá la Real</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi/bailen" className="hover:text-accent hover:underline">Bailén</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi/baeza" className="hover:text-accent hover:underline">Baeza</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/ibi" className="font-semibold text-accent/90 underline decoration-accent/30 hover:text-accent">Los 97 municipios</Link>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 mt-6 text-center text-sm text-gray-400">
           <p>© {year || "..."} SOLUCIONES CATASTRALES. Todos los derechos reservados. Alberto Álvarez - Ingeniero Técnico.</p>
           <p className="mt-2 text-[10px] opacity-40 italic tracking-wider uppercase">
             Plataforma técnica diseñada y desarrollada por Alberto Álvarez Utrera

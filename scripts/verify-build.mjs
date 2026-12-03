@@ -8,6 +8,11 @@ const siteUrl = "https://www.solucionescatastrales.app";
 const routes = new Map([
   ["index.html", "/"],
   ["servicios.html", "/servicios"],
+  ["servicios/subsanacion-discrepancias-catastrales.html", "/servicios/subsanacion-discrepancias-catastrales"],
+  ["guias.html", "/guias"],
+  ["guias/catastro-mas-metros-reales-bajar-ibi.html", "/guias/catastro-mas-metros-reales-bajar-ibi"],
+  ["ibi.html", "/ibi"],
+  ["ibi/andujar.html", "/ibi/andujar"],
   ["tramites-catastrales.html", "/tramites-catastrales"],
   ["tramites-registrales.html", "/tramites-registrales"],
   ["herramientas/calculadora.html", "/herramientas/calculadora"],

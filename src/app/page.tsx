@@ -12,11 +12,13 @@ import { LeadMagnet } from "@/components/lead-magnet";
 import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { Toaster } from "@/components/ui/toaster";
+import { GUIAS } from "@/data/guias";
 import Link from "next/link";
 import {
   Scale,
   Landmark,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Calculator,
   Map,
@@ -196,6 +198,57 @@ export default function Home() {
 
       <TopographyQuiz />
       <LeadMagnet />
+
+      {/* Guías prácticas orientadas a dudas reales de propietarios */}
+      <section className="py-20 bg-slate-50 border-t border-slate-200/80">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+              <BookOpen className="h-4 w-4 text-accent" aria-hidden="true" />
+              Guías técnicas paso a paso
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary mb-4">
+              Soluciones a los problemas más habituales con Catastro, lindes e IBI
+            </h2>
+            <p className="text-slate-600 text-base md:text-lg">
+              Explicaciones claras sobre exceso de metros en el recibo del IBI, diferencias entre escritura y Catastro, invasión de linderos en olivar y validación de archivos GML.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+            {GUIAS.map((guia) => (
+              <Link
+                key={guia.slug}
+                href={`/guias/${guia.slug}`}
+                className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-accent hover:shadow-md flex flex-col"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+                  Lectura · {guia.tiempoLectura}
+                </span>
+                <h3 className="mt-2 font-headline text-lg font-bold text-primary group-hover:text-accent transition-colors">
+                  {guia.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 flex-1">
+                  {guia.description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:gap-2.5 transition-all">
+                  Leer guía completa <ArrowRight className="h-4 w-4 text-accent" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/guias"
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary/90"
+            >
+              Ver todas las guías prácticas
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <TechnicalFaq />
       <GoogleReviewsSection />
       <ProcessPortal />

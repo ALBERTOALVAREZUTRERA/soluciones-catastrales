@@ -205,13 +205,17 @@ export default async function IbiMunicipioPage({ params }: Props) {
             <Link href="/herramientas/calculadora-rustica" className="underline">calculadora rústica</Link> para estimar su caso.
           </li>
           <li>
-            <Link href="/servicios" className="underline">Levantamientos topográficos y archivos GML</Link> para segregaciones, obra nueva y rectificación de cabida.
+            <Link href="/servicios/revision-valor-catastral-ibi" className="underline">Revisión de valor catastral e IBI</Link> y{" "}
+            <Link href="/servicios/subsanacion-discrepancias-catastrales" className="underline">subsanación de discrepancias catastrales</Link> en {item.name}.
           </li>
           <li>
-            <Link href="/tramites-catastrales" className="underline">Trámites catastrales</Link>: subsanación de discrepancias, cambio de titularidad y declaración de alteraciones.
+            <Link href="/servicios/levantamiento-topografico" className="underline">Levantamientos topográficos</Link>,{" "}
+            <Link href="/servicios/medicion-de-fincas" className="underline">medición de fincas</Link> y{" "}
+            <Link href="/servicios/gml-parcela-catastral" className="underline">archivos GML</Link> para segregaciones, obra nueva y rectificación de cabida.
           </li>
           <li>
-            <Link href="/tramites-registrales" className="underline">Coordinación con el Registro de la Propiedad</Link> conforme a la Ley 13/2015.
+            <Link href="/guias/revisar-valor-catastral-recibo-ibi-jaen" className="underline">Guía práctica para comprobar el valor catastral del recibo de IBI</Link> y{" "}
+            <Link href="/tramites-registrales" className="underline">coordinación con el Registro de la Propiedad</Link> conforme a la Ley 13/2015.
           </li>
         </ul>
 
