@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 
 export function WhatsAppButton() {
   return (
-    <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end gap-2 group">
+    <div className="pointer-events-none fixed bottom-8 right-8 z-50 flex flex-col items-end gap-2 group">
       <div className="bg-white text-primary px-4 py-2 rounded-lg shadow-xl text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity mb-2 pointer-events-none border">
         ¿Dudas sobre linderos? <span className="text-accent">Consúltanos</span>
       </div>
       <Button
         size="icon"
-        className="h-16 w-16 rounded-full bg-[#25D366] hover:bg-[#128C7E] shadow-2xl transition-transform hover:scale-110 active:scale-95"
+        className="pointer-events-auto h-16 w-16 rounded-full bg-[#25D366] hover:bg-[#128C7E] shadow-2xl transition-transform hover:scale-110 active:scale-95"
         asChild
       >
         <a
