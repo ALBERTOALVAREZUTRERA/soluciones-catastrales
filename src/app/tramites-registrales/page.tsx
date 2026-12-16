@@ -269,7 +269,7 @@ export default function TramitesRegistralesPage() {
 
                                 {/* Pasos */}
                                 <div className="w-full md:w-3/5">
-                                    <div className={`rounded-2xl border-2 ${colors.border} bg-white shadow-xl p-8`}>
+                                    <div className={`rounded-2xl border-2 ${colors.border} bg-white shadow-xl p-4 sm:p-8`}>
                                         <h3 className="font-bold text-slate-800 text-lg mb-6 flex items-center gap-2">
                                             <span className={`w-2 h-6 rounded-full ${colors.bg.replace("-50", "-500")}`} />
                                             Proceso paso a paso
@@ -285,7 +285,7 @@ export default function TramitesRegistralesPage() {
                                             ))}
                                         </ol>
                                         <div className="mt-8 pt-6 border-t border-slate-100">
-                                            <Button className="w-full gap-2 font-bold" asChild>
+                                            <Button className="h-auto min-h-11 w-full whitespace-normal gap-2 py-3 text-center font-bold" asChild>
                                                 <Link href="#contacto">
                                                     Solicitar información sobre {tramite.titulo}
                                                     <ArrowRight className="h-4 w-4" />
@@ -316,7 +316,7 @@ export default function TramitesRegistralesPage() {
                         y los honorarios sin compromiso.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-bold px-8 gap-2" asChild>
+                        <Button size="lg" className="h-auto min-h-11 whitespace-normal py-3 bg-accent hover:bg-accent/90 text-white font-bold px-8 gap-2" asChild>
                             <a
                                 href="https://wa.me/34665890608?text=Hola,%20necesito%20información%20sobre%20un%20trámite%20registral"
                                 target="_blank"
@@ -326,7 +326,7 @@ export default function TramitesRegistralesPage() {
                                 <ArrowRight className="h-5 w-5" />
                             </a>
                         </Button>
-                        <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 font-bold px-8" asChild>
+                        <Button size="lg" variant="outline" className="h-auto min-h-11 whitespace-normal py-3 border-white/30 text-white hover:bg-white/10 font-bold px-8" asChild>
                             <Link href="/servicios">
                                 Ver todos los Servicios
                             </Link>

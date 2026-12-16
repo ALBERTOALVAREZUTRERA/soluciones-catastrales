@@ -132,12 +132,12 @@ export function TechnicalFaq() {
             </AccordionItem>
           </Accordion>
 
-          <div className="mt-12 bg-slate-50 border-2 border-slate-200 rounded-2xl p-8 text-center flex flex-col items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+          <div className="mt-12 bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-8 text-center flex flex-col items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
             <h3 className="font-bold text-secondary text-2xl font-headline">¿Se encuentra en alguna de estas situaciones?</h3>
             <p className="text-base text-muted-foreground max-w-2xl">
               Realizamos un <strong>estudio previo de su expediente catastral y registral</strong> sin compromiso para darle la viabilidad técnica y un presupuesto cerrado.
             </p>
-            <Button className="mt-4 bg-accent hover:bg-accent/90 hover:scale-105 transition-all duration-300 text-white font-bold rounded-full px-8 py-6 text-lg shadow-lg flex items-center gap-3" asChild>
+            <Button className="mt-4 bg-accent hover:bg-accent/90 hover:scale-105 transition-all duration-300 text-white font-bold rounded-full h-auto min-h-12 max-w-full whitespace-normal px-4 py-3 text-center text-base leading-snug sm:px-8 sm:text-lg shadow-lg flex items-center gap-3" asChild>
               <a href="/#tramites">
                 <PhoneCall className="h-5 w-5" /> Solicitar orientación inicial
               </a>
