@@ -67,7 +67,7 @@ export function Navbar() {
   }, [isOpen]);
 
   return (
-    <nav aria-label="Navegación principal" className="sticky top-0 z-[60] w-full bg-primary text-primary-foreground shadow-md">
+    <nav aria-label="Navegación principal" className="relative [@media(min-height:481px)]:sticky top-0 z-[60] w-full bg-primary text-primary-foreground shadow-md">
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex h-20 items-center justify-between">
           <Link href="/" className="flex min-h-11 items-center gap-2 group" aria-label="Soluciones Catastrales y Registrales, inicio">
