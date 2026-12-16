@@ -82,29 +82,29 @@ export function Hero() {
   };
 
   return (
-    <section className="relative h-[85vh] min-h-[600px] w-full overflow-hidden flex items-center">
+    <section className="relative min-h-[max(600px,85vh)] pt-10 pb-24 w-full overflow-hidden flex items-center">
       <div className="hero-visual absolute inset-0 z-0" aria-hidden="true" />
 
       <div className="container relative z-10 mx-auto px-4 md:px-8">
         <div className="max-w-4xl animate-fade-in-up">
           <div className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-md border border-accent/30 text-accent-foreground px-4 py-2 rounded-full mb-8">
             <FileCode className="h-4 w-4" />
-            <span className="text-sm font-semibold tracking-wide uppercase">Ingenieros Técnicos Topógrafos</span>
+            <span className="text-xs sm:text-sm font-semibold tracking-wide uppercase">Ingenieros Técnicos Topógrafos</span>
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white font-headline leading-tight mb-6 drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]">
+          <h1 className="text-3xl min-[390px]:text-4xl md:text-5xl lg:text-7xl font-bold text-white font-headline leading-tight mb-6 drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]">
             Especialistas en Topografía y Soluciones Catastrales en <span className="text-accent underline decoration-accent/50 underline-offset-8">Jaén y Andalucía</span>
           </h1>
           <p className="text-lg md:text-2xl text-gray-200 mb-10 max-w-2xl leading-relaxed">
             Medimos la realidad física y preparamos la documentación técnica necesaria para corregir discrepancias entre Catastro, Registro y escritura.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="bg-accent text-white hover:bg-accent/90 text-lg h-14 px-10" asChild>
+            <Button size="lg" className="bg-accent text-white hover:bg-accent/90 text-base sm:text-lg min-h-14 h-auto whitespace-normal px-5 sm:px-10" asChild>
               <a href="#servicios">Ver soluciones técnicas</a>
             </Button>
 
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <Button size="lg" className="bg-white text-primary hover:bg-gray-100 hover:text-accent hover:scale-105 transition-all duration-300 text-lg h-14 px-10 border-none shadow-lg rounded-full">
+                <Button size="lg" className="bg-white text-primary hover:bg-gray-100 hover:text-accent hover:scale-105 transition-all duration-300 text-base sm:text-lg min-h-14 h-auto whitespace-normal px-5 sm:px-10 border-none shadow-lg rounded-full">
                   Consultar mi caso <MessageCircle className="ml-2 h-5 w-5" />
                 </Button>
               </DialogTrigger>
