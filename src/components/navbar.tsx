@@ -67,18 +67,18 @@ export function Navbar() {
   }, [isOpen]);
 
   return (
-    <nav aria-label="Navegación principal" className="relative [@media(min-height:481px)]:sticky top-0 z-[60] w-full bg-primary text-primary-foreground shadow-md">
+    <nav aria-label="Navegación principal" className="relative [@media(min-height:481px)]:sticky top-0 z-[60] has-[#menu-movil]:z-[110] w-full bg-primary text-primary-foreground shadow-md">
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex h-20 items-center justify-between">
           <Link href="/" className="flex min-h-11 items-center gap-2 group" aria-label="Soluciones Catastrales y Registrales, inicio">
             <Landmark aria-hidden="true" className="h-8 w-8 text-accent transition-transform group-hover:scale-110" />
-            <span className="text-lg md:text-xl font-bold tracking-tight font-headline uppercase leading-none">
-              SOLUCIONES <span className="text-green-300 block text-xs md:text-sm tracking-widest">CATASTRALES Y REGISTRALES</span>
+            <span className="text-base min-[360px]:text-lg md:text-xl font-bold tracking-tight font-headline uppercase leading-none">
+              SOLUCIONES <span className="text-green-300 block text-[10px] min-[360px]:text-xs md:text-sm tracking-widest">CATASTRALES Y REGISTRALES</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden xl:flex items-center gap-5 2xl:gap-8">
             {navigationGroups.main.map((link) => (
               <Link
                 key={link.name}
@@ -145,7 +145,7 @@ export function Navbar() {
           {/* Mobile Menu Button */}
           <button
             type="button"
-            className="md:hidden min-h-11 min-w-11 p-2 rounded-md hover:bg-white/10"
+            className="xl:hidden min-h-11 min-w-11 p-2 rounded-md hover:bg-white/10"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
             aria-expanded={isOpen}
@@ -158,7 +158,7 @@ export function Navbar() {
 
       {/* Mobile Nav */}
       {isOpen && (
-        <div id="menu-movil" className="md:hidden bg-primary-foreground text-primary border-b animate-in slide-in-from-top duration-300">
+        <div id="menu-movil" className="xl:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-primary-foreground text-primary border-b animate-in slide-in-from-top duration-300">
           <div className="flex flex-col space-y-4 p-6">
             {navigationGroups.main.map((link) => (
               <Link key={link.name} href={link.href} className="flex min-h-11 items-center text-lg font-semibold" aria-current={pathname === link.href ? "page" : undefined} onClick={() => setIsOpen(false)}>
