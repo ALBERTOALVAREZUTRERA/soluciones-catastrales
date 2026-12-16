@@ -73,7 +73,7 @@ export function CookieConsentBanner() {
       <button
         type="button"
         onClick={resetConsent}
-        className="fixed bottom-3 left-3 z-[100] rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-lg hover:bg-slate-50"
+        className="cookie-settings fixed bottom-3 left-3 z-[100] rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-lg hover:bg-slate-50"
         aria-label="Cambiar configuración de cookies"
       >
         Cookies

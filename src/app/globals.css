@@ -217,3 +217,36 @@
   background: rgba(0, 0, 0, 0.1);
   margin: 8px 0;
 }
+
+/* En pantallas bajas, el contacto y los ajustes quedan en el flujo del documento. */
+@media (max-width: 480px) and (max-height: 740px), (max-height: 480px) {
+  .contact-whatsapp {
+    position: static;
+    align-items: center;
+    padding: 1rem;
+    background: hsl(var(--primary));
+  }
+
+  .contact-whatsapp > div {
+    display: none;
+  }
+
+  .contact-whatsapp > a {
+    width: auto;
+    height: auto;
+    padding: 0.65rem 1rem;
+    background: #116b40;
+    color: white;
+    transform: none;
+  }
+
+  .contact-whatsapp > a > span {
+    display: inline;
+  }
+
+  .cookie-settings {
+    position: static;
+    display: block;
+    margin: 0.75rem auto;
+  }
+}
