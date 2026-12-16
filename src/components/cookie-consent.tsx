@@ -83,7 +83,7 @@ export function CookieConsentBanner() {
 
   return (
     <aside
-      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-3 font-sans shadow-xl md:p-4"
+      className="sticky bottom-3 z-[100] mx-auto my-3 w-[calc(100%-1.5rem)] max-w-3xl rounded-xl border border-slate-200 bg-white p-3 font-sans shadow-xl md:p-4"
       aria-label="Configuración de cookies"
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -97,7 +97,7 @@ export function CookieConsentBanner() {
             Más información
           </Link>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+        <div className="flex shrink-0 flex-col gap-2 min-[400px]:flex-row min-[400px]:justify-center">
           <Button
             type="button"
             variant="outline"

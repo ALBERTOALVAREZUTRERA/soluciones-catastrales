@@ -143,6 +143,18 @@ export function Footer() {
             <Link href="/legal/cookies" className="hover:text-accent hover:underline">Cookies</Link>
             <Link href="/legal/terminos" className="hover:text-accent hover:underline">Términos y Condiciones</Link>
           </div>
+          <a
+            href="https://www.google.com/preferences/favorites?q=solucionescatastrales.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto mt-6 flex min-h-12 w-fit max-w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-center text-sm font-bold leading-snug text-primary shadow-sm transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+          >
+            <Star aria-hidden="true" className="h-5 w-5 shrink-0 fill-current text-accent" />
+            <span>
+              Añádenos a tus favoritos en Google.
+              <span className="sr-only"> Se abre en una pestaña nueva.</span>
+            </span>
+          </a>
           <div className="mt-6 pt-6 border-t border-white/5 text-[9px] opacity-30 flex flex-col items-center gap-1">
             <p>SOFTWARE MAPA POR LEAFLET. ICONOS POR FONT AWESOME (CC BY 4.0).</p>
             <p>ACCESO A DATOS CATASTRALES VÍA SEDE ELECTRÓNICA DEL CATASTRO (WMS/WFS).</p>
