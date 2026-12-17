@@ -16,7 +16,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer id="contacto" className="bg-primary text-white pt-16 pb-8">
+    <footer id="contacto" className="bg-primary text-white pt-16 pb-8 [@media(max-height:480px)]:pb-1">
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
@@ -155,7 +155,7 @@ export function Footer() {
               <span className="sr-only"> Se abre en una pestaña nueva.</span>
             </span>
           </a>
-          <div className="mt-6 pt-6 border-t border-white/5 text-[9px] opacity-30 flex flex-col items-center gap-1">
+          <div className="mt-6 pt-6 [@media(max-height:480px)]:mt-2 [@media(max-height:480px)]:pt-2 border-t border-white/5 text-[9px] opacity-30 flex flex-col items-center gap-1">
             <p>SOFTWARE MAPA POR LEAFLET. ICONOS POR FONT AWESOME (CC BY 4.0).</p>
             <p>ACCESO A DATOS CATASTRALES VÍA SEDE ELECTRÓNICA DEL CATASTRO (WMS/WFS).</p>
           </div>
