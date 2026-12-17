@@ -500,7 +500,7 @@ class ProductionConfigurationTests(unittest.TestCase):
         environment["ADMITTED_ORIGINS"] = "https://www.solucionescatastrales.app"
 
         result = subprocess.run(
-            [sys.executable, "-c", "import main"],
+            [sys.executable, "-c", "import main; assert main.app.openapi_url is None"],
             cwd=BACKEND_DIR,
             env=environment,
             capture_output=True,
@@ -515,6 +515,21 @@ class ProductionConfigurationTests(unittest.TestCase):
 class ApiObservabilityTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app, raise_server_exceptions=False)
+
+    def test_web_access_policy(self):
+        origin = "https://www.solucionescatastrales.app"
+        response = self.client.options("/analyze", headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type,x-request-id",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["access-control-allow-origin"], origin)
+        self.assertNotIn("access-control-allow-credentials", response.headers)
+        self.assertNotIn("DELETE", response.headers["access-control-allow-methods"])
+        rejected = self.client.post("/analyze")
+        self.assertEqual(rejected.headers["Cache-Control"], "no-store")
+        self.assertEqual(rejected.headers["X-Content-Type-Options"], "nosniff")
 
     def test_preserves_valid_request_id_on_http_errors(self):
         response = self.client.post(

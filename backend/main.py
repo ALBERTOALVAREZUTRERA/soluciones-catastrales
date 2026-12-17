@@ -61,7 +61,9 @@ from core.catastro_client import (
 from core.catastro_cat import get_cat_enrichment
 
 # Crear app FastAPI
+app_env = os.getenv("APP_ENV", "development").strip().lower()
 app = FastAPI(
+    openapi_url=None if app_env == "production" else "/openapi.json",
     title="API Conversor Catastral DXF ↔ GML",
     description="API REST para procesamiento de archivos catastrales con mejoras topológicas",
     version="1.0.0"
@@ -257,6 +259,9 @@ async def observe_request(request: Request, call_next):
             )
 
         response.headers[REQUEST_ID_HEADER] = request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        if request.method == "POST":
+            response.headers["Cache-Control"] = "no-store"
         duration_ms = round((time.perf_counter() - started_at) * 1000, 2)
         _log_event(
             logging.INFO if response.status_code < 500 else logging.ERROR,
@@ -521,7 +526,6 @@ def _extract_utm_geometry(
     )
 
 # Configurar CORS de forma explícita en producción.
-app_env = os.getenv("APP_ENV", "development").strip().lower()
 default_origins = "http://localhost:9002,http://localhost:3000"
 admitted_origins_str = os.getenv("ADMITTED_ORIGINS", default_origins)
 allow_origins = [orig.strip() for orig in admitted_origins_str.split(",") if orig.strip() and orig.strip() != "*"]
@@ -538,9 +542,9 @@ for po in prod_origins:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allow_origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", REQUEST_ID_HEADER],
     expose_headers=[REQUEST_ID_HEADER],
 )
 

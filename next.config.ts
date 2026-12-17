@@ -28,6 +28,7 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   experimental: {
     // Evita saturar entornos de CI o equipos con muchos núcleos al exportar rutas.
     cpus: 2,

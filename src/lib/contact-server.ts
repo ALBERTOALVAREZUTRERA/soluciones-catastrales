@@ -83,9 +83,33 @@ export async function readLimitedJson(req: Request): Promise<unknown> {
     throw new ContactRequestError("La solicitud es demasiado grande.", 413);
   }
 
-  const rawBody = await req.text();
-  if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
-    throw new ContactRequestError("La solicitud es demasiado grande.", 413);
+  if (req.headers.get("sec-fetch-site") === "cross-site") {
+    throw new ContactRequestError("Origen no permitido.", 403);
+  }
+  const mime = req.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (mime !== "application/json") {
+    throw new ContactRequestError("Se requiere contenido JSON.", 415);
+  }
+
+  const reader = req.body?.getReader();
+  if (!reader) throw new ContactRequestError("Falta el contenido.", 400);
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let rawBody = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > MAX_REQUEST_BYTES) {
+        void reader.cancel().catch(() => undefined);
+        throw new ContactRequestError("La solicitud es demasiado grande.", 413);
+      }
+      rawBody += decoder.decode(value, { stream: true });
+    }
+    rawBody += decoder.decode();
+  } finally {
+    reader.releaseLock();
   }
 
   try {

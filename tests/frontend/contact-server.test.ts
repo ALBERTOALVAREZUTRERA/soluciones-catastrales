@@ -138,6 +138,7 @@ describe("protecciones del formulario", () => {
       readLimitedJson(
         new Request("https://example.test/api/contact", {
           method: "POST",
+          headers: { "content-type": "application/json" },
           body: "{contenido inválido",
         }),
       ),
@@ -207,4 +208,17 @@ describe("protecciones del formulario", () => {
       }
     }
   });
+});
+
+test("controla el tamaño real, el tipo y el origen de la solicitud", async () => {
+  const request = (body: string, type = "application/json", site = "same-origin") =>
+    new Request("https://example.test/api/contact", {
+      method: "POST",
+      headers: { "content-type": type, "sec-fetch-site": site },
+      body,
+    });
+  assert.deepEqual(await readLimitedJson(request("{}", "application/json; charset=utf-8")), {});
+  await assert.rejects(readLimitedJson(request("á".repeat(10000))), { status: 413 });
+  await assert.rejects(readLimitedJson(request("{}", "text/plain")), { status: 415 });
+  await assert.rejects(readLimitedJson(request("{}", "application/json", "cross-site")), { status: 403 });
 });
