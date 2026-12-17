@@ -15,6 +15,7 @@ export function apiJson<T>(
   init: ResponseInit = {},
 ) {
   const headers = new Headers(init.headers);
+  if (!headers.has("Cache-Control")) headers.set("Cache-Control", "no-store");
   headers.set(REQUEST_ID_HEADER, requestId);
   return NextResponse.json(body, { ...init, headers });
 }

@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   apiError,
+  apiJson,
   getRequestId,
   logApiError,
   REQUEST_ID_HEADER,
@@ -80,4 +81,10 @@ test("el log estructurado no incluye el mensaje potencialmente sensible", () => 
   assert.equal(logged.requestId, "contact-request-9876");
   assert.equal(logged.errorType, "Error");
   assert.doesNotMatch(calls[0], /persona@example\.com|secreto=1234/);
+});
+
+test("evita la caché por defecto y respeta las políticas explícitas", () => {
+  assert.equal(apiJson({}, "request-1").headers.get("Cache-Control"), "no-store");
+  const cached = apiJson({}, "request-2", { headers: { "Cache-Control": "public, max-age=60" } });
+  assert.equal(cached.headers.get("Cache-Control"), "public, max-age=60");
 });
