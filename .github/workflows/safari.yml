@@ -1,0 +1,62 @@
+name: Comprobar navegación y anchura en Safari.
+on:
+  push:
+    branches: [codex/safari-comprobacion]
+permissions: {}
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - name: Preparar el navegador del Mac temporal.
+        run: |
+          sudo safaridriver --enable
+          npm install --ignore-scripts --no-audit --no-fund selenium-webdriver@4.35.0
+      - name: Verificar las páginas públicas.
+        run: |
+          node <<'JS'
+          const {Builder, By}=require('selenium-webdriver');
+          const sites=[
+            ['https://www.solucionescatastrales.app',['/','/tramites-registrales','/guias','/ibi','/herramientas/calculadora','/servicios']],
+            ['https://licenciasandaluciaexpress.es',['/','/caza.html','/pesca.html','/blog/','/contacto.html','/licencia-caza-andalucia.html','/sea-fishing-licence-spain.html']]
+          ];
+          (async()=>{
+            const driver=await new Builder().forBrowser('safari').build();
+            let failed=0;
+            try {
+              await driver.manage().setTimeouts({pageLoad:45000,script:15000});
+              console.log('Safari', (await driver.getCapabilities()).get('browserVersion'));
+              for (const [site,paths] of sites) for(const path of paths){
+                try{
+                  await driver.get(site+path);
+                  await driver.executeAsyncScript('const done=arguments[0];document.fonts.ready.then(()=>done(true))');
+                  let checks=[];
+                  for (const width of [390,768,1024,1280,1440]){
+                    await driver.manage().window().setRect({x:0,y:30,width,height:800});
+                    const m=await driver.executeScript(function(){
+                      const d=document.documentElement;
+                      const links=[...document.querySelectorAll('a[href*="google.com/preferences/favorites"]')];
+                      const menu=document.querySelector('.lae-menu-toggle,button[aria-controls="menu-movil"]');
+                      const hidden=[...document.querySelectorAll('.lae-territory-body,.lae-footer-columns,header nav,.lae-mobile-contact')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1);
+                      return {w:d.clientWidth,over:d.scrollWidth-d.clientWidth,hidden:hidden.length,title:!!document.querySelector('h1'),fav:links.some(a=>a.href.endsWith(location.hostname.replace(/^www[.]/,''))&&a.offsetWidth>0),menu:!!menu&&menu.offsetWidth>0};
+                    });
+                    if(m.over||m.hidden||!m.title||!m.fav){failed++;console.log('Revisar',site,path,m)}
+                    checks.push(m.w);
+                    if(path==='/'&&width===768&&m.menu){
+                      let toggle=await driver.findElement(By.css('.lae-menu-toggle,button[aria-controls="menu-movil"]'));
+                      await toggle.click();
+                      await driver.wait(async()=>await toggle.getAttribute('aria-expanded')==='true',4500);
+                      const over=await driver.executeScript('return document.documentElement.scrollWidth-document.documentElement.clientWidth');
+                      await toggle.click();
+                      if(over)failed++;
+                      console.log('Menú',site,over);
+                    }
+                  }
+                  console.log('Anchos',site,path,checks.join(','));
+                } catch(e){console.log('Incidencia',site,path,e.message.slice(0,200));failed++}
+              }
+            } finally {await driver.quit()}
+            console.log('Incidencias',failed);
+            if(failed)process.exitCode=1;
+          })().catch(e=>{console.error(e.message.slice(0,450));process.exitCode=1});
+          JS
