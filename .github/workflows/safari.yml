@@ -5,7 +5,7 @@ on:
 permissions: {}
 jobs:
   safari:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 12
     steps:
       - name: Preparar el navegador del Mac temporal.
@@ -25,7 +25,7 @@ jobs:
             let failed=0;
             try {
               await driver.manage().setTimeouts({pageLoad:45000,script:15000});
-              console.log('Safari', (await driver.getCapabilities()).get('browserVersion'));
+              console.log('Safari macOS 26', (await driver.getCapabilities()).get('browserVersion'));
               for (const [site,paths] of sites) for(const path of paths){
                 try{
                   await driver.get(site+path);
