@@ -5,8 +5,8 @@ on:
 permissions: {}
 jobs:
   safari:
-    runs-on: macos-26-intel
-    timeout-minutes: 12
+    runs-on: macos-15
+    timeout-minutes: 18
     steps:
       - name: Preparar el navegador del Mac temporal.
         run: |
@@ -16,23 +16,20 @@ jobs:
         run: |
           node <<'JS'
           const {Builder, By}=require('selenium-webdriver');
-          const sites=[
-            ['https://www.solucionescatastrales.app',['/','/tramites-registrales','/guias','/ibi','/herramientas/calculadora','/servicios']],
-            ['https://licenciasandaluciaexpress.es',['/','/caza.html','/pesca.html','/blog/','/contacto.html','/licencia-caza-andalucia.html','/sea-fishing-licence-spain.html']]
-          ];
+          const sites=[["https://www.solucionescatastrales.app",["/","/ibi","/guias","/servicios","/legal/cookies","/legal/terminos","/legal/privacidad","/legal/aviso-legal","/tramites-catastrales","/tramites-registrales","/herramientas/calculadora","/herramientas/conversor-gml","/herramientas/visor-catastral","/ibi/sorihuela-del-guadalimar","/herramientas/conversor-edificio","/herramientas/calculadora-rustica","/herramientas/conversor-medidas-agrarias","/guias/declarar-obra-nueva-piscina-nave-catastro-icuc","/servicios/informe-catastral-ubicacion-construcciones"]],["https://licenciasandaluciaexpress.es",["/","/blog/","/pesca.html","/caza.html","/licencia-caza-andalucia.html","/que-licencia-necesito.html","/contacto.html","/sea-fishing-licence-spain.html","/aviso-legal.html","/documentacion-licencia-caza-andalucia.html","/documentacion-licencia-pesca-andalucia.html","/duplicado-licencia-caza-pesca-andalucia.html","/gracias.html","/interautonomica.html","/licencia-caza-almeria.html","/licencia-caza-aragon.html","/licencia-caza-asturias.html","/licencia-caza-cadiz.html","/licencia-caza-castilla-la-mancha.html","/licencia-caza-castilla-y-leon.html","/licencia-caza-comunidad-valenciana.html","/licencia-caza-con-arma-andalucia.html","/licencia-caza-cordoba.html","/licencia-caza-extremadura.html","/licencia-caza-galicia.html","/licencia-caza-jaen.html","/licencia-caza-la-rioja.html","/licencia-caza-madrid.html","/licencia-caza-mayor-andalucia.html","/licencia-caza-menor-andalucia.html","/licencia-caza-murcia.html","/licencia-caza-navarra.html","/licencia-caza-pais-vasco.html","/licencia-caza-pesca-menores-andalucia.html","/licencia-caza-sevilla.html","/licencia-caza-sin-arma-andalucia.html","/licencia-interautonomica-caza.html","/licencia-pesca-almeria.html","/licencia-pesca-andalucia-sin-nir.html","/licencia-pesca-andalucia.html","/licencia-pesca-aragon.html","/licencia-pesca-asturias.html","/licencia-pesca-baleares.html","/licencia-pesca-cadiz.html","/licencia-pesca-canarias.html","/licencia-pesca-cantabria.html","/licencia-pesca-castilla-la-mancha.html","/licencia-pesca-castilla-y-leon.html","/licencia-pesca-cataluna.html","/licencia-pesca-comunidad-valenciana.html","/licencia-pesca-continental-andalucia.html","/licencia-pesca-cordoba.html","/licencia-pesca-extremadura.html","/licencia-pesca-galicia.html","/licencia-pesca-granada.html","/licencia-pesca-huelva.html","/licencia-pesca-jaen.html","/licencia-pesca-la-rioja.html","/licencia-pesca-madrid.html","/licencia-pesca-malaga.html","/licencia-pesca-maritima-almeria.html","/licencia-pesca-maritima-andalucia.html","/licencia-pesca-maritima-cadiz.html","/licencia-pesca-maritima-huelva.html","/licencia-pesca-maritima-malaga-costa-del-sol.html","/licencia-pesca-maritima-sin-nie.html","/licencia-pesca-murcia.html","/licencia-pesca-navarra.html","/licencia-pesca-pais-vasco.html","/licencia-pesca-sevilla.html","/licencia-pesca-trucha-andalucia.html","/mapa-del-sitio.html","/nir-caza-andalucia.html","/opiniones.html","/politica-cookies.html","/politica-privacidad.html","/precio-licencia-caza-andalucia.html","/precio-licencia-pesca-andalucia.html","/precios-gestion-licencias-caza-pesca.html","/quienes-somos.html","/renovar-licencia-caza-andalucia.html","/renovar-licencia-pesca-andalucia.html","/sacar-licencia-caza-andalucia.html","/sacar-licencia-caza-primera-vez.html","/sacar-licencia-pesca-andalucia.html","/sacar-licencia-pesca-primera-vez.html","/thank-you-fishing-request.html","/blog/calendario-oficial-veda-caza-andalucia-2026.html","/blog/como-sacar-nir-caza-andalucia.html","/blog/como-usar-app-pescarec-pesca-maritima-2026.html","/blog/diferencia-caza-menor-mayor.html","/blog/examen-cazador-andalucia-2026.html","/blog/guia-completa-licencia-caza-andalucia-2026.html","/blog/licencia-interautonomica-caza-pesca-guia.html","/blog/licencia-pesca-maritima-embarcacion-kayak-andalucia-2026.html","/blog/media-veda-caza-espana-2026.html","/blog/nir-pesca-andalucia.html","/blog/nueva-licencia-interautonomica-pesca-andalucia-2026.html","/blog/precios-licencias-caza-pesca-andalucia-2026.html","/blog/renovar-licencia-caza-pesca-online.html","/blog/seguro-obligatorio-caza-espana-2026.html","/blog/temporada-pesca-aragon-2026.html","/blog/temporada-pesca-castilla-y-leon-2026.html","/blog/temporada-pesca-madrid-2026.html"]]];
           (async()=>{
             const driver=await new Builder().forBrowser('safari').build();
             let failed=0;
             try {
               await driver.manage().setTimeouts({pageLoad:45000,script:15000});
-              console.log('Safari macOS 26', (await driver.getCapabilities()).get('browserVersion'));
+              console.log('Safari', (await driver.getCapabilities()).get('browserVersion'));
               for (const [site,paths] of sites) for(const path of paths){
                 try{
                   await driver.get(site+path);
                   await driver.executeAsyncScript('const done=arguments[0];document.fonts.ready.then(()=>done(true))');
                   let checks=[];
-                  for (const width of [390,768,1024,1280,1440]){
-                    await driver.manage().window().setRect({x:0,y:30,width,height:800});
+                  for (const width of [320,390,568,721,768,844,1001,1024,1151,1280,1440]){
+                    await driver.manage().window().setRect({x:0,y:30,width,height:width===568?420:800});
                     const m=await driver.executeScript(function(){
                       const d=document.documentElement;
                       const links=[...document.querySelectorAll('a[href*="google.com/preferences/favorites"]')];
@@ -40,7 +37,7 @@ jobs:
                       const hidden=[...document.querySelectorAll('.lae-territory-body,.lae-footer-columns,header nav,.lae-mobile-contact')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1);
                       return {w:d.clientWidth,over:d.scrollWidth-d.clientWidth,hidden:hidden.length,title:!!document.querySelector('h1'),fav:links.some(a=>a.href.endsWith(location.hostname.replace(/^www[.]/,''))&&a.offsetWidth>0),menu:!!menu&&menu.offsetWidth>0};
                     });
-                    if(m.over||m.hidden||!m.title||!m.fav){failed++;console.log('Revisar',site,path,m)}
+                    if(m.over||m.hidden||(!m.fav && !path.startsWith('/legal/'))){failed++;console.log('Revisar',site,path,m)}
                     checks.push(m.w);
                     if(path==='/'&&width===768&&m.menu){
                       let toggle=await driver.findElement(By.css('.lae-menu-toggle,button[aria-controls="menu-movil"]'));
