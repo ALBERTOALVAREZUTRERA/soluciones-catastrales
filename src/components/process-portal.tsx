@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -25,6 +25,7 @@ export function ProcessPortal() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const confirmationRef = useRef<HTMLDivElement>(null);
   const [sendFailed, setSendFailed] = useState(false);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [website, setWebsite] = useState("");
@@ -35,6 +36,13 @@ export function ProcessPortal() {
     ref: "",
     message: ""
   });
+
+  // El aviso es más corto que el formulario: sin esto, la vista queda en el pie de página.
+  useEffect(() => {
+    if (!submitted) return;
+    confirmationRef.current?.scrollIntoView({ block: "start" });
+    confirmationRef.current?.focus({ preventScroll: true });
+  }, [submitted]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,8 +97,8 @@ export function ProcessPortal() {
 
   if (submitted) {
     return (
-      <section id="tramites" className="py-24 bg-secondary/30">
-        <div className="container mx-auto px-4 max-w-xl text-center">
+      <section id="tramites" className="scroll-mt-20 py-24 bg-secondary/30">
+        <div ref={confirmationRef} tabIndex={-1} role="status" className="container mx-auto scroll-mt-24 px-4 max-w-xl text-center outline-none">
           <div className="p-12 bg-white rounded-2xl shadow-xl border-2 border-accent/20 space-y-6 animate-fade-in-up">
             <div className="bg-accent/10 w-24 h-24 rounded-full flex items-center justify-center mx-auto">
               <CheckCircle className="h-12 w-12 text-accent" />
@@ -109,7 +117,7 @@ export function ProcessPortal() {
   }
 
   return (
-    <section id="tramites" className="py-24 bg-secondary/30">
+    <section className="py-24 bg-secondary/30">
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           <div className="space-y-8">
@@ -179,7 +187,7 @@ export function ProcessPortal() {
             </div>
           </div>
 
-          <Card className="border-none shadow-2xl overflow-hidden ring-1 ring-black/5">
+          <Card id="tramites" className="scroll-mt-24 border-none shadow-2xl overflow-hidden ring-1 ring-black/5">
             <CardHeader className="bg-primary text-white p-8">
               <CardTitle className="text-2xl font-headline uppercase tracking-wide">Cuéntenos su caso</CardTitle>
               <CardDescription className="text-gray-300 text-base">
