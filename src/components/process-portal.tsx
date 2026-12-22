@@ -208,7 +208,9 @@ export function ProcessPortal() {
                     <SelectContent>
                       <SelectItem value="levantamiento">Levantamiento Topográfico</SelectItem>
                       <SelectItem value="plano-georreferenciado">Plano Georreferenciado</SelectItem>
-                      <SelectItem value="cabida">Rectificación de Cabida</SelectItem>
+                      <SelectItem value="cabida">Exceso o Rectificación de Cabida</SelectItem>
+                      <SelectItem value="inmatriculacion">Inmatriculación / Expediente de Dominio</SelectItem>
+                      <SelectItem value="obra-antigua">Obra Nueva Antigua / Certificado de Antigüedad</SelectItem>
                       <SelectItem value="rga">Representación Gráfica Alternativa (RGA)</SelectItem>
                       <SelectItem value="gml-parcela">Archivo GML de Parcela (Linderos)</SelectItem>
                       <SelectItem value="icuc">Informe de Ubicación de Construcciones (ICUC)</SelectItem>
