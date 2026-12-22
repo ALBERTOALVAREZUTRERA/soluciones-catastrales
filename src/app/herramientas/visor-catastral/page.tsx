@@ -4,7 +4,8 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ToolHeader } from "@/components/shared/tool-header";
 import { ToolSeoSection } from "@/components/shared/tool-seo-section";
-import { LeadMagnet } from "@/components/shared/lead-magnet";
+import { ToolHelpCard } from "@/components/shared/tool-help-card";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { CrossSelling } from "@/components/shared/cross-selling";
 import { Toaster } from "@/components/ui/toaster";
 import dynamic from 'next/dynamic';
@@ -44,14 +45,15 @@ export default function VisorCatastralPage() {
                         </div>
                     </section>
 
+                    <ToolHelpCard tool="visor" />
                     <ToolSeoSection toolKey="visor" />
-                    <LeadMagnet />
                     <CrossSelling currentTool="visor" />
 
                 </div>
             </main>
 
             <Footer />
+            <WhatsAppButton />
             <Toaster />
         </div>
     );

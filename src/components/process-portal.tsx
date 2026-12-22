@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle, AlertCircle, Phone, Mail, MapPin, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { trackAnalyticsEvent } from "@/lib/free-tool-feedback";
 import { WhatsAppFallback } from "@/components/shared/whatsapp-fallback";
 import {
   HoneypotField,
@@ -65,6 +66,7 @@ export function ProcessPortal() {
         throw new Error(result.error || 'No se pudo enviar el formulario');
       }
 
+      if (!website) trackAnalyticsEvent("generate_lead", { form_name: "tramites" });
       setSubmitted(true);
       setPrivacyAccepted(false);
       setWebsite("");

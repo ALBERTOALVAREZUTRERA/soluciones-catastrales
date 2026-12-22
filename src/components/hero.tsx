@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { WhatsAppFallback } from "@/components/shared/whatsapp-fallback";
 import { useToast } from "@/hooks/use-toast";
+import { trackAnalyticsEvent } from "@/lib/free-tool-feedback";
 import { useState } from "react";
 import {
   HoneypotField,
@@ -58,6 +59,7 @@ export function Hero() {
         throw new Error(result.error || "No se pudo enviar la consulta.");
       }
 
+      if (!website) trackAnalyticsEvent("generate_lead", { form_name: "consulta_rapida" });
       setOpen(false);
       setPrivacyAccepted(false);
       setWebsite("");

@@ -6,7 +6,8 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ToolHeader } from "@/components/shared/tool-header";
 import { ToolSeoSection } from "@/components/shared/tool-seo-section";
-import { LeadMagnet } from "@/components/shared/lead-magnet";
+import { ToolHelpCard } from "@/components/shared/tool-help-card";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { CrossSelling } from "@/components/shared/cross-selling";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -733,8 +734,7 @@ export default function CalculadoraPage() {
                             </div>
                         )}
 
-                        {/* LEAD MAGNET - Subsanación de Discrepancias */}
-                        <LeadMagnet />
+                        <ToolHelpCard tool="calculadora" />
 
                     </div>
 
@@ -769,6 +769,7 @@ export default function CalculadoraPage() {
             </div>
 
             <Footer />
+            <WhatsAppButton />
             <Toaster />
         </main>
     );
