@@ -48,7 +48,7 @@ export function Footer() {
               <li><Link href="/servicios/proyecto-caseta-aperos-nave-agraria" className="hover:text-accent">Proyectos de casetas y naves agrarias</Link></li>
               <li><Link href="/servicios/valoracion-agraria" className="hover:text-accent">Valoraciones agrarias y periciales</Link></li>
               <li><Link href="/servicios/segregacion-de-fincas" className="hover:text-accent">Segregaciones, servidumbres y caminos</Link></li>
-              <li><Link href="/servicios" className="font-semibold text-accent/90 underline decoration-accent/30 hover:text-accent">Ver los 22 servicios técnicos</Link></li>
+              <li><Link href="/servicios" className="font-semibold text-accent/90 underline decoration-accent/30 hover:text-accent">Ver todos los servicios técnicos</Link></li>
             </ul>
           </div>
 
@@ -133,7 +133,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 mt-6 text-center text-sm text-gray-400">
-          <p>© {year || "..."} SOLUCIONES CATASTRALES. Todos los derechos reservados. Alberto Álvarez - Ingeniero Técnico.</p>
+          <p>© {year || "..."} SOLUCIONES CATASTRALES. Todos los derechos reservados. Alberto Álvarez - Ingeniero Técnico Forestal.</p>
           <p className="mt-2 text-[10px] opacity-40 italic tracking-wider uppercase">
             Plataforma técnica diseñada y desarrollada por Alberto Álvarez Utrera
           </p>

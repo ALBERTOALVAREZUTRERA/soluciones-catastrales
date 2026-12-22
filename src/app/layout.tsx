@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     default: 'Ingeniería Catastral y Topografía en Jaén | Soluciones Catastrales',
     template: '%s | Soluciones Catastrales',
   },
-  keywords: ['Topógrafo Jaén', 'Levantamiento Topográfico', 'Plano Georreferenciado', 'Representación Gráfica Alternativa', 'ICUC', 'Subsanación de Discrepancias Catastrales', 'Nota Simple', 'Proyecto Nave Agrícola', 'Valoración Agraria', 'Segregación de Fincas', 'Informe Pericial', 'Servidumbre de Paso', 'Archivo GML', 'Catastro', 'Registro de la Propiedad', 'Ingeniero Técnico', 'Andújar', 'Levantamiento Topográfico', 'Discrepancias Registrales', 'SOLUCIONES CATASTRALES'],
+  keywords: ['Topografía Jaén', 'Levantamiento Topográfico', 'Plano Georreferenciado', 'Representación Gráfica Alternativa', 'ICUC', 'Subsanación de Discrepancias Catastrales', 'Nota Simple', 'Proyecto Nave Agrícola', 'Valoración Agraria', 'Segregación de Fincas', 'Informe Pericial', 'Servidumbre de Paso', 'Archivo GML', 'Catastro', 'Registro de la Propiedad', 'Ingeniero Técnico', 'Andújar', 'Levantamiento Topográfico', 'Discrepancias Registrales', 'SOLUCIONES CATASTRALES'],
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   category: 'Ingeniería y topografía',
@@ -114,7 +114,7 @@ export default function RootLayout({
                 founder: {
                   '@type': 'Person',
                   name: 'Alberto Álvarez Utrera',
-                  jobTitle: 'Ingeniero técnico',
+                  jobTitle: 'Ingeniero técnico forestal',
                 },
                 hasOfferCatalog: {
                   '@type': 'OfferCatalog',

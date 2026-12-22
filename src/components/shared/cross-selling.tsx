@@ -81,7 +81,7 @@ export function CrossSelling({ currentTool }: CrossSellingProps) {
                         href="/servicios"
                         className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10"
                     >
-                        Ver los 22 servicios
+                        Ver todos los servicios
                     </Link>
                 </div>
             </div>

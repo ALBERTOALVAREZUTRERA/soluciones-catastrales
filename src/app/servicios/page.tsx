@@ -10,7 +10,7 @@ import { createPageMetadata } from "@/lib/site-config";
 
 export const metadata = createPageMetadata({
     title: "Servicios de topografía, GML y Catastro",
-    description: "Servicios de georreferenciación, levantamientos topográficos, archivos GML y subsanación de discrepancias catastrales en Jaén y Andalucía.",
+    description: "Servicios de georreferenciación, levantamientos topográficos, archivos GML, subsanación catastral, montes e inundabilidad en Jaén y Andalucía.",
     path: "/servicios",
 });
 
