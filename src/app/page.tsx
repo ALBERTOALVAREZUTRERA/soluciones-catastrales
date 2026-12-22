@@ -118,8 +118,8 @@ export default function Home() {
                 </div>
                 <div className="p-8 space-y-3">
                   {[
-                    "Rectificación de Cabida (Art. 199.2 LH)",
-                    "Expediente de Dominio (Art. 201 LH)",
+                    "Rectificación de Cabida (Art. 199 LH)",
+                    "Expediente Notarial de Rectificación (Art. 201 LH)",
                     "Segregaciones y Agrupaciones",
                     "Declaración de Obra Nueva Registral",
                     "Inmatriculación de Fincas (Art. 203 LH)",

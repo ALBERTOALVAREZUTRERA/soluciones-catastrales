@@ -18,42 +18,45 @@ import { Button } from "@/components/ui/button";
 const tramites = [
     {
         id: "art-199",
+        servicio: "rectificacion-de-cabida",
         icon: Scale,
-        articulo: "Art. 199.2 LH",
+        articulo: "Art. 199 LH",
         titulo: "Rectificación de Cabida",
-        subtitulo: "La vía más habitual para corregir superficies en el Registro",
+        subtitulo: "Corrección de la superficie ante el Registro",
         descripcion:
-            "Cuando la superficie real de tu finca difiere de la inscrita en el Registro de la Propiedad, el artículo 199.2 de la Ley Hipotecaria permite acreditar esa diferencia mediante un informe técnico de georreferenciación y la validación catastral. Es el procedimiento preferente para diferencias de hasta el 10% de la superficie inscrita.",
+            "Cuando la superficie real de tu finca difiere de la inscrita en el Registro de la Propiedad, el artículo 199 de la Ley Hipotecaria permite corregirla incorporando la representación gráfica de la finca. Se usa la de Catastro si es correcta o, si no lo es, una representación gráfica alternativa. El registrador notifica a los colindantes antes de decidir.",
         pasos: [
             "Levantamiento topográfico GNSS de la finca.",
-            "Elaboración del Informe de Validación Gráfica (IVG) Alternativa.",
             "Generación del fichero GML v4 de la representación gráfica.",
-            "Tramitación ante Notaría y Registro de la Propiedad.",
+            "Obtención del informe de validación gráfica (IVGA) en Catastro.",
+            "Presentación en el Registro, con escritura o como operación independiente.",
             "Coordinación Catastro-Registro una vez inscrito.",
         ],
-        nota: "Para diferencias superiores al 10%, puede ser necesario acudir al expediente notarial del Art. 201 LH.",
+        nota: "Este procedimiento no tiene un porcentaje máximo. Los límites del 5 % y del 10 % del artículo 201.3 LH son para rectificar sin expediente.",
         color: "blue",
     },
     {
         id: "art-201",
+        servicio: "rectificacion-de-cabida",
         icon: BookOpen,
         articulo: "Art. 201 LH",
-        titulo: "Expediente Notarial de Dominio",
-        subtitulo: "Para grandes discrepancias y fincas sin inmatricular",
+        titulo: "Expediente Notarial de Rectificación",
+        subtitulo: "Superficie, linderos o descripción de fincas ya inscritas",
         descripcion:
-            "El expediente notarial regulado en el artículo 201 de la Ley Hipotecaria es el cauce legal para rectificar la descripción de una finca cuando la diferencia de superficie es superior al 10%, o cuando existen dudas sobre la identidad de la finca. También se utiliza para completar la descripción de construcciones y elementos en régimen de propiedad horizontal.",
+            "El expediente notarial regulado en el artículo 201 de la Ley Hipotecaria permite rectificar ante notario la descripción, la superficie o los linderos de una finca inscrita, cuando la diferencia se debe a un error descriptivo y no a una transmisión sin inscribir. No se admite para edificaciones ni para elementos en división horizontal, como pisos o locales.",
         pasos: [
             "Estudio previo de la situación registral y catastral.",
             "Levantamiento topográfico y elaboración de la documentación técnica.",
-            "Obtención del Certificado del Catastro.",
+            "Obtención de la certificación catastral descriptiva y gráfica.",
             "Acta notarial de rectificación con notificación a colindantes.",
             "Calificación e inscripción registral.",
         ],
-        nota: "El notario notifica a los propietarios colindantes y al Catastro durante la tramitación.",
+        nota: "No hace falta expediente si la diferencia no supera el 5 %, o el 10 % cuando se acredita con la certificación catastral y coincide con la finca (art. 201.3 LH).",
         color: "purple",
     },
     {
         id: "segregaciones",
+        servicio: "segregacion-de-fincas",
         icon: Layers,
         articulo: "Arts. 9 y 10 LH",
         titulo: "Segregaciones y Agrupaciones",
@@ -72,12 +75,13 @@ const tramites = [
     },
     {
         id: "obra-nueva",
+        servicio: "informe-catastral-ubicacion-construcciones",
         icon: Building2,
         articulo: "Art. 202 LH",
         titulo: "Declaración de Obra Nueva",
         subtitulo: "Inscripción de construcciones en el Registro de la Propiedad",
         descripcion:
-            "La Declaración de Obra Nueva (DON) es el acto jurídico por el que se incorpora al Registro de la Propiedad una construcción existente. Desde la reforma de la Ley Hipotecaria, las obras nuevas deben incorporar la representación gráfica georreferenciada del edificio (GML de Edificio INSPIRE), lo que requiere un levantamiento técnico preciso.",
+            "La Declaración de Obra Nueva (DON) es el acto jurídico por el que se incorpora al Registro de la Propiedad una construcción existente. La Ley Hipotecaria exige identificar con coordenadas la porción de suelo que ocupa la edificación, lo que requiere un levantamiento técnico preciso.",
         pasos: [
             "Levantamiento topográfico del edificio (fachadas y planta).",
             "Elaboración del GML de Edificio en formato INSPIRE bu-ext2d.",
@@ -85,11 +89,12 @@ const tramites = [
             "Escritura notarial de Declaración de Obra Nueva.",
             "Presentación telemática en el Registro y Catastro.",
         ],
-        nota: "Para obras antiguas (más de 6 años), es posible acreditar la antigüedad mediante certificado técnico sin necesidad de licencia.",
+        nota: "Las obras antiguas pueden inscribirse acreditando su antigüedad si ha vencido el plazo para restablecer la legalidad: en Andalucía, seis años con carácter general, con excepciones según el suelo.",
         color: "amber",
     },
     {
         id: "inmatriculacion",
+        servicio: "representacion-grafica-alternativa",
         icon: FileSearch,
         articulo: "Art. 203 LH",
         titulo: "Inmatriculación de Fincas",
@@ -167,7 +172,7 @@ export default function TramitesRegistralesPage() {
                         </span>
                     </h1>
                     <p className="text-xl text-blue-100/80 max-w-3xl mx-auto mb-10 leading-relaxed">
-                        Asesoramiento técnico integral para rectificaciones de cabida, expedientes de dominio,
+                        Asesoramiento técnico integral para rectificaciones de cabida, expedientes notariales,
                         segregaciones, declaraciones de obra nueva e inmatriculaciones. Toda la documentación
                         técnica exigida por la Ley Hipotecaria.
                     </p>
@@ -202,7 +207,7 @@ export default function TramitesRegistralesPage() {
                         {[
                             {
                                 title: "La superficie no coincide",
-                                desc: "El Registro dice 500 m² pero la finca mide 600 m². Sin corregirlo, el notario no puede escriturar.",
+                                desc: "El Registro dice 500 m² pero la finca mide 600 m². Sin corregirlo, una venta, una hipoteca o una segregación se complican.",
                             },
                             {
                                 title: "La finca no está inscrita",
@@ -291,6 +296,9 @@ export default function TramitesRegistralesPage() {
                                                     <ArrowRight className="h-4 w-4" />
                                                 </Link>
                                             </Button>
+                                            <Link href={`/servicios/${tramite.servicio}`} className="mt-4 block text-center font-semibold text-primary underline underline-offset-4 hover:text-accent">
+                                                Más sobre este servicio
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>
