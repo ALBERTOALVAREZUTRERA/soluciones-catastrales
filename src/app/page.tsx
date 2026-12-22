@@ -93,7 +93,7 @@ export default function Home() {
       </section>
 
       {/* ── Sección Trámites ── */}
-      <section id="tramites" className="py-20 bg-slate-50">
+      <section id="resolucion-tecnica" className="py-20 bg-slate-50">
         <div className="container mx-auto px-4 md:px-8">
           <div className="text-center mb-12 max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary mb-4 uppercase tracking-tight">
