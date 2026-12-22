@@ -27,5 +27,10 @@ describe("páginas de servicio", () => {
     assert.equal(slugs.length, 6);
     for (const slug of slugs) assert.ok(getServicio(slug), slug);
     assert.doesNotMatch(page, /90[1-4]\b/);
+
+    const registrales = readFileSync("src/app/tramites-registrales/page.tsx", "utf8");
+    const registralSlugs = [...registrales.matchAll(/^\s+servicio: "([^"]+)"/gm)].map((match) => match[1]);
+    assert.equal(registralSlugs.length, 5);
+    for (const slug of registralSlugs) assert.ok(getServicio(slug), slug);
   });
 });

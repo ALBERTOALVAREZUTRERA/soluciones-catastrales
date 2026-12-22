@@ -41,6 +41,7 @@ export function Footer() {
             <ul className="space-y-3.5 text-sm text-gray-300">
               <li><Link href="/servicios/levantamiento-topografico" className="hover:text-accent">Levantamientos y planos georreferenciados</Link></li>
               <li><Link href="/servicios/medicion-de-fincas" className="hover:text-accent">Medición de fincas y deslindes</Link></li>
+              <li><Link href="/servicios/rectificacion-de-cabida" className="hover:text-accent">Rectificación de cabida</Link></li>
               <li><Link href="/servicios/representacion-grafica-alternativa" className="hover:text-accent">Representación gráfica alternativa e ICUC</Link></li>
               <li><Link href="/servicios/subsanacion-discrepancias-catastrales" className="hover:text-accent">Subsanación de discrepancias catastrales</Link></li>
               <li><Link href="/servicios/revision-valor-catastral-ibi" className="hover:text-accent">Revisión de valor catastral e IBI</Link></li>

@@ -451,6 +451,100 @@ export const SERVICIOS: readonly Servicio[] = [
     relacionados: ["cambio-titularidad-catastral", "medicion-de-fincas", "representacion-grafica-alternativa"],
   },
   {
+    slug: "rectificacion-de-cabida",
+    nombre: "Rectificación de cabida",
+    title: "Rectificación de cabida en el Registro de la Propiedad",
+    description:
+      "Corregimos la superficie de su finca en el Registro cuando no coincide con la real: medición, representación gráfica georreferenciada, GML y expediente registral o notarial. Jaén y Andalucía.",
+    intro:
+      "La cabida es la superficie que consta en la escritura y en el Registro. En muchas fincas procede de medidas antiguas y no coincide con la que hay sobre el terreno. Medimos la finca, la comparamos con el Registro y con Catastro y preparamos la documentación técnica para inscribir la superficie correcta.",
+    cuando: [
+      "La finca mide más o menos de lo que dice la escritura.",
+      "Va a vender, y el comprador o el banco piden que las superficies coincidan.",
+      "Quiere segregar, agrupar o repartir una herencia y la superficie inscrita no es fiable.",
+      "El Registro ha suspendido una inscripción por diferencias de superficie.",
+      "Catastro y Registro dan superficies distintas y no sabe cuál es la buena.",
+    ],
+    incluye: [
+      "Estudio de la nota simple, la escritura y los datos de Catastro.",
+      "Medición de la finca con GNSS y plano con coordenadas.",
+      "Cálculo de la diferencia y elección de la vía adecuada.",
+      "Representación gráfica alternativa, GML e informe de validación, si Catastro no coincide.",
+      "Informe técnico para el Registro o la notaría y respuesta a las dudas técnicas.",
+    ],
+    secciones: [
+      {
+        titulo: "Qué vía corresponde a cada caso",
+        lista: [
+          "Diferencia de hasta el 5 % de la superficie inscrita: puede rectificarse sin tramitar un expediente.",
+          "Diferencia de hasta el 10 %: tampoco exige expediente si se acredita con la certificación catastral descriptiva y gráfica, y la parcela catastral coincide plenamente con la finca inscrita.",
+          "Cualquier diferencia, con la representación gráfica de la finca: procedimiento del artículo 199 de la Ley Hipotecaria, que tramita el registrador y en el que se notifica a los colindantes.",
+          "Cualquier diferencia, ante notario: expediente del artículo 201.1 de la Ley Hipotecaria, también con intervención de los colindantes.",
+        ],
+        parrafos: [
+          "La ley prevé varias formas de corregir la superficie. En todas, el registrador debe quedar convencido de que se trata de la misma finca. La elección depende de la diferencia, de lo que diga Catastro y de la relación con los colindantes.",
+        ],
+      },
+      {
+        titulo: "Cuándo no es una rectificación de cabida",
+        parrafos: [
+          "Rectificar la cabida es corregir un dato mal descrito de una finca cuyos límites no han cambiado. No sirve para incorporar terreno comprado al vecino, un trozo de camino o una parcela sin escriturar. En esos casos hacen falta otros documentos, como una compraventa, una agrupación o una inmatriculación.",
+          "Por eso medimos primero y revisamos el origen de la finca. Si la diferencia no se explica por un error de medida, se lo decimos antes de iniciar el trámite.",
+        ],
+      },
+      {
+        titulo: "Documentos necesarios",
+        lista: [
+          "Escritura o título de propiedad.",
+          "Nota simple del Registro, que podemos solicitar por usted.",
+          "Referencia catastral o recibo del IBI.",
+          "Planos, mediciones o escrituras anteriores, si los conserva.",
+          "Datos de los colindantes que conozca.",
+        ],
+      },
+      {
+        titulo: "Si un colindante se opone",
+        parrafos: [
+          "En el procedimiento del artículo 199, los notificados tienen veinte días para alegar. La oposición no paraliza por sí sola la inscripción: el registrador decide de forma motivada. La denegará si la finca coincide en todo o en parte con otra base gráfica inscrita o con dominio público.",
+          "Si la inscripción se deniega por posible invasión de una finca colindante, la ley permite acudir al deslinde o aportar el consentimiento del colindante afectado.",
+        ],
+      },
+    ],
+    guias: ["diferencia-metros-escritura-catastro-registro", "errores-validacion-gml-catastro-ivga"],
+    updatedAt: "2026-12-22",
+    fuentes: [
+      { nombre: "Ley Hipotecaria, artículos 9, 199, 201 y 203", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
+    ],
+    faqs: [
+      {
+        question: "¿Hay un límite de diferencia para rectificar la cabida?",
+        answer:
+          "Los límites del 5 % y del 10 % solo sirven para evitar el expediente. Las vías de los artículos 199 y 201.1 de la Ley Hipotecaria no fijan un porcentaje máximo, pero cuanto mayor es la diferencia, más importa justificar que la finca es la misma.",
+      },
+      {
+        question: "¿Es obligatorio ir al notario?",
+        answer:
+          "No siempre. El procedimiento del artículo 199 se tramita ante el Registro, junto con una escritura o como operación independiente. El expediente del artículo 201.1 sí se tramita ante notario.",
+      },
+      {
+        question: "¿Se puede rectificar la superficie de un piso por esta vía?",
+        answer:
+          "El expediente del artículo 201.1 no se admite para edificaciones ni para elementos de una división horizontal, como un piso o un local. En esos casos hay que rectificar el título original.",
+      },
+      {
+        question: "¿Basta con que Catastro tenga la superficie correcta?",
+        answer:
+          "Ayuda, porque la certificación catastral puede servir de base para la rectificación. Pero el Registro no se actualiza solo: hay que solicitar la inscripción y el registrador debe comprobar que la parcela y la finca son la misma.",
+      },
+      {
+        question: "¿Garantizan que se inscriba?",
+        answer:
+          "No, porque la decisión corresponde al registrador. Nuestro trabajo es que la medición, el GML y el informe estén bien hechos, y advertirle de los problemas que veamos antes de empezar.",
+      },
+    ],
+    relacionados: ["medicion-de-fincas", "representacion-grafica-alternativa", "gml-parcela-catastral", "nota-simple-registro-propiedad", "deslinde-y-amojonamiento"],
+  },
+  {
     slug: "segregacion-de-fincas",
     nombre: "Segregación y división de fincas",
     title: "Segregación, división y parcelación de fincas",
@@ -725,22 +819,69 @@ export const SERVICIOS: readonly Servicio[] = [
   {
     slug: "proyecto-caseta-aperos-nave-agraria",
     nombre: "Proyecto de caseta de aperos o nave agraria",
-    title: "Proyecto de caseta de aperos y nave agraria",
+    title: "Proyecto de caseta de aperos y nave agrícola en suelo rústico",
     description:
-      "Redactamos el proyecto técnico de casetas de aperos, almacenes y naves agrarias en suelo rústico: viabilidad urbanística, planos, memoria y presupuesto para solicitar la licencia de obras.",
+      "Redactamos el proyecto de casetas de aperos, almacenes y naves agrícolas o ganaderas en suelo rústico: viabilidad urbanística, planos, memoria y documentación para la licencia. Jaén y Andalucía.",
     intro:
       "Construir una caseta de aperos o una nave en suelo rústico exige justificar su vinculación con la explotación agraria y cumplir las condiciones del planeamiento municipal. El proyecto técnico es el documento con el que se solicita la licencia.",
     cuando: [
       "Necesita guardar maquinaria, aperos o cosecha en la finca.",
-      "Quiere construir una nave para la explotación.",
+      "Quiere construir una nave agrícola, un establo o un almacén para la explotación.",
       "El ayuntamiento le exige proyecto para conceder la licencia.",
       "Quiere legalizar una construcción agraria existente.",
     ],
     incluye: [
       "Estudio previo de viabilidad urbanística de la parcela.",
       "Levantamiento topográfico y plano de emplazamiento.",
+      "Justificación de la necesidad y del tamaño para la explotación.",
       "Memoria, planos, mediciones y presupuesto.",
       "Alta de la construcción en Catastro al terminar la obra.",
+    ],
+    secciones: [
+      {
+        titulo: "Qué exige la normativa andaluza",
+        parrafos: [
+          "El reglamento de la LISTA considera necesarias para la explotación las casetas de aperos, las naves para maquinaria y productos fitosanitarios y las construcciones ganaderas. Son actuaciones ordinarias del suelo rústico y, con carácter general, necesitan licencia municipal.",
+        ],
+        lista: [
+          "La construcción debe estar vinculada a la explotación y ser proporcionada a ella.",
+          "Como referencia, la superficie de las edificaciones no debe superar el 2 % de la parcela donde se desarrolla la explotación.",
+          "Debe ser compatible con el planeamiento municipal, que puede fijar parcela mínima, altura y distancias a linderos y caminos.",
+          "Si hay afecciones de cauces, vías pecuarias, carreteras, montes o espacios protegidos, hacen falta las autorizaciones correspondientes.",
+        ],
+      },
+      {
+        titulo: "Pasos hasta tener la nave construida",
+        lista: [
+          "Consulta del planeamiento y de las afecciones de la parcela.",
+          "Medición del terreno y elección del emplazamiento.",
+          "Redacción del proyecto y solicitud de la licencia.",
+          "Replanteo sobre el terreno antes de empezar la obra.",
+          "Alta en Catastro y, si le interesa, inscripción en el Registro.",
+        ],
+      },
+      {
+        titulo: "Documentación para empezar",
+        lista: [
+          "Referencia catastral o polígono y parcela.",
+          "Escritura, nota simple o contrato de arrendamiento.",
+          "Datos de la explotación: cultivos, ganado, maquinaria y superficie.",
+          "Uso previsto y medidas aproximadas de la construcción.",
+        ],
+      },
+      {
+        titulo: "Si la nave o la caseta ya está construida",
+        parrafos: [
+          "Lo primero es saber si cumple la normativa actual. Si la cumple, se puede estudiar su legalización con proyecto y licencia. Si no la cumple, hay que ver cuándo se terminó y qué protección tiene el suelo.",
+          "En Andalucía, el ayuntamiento dispone, con carácter general, de seis años desde la terminación completa para ordenar el restablecimiento de la legalidad. Hay casos sin plazo, como las obras en dominio público o en suelo con riesgo de inundación. Que pase el plazo no convierte la obra en legal.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
+    guias: ["declarar-obra-nueva-piscina-nave-catastro-icuc"],
+    fuentes: [
+      { nombre: "Ley 7/2021, de impulso para la sostenibilidad del territorio de Andalucía (LISTA), artículos 20, 21, 137, 138 y 153", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2021-20916" },
+      { nombre: "Decreto 550/2022, Reglamento General de la LISTA, artículos 22, 24 y 28", href: "https://www.juntadeandalucia.es/sites/default/files/inline-files/2022/12/Decreto%20550_2022_REGLAMENTO%20LISTA.pdf" },
     ],
     faqs: [
       {
@@ -751,10 +892,25 @@ export const SERVICIOS: readonly Servicio[] = [
       {
         question: "¿Qué superficie puede tener?",
         answer:
-          "La que permita la normativa urbanística municipal en proporción a la finca y a las necesidades de la explotación. Se comprueba en el estudio previo.",
+          "La necesaria para la explotación. El reglamento andaluz toma como referencia el 2 % de la parcela para las actuaciones ordinarias, y el planeamiento municipal puede añadir otras condiciones. En una finca de una hectárea, ese 2 % son 200 metros cuadrados.",
+      },
+      {
+        question: "¿Y si necesito una nave mayor?",
+        answer:
+          "Si se supera esa superficie, puede estudiarse como actuación extraordinaria. Exige una autorización previa a la licencia y más justificación.",
+      },
+      {
+        question: "¿Hace falta licencia para una caseta pequeña?",
+        answer:
+          "Por regla general, sí. La declaración responsable se reserva a obras de escasa entidad y sencillez técnica que no requieren proyecto. Conviene confirmarlo con el ayuntamiento antes de empezar.",
+      },
+      {
+        question: "¿Puedo usar la caseta como vivienda?",
+        answer:
+          "No. La construcción queda vinculada al uso agrario que justificó la licencia. La vivienda en suelo rústico tiene sus propios requisitos y autorizaciones.",
       },
     ],
-    relacionados: ["replanteo-topografico", "declaracion-catastral", "levantamiento-topografico"],
+    relacionados: ["replanteo-topografico", "declaracion-catastral", "levantamiento-topografico", "informe-catastral-ubicacion-construcciones"],
   },
   {
     slug: "segregar-vivienda-unir-pisos",
