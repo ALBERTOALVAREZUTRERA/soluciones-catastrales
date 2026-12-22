@@ -6,7 +6,8 @@ import { BuildingConverter } from "@/components/tools/building-converter";
 import { Toaster } from "@/components/ui/toaster";
 import { ToolHeader } from "@/components/shared/tool-header";
 import { ToolSeoSection } from "@/components/shared/tool-seo-section";
-import { LeadMagnet } from "@/components/shared/lead-magnet";
+import { ToolHelpCard } from "@/components/shared/tool-help-card";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { CrossSelling } from "@/components/shared/cross-selling";
 import { Building2 } from "lucide-react";
 
@@ -27,13 +28,14 @@ export default function ConversorEdificioPage() {
                         <BuildingConverter />
                     </div>
 
+                    <ToolHelpCard tool="gml-edificio" />
                     <ToolSeoSection toolKey="gml-edificio" />
-                    <LeadMagnet />
                     <CrossSelling currentTool="gml-edificio" />
                 </div>
             </div>
 
             <Footer />
+            <WhatsAppButton />
             <Toaster />
         </main>
     );

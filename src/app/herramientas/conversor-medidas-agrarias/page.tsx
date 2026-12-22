@@ -7,7 +7,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { Toaster } from "@/components/ui/toaster";
 import { ToolHeader } from "@/components/shared/tool-header";
 import { ToolSeoSection } from "@/components/shared/tool-seo-section";
-import { LeadMagnet } from "@/components/shared/lead-magnet";
+import { ToolHelpCard } from "@/components/shared/tool-help-card";
 import { CrossSelling } from "@/components/shared/cross-selling";
 import { AgrarianConverter } from "@/components/tools/agrarian-converter";
 
@@ -26,8 +26,8 @@ export default function ConversorMedidasAgrariasPage() {
 
           <AgrarianConverter />
 
+          <ToolHelpCard tool="medidas-agrarias" />
           <ToolSeoSection toolKey="medidas-agrarias" />
-          <LeadMagnet />
           <CrossSelling currentTool="medidas-agrarias" />
         </div>
       </div>
