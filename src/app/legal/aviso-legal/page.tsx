@@ -21,7 +21,7 @@ export default function AvisoLegal() {
                     <li><strong>Titular:</strong> Alberto Álvarez Utrera</li>
                     <li><strong>DNI/NIF:</strong> {LEGAL_IDENTITY.taxId}</li>
                     <li><strong>Domicilio profesional:</strong> Calle Nueva nº 5, Andújar (Jaén), España</li>
-                    <li><strong>Actividad Profesional:</strong> Ingeniero Técnico - Especialista en Catastro</li>
+                    <li><strong>Actividad Profesional:</strong> Ingeniero Técnico Forestal - Especialista en Catastro</li>
                     <li><strong>Colegio profesional:</strong> {LEGAL_IDENTITY.professionalBody}</li>
                     <li><strong>Número de colegiado:</strong> {LEGAL_IDENTITY.registrationNumber}</li>
                     <li><strong>Email de contacto:</strong> alberto@solucionescatastrales.app</li>

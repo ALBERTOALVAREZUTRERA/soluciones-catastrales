@@ -91,7 +91,7 @@ export function Hero() {
         <div className="max-w-4xl animate-fade-in-up">
           <div className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-md border border-accent/30 text-accent-foreground px-4 py-2 rounded-full mb-8">
             <FileCode className="h-4 w-4" />
-            <span className="text-xs sm:text-sm font-semibold tracking-wide uppercase">Ingenieros Técnicos Topógrafos</span>
+            <span className="text-xs sm:text-sm font-semibold tracking-wide uppercase">Ingenieros Técnicos Forestales</span>
           </div>
           <h1 className="text-3xl min-[390px]:text-4xl md:text-5xl lg:text-7xl font-bold text-white font-headline leading-tight mb-6 drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]">
             Especialistas en Topografía y Soluciones Catastrales en <span className="text-accent underline decoration-accent/50 underline-offset-8">Jaén y Andalucía</span>

@@ -474,7 +474,7 @@ export const SERVICIOS: readonly Servicio[] = [
       {
         question: "¿Cuál es la superficie mínima para segregar una finca rústica?",
         answer:
-          "La unidad mínima de cultivo, que en Andalucía depende del municipio y de si la finca es de secano o de regadío. Existen excepciones tasadas en la ley.",
+          "La unidad mínima de cultivo, que en Andalucía depende del municipio y de si la finca es de secano o de regadío. Existen excepciones tasadas en la ley. En parcelas de monte rigen límites propios: la Ley 3/2026 fija, con carácter general, un mínimo de 10 hectáreas por parcela resultante.",
       },
       {
         question: "¿Se necesita licencia?",
@@ -823,6 +823,226 @@ export const SERVICIOS: readonly Servicio[] = [
       },
     ],
     relacionados: ["subsanacion-discrepancias-catastrales", "tasacion-pericial-contradictoria", "declaracion-catastral"],
+  },
+  {
+    slug: "ordenacion-de-montes",
+    nombre: "Ordenación de montes y planes técnicos",
+    title: "Ordenación de montes y planes técnicos en Jaén y Andalucía",
+    description:
+      "Redactamos planes técnicos y proyectos de ordenación de montes para fincas forestales y dehesas: inventario, aprovechamientos, prevención de incendios y tramitación ante la Junta de Andalucía.",
+    intro:
+      "Un instrumento de ordenación forestal planifica qué se hace en el monte, cuándo y dónde: cortas, corcho, pastos, mejoras y prevención de incendios. Una vez aprobado por la Junta de Andalucía, los aprovechamientos de madera, leña, corcho y piña previstos en él se comunican, sin pedir autorización para cada uno.",
+    cuando: [
+      "Quiere aprovechar madera, leña, corcho o piña de forma regular.",
+      "Va a solicitar ayudas forestales cuyas bases exigen un instrumento de ordenación.",
+      "Tiene un plan técnico caducado o próximo a vencer.",
+      "Ha comprado o heredado un monte que ya estaba ordenado.",
+      "El monte es público o está declarado protector.",
+    ],
+    incluye: [
+      "Estudio de la finca, su titularidad y sus límites.",
+      "Inventario forestal adaptado al tipo de monte.",
+      "Plan de aprovechamientos y mejoras.",
+      "Medidas de prevención de incendios.",
+      "Cartografía y tramitación ante la Junta de Andalucía.",
+    ],
+    secciones: [
+      {
+        titulo: "Qué documento corresponde a su monte",
+        lista: [
+          "Proyecto de ordenación de montes: obligatorio en montes públicos de 400 hectáreas o más.",
+          "Plan técnico de ordenación de montes: para montes privados y para públicos de menor superficie.",
+          "Plan técnico de ordenación simplificado: formulario normalizado para montes de hasta 400 hectáreas.",
+          "Adhesión a un modelo tipo de gestión: para los casos con modelo aprobado, como eucaliptales y choperas.",
+        ],
+      },
+      {
+        titulo: "¿Es obligatorio en un monte privado?",
+        parrafos: [
+          "Con carácter general, no. La Ley 3/2026, de Montes de Andalucía, lo exige en los montes públicos y en los protectores, y permite que un reglamento añada otros supuestos.",
+          "Sin instrumento aprobado, los aprovechamientos de madera, leña y corcho requieren autorización previa, salvo excepciones como los de turno corto o los domésticos de menor cuantía, que se tramitan con declaración responsable.",
+        ],
+      },
+      {
+        titulo: "Quién puede redactarlo y cuánto tarda",
+        parrafos: [
+          "La ley exige que lo dirija, supervise y suscriba un profesional con titulación forestal universitaria. En nuestro caso, lo redacta y firma un ingeniero técnico forestal.",
+          "El procedimiento de aprobación tiene un plazo máximo de seis meses. A ese tiempo hay que sumar el inventario y la redacción, que dependen de la superficie y del tipo de monte.",
+        ],
+      },
+      {
+        titulo: "Ventajas fiscales",
+        parrafos: [
+          "La superficie en la que se realicen repoblaciones o regeneración de masas arboladas, sujeta a un proyecto de ordenación o plan técnico aprobado, puede quedar exenta de IBI durante 15 años. Hay que solicitarlo: no se aplica de oficio ni alcanza a toda la finca por el hecho de tener un plan.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
+    fuentes: [
+      { nombre: "Ley 3/2026, de Montes de Andalucía, artículos 55, 62 y 100", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7559" },
+      { nombre: "Orden de 13 de mayo de 2022, Instrucciones Generales para la Ordenación de Montes", href: "https://www.juntadeandalucia.es/eboja/2022/95/BOJA22-095-00333-8181-01_00261458.pdf" },
+      { nombre: "Ley Reguladora de las Haciendas Locales, artículo 62.2.c", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214" },
+    ],
+    faqs: [
+      {
+        question: "¿Qué ocurre con el plan técnico si compro o heredo la finca?",
+        answer:
+          "El nuevo titular puede subrogarse en el instrumento vigente. Si renuncia a hacerlo, el plan pierde eficacia para esa superficie. Conviene comunicar el cambio de titularidad antes de iniciar aprovechamientos.",
+      },
+      {
+        question: "¿Puedo dividir una finca de monte?",
+        answer:
+          "Con límites. La Ley 3/2026 declara indivisibles las parcelas de monte de menos de 20 hectáreas. En las demás, cada parcela resultante debe tener al menos 10 hectáreas, salvo que lo segregado se una a un monte colindante que alcance esa superficie.",
+      },
+      {
+        question: "¿El plan sirve también para la prevención de incendios?",
+        answer:
+          "Sí. La aprobación del instrumento de ordenación incluye la de las medidas de prevención de incendios del monte. Si no hay instrumento, se necesita un plan de prevención de incendios aparte.",
+      },
+      {
+        question: "¿Puedo cortar leña para mi casa sin plan técnico?",
+        answer:
+          "Los aprovechamientos domésticos de menor cuantía no requieren autorización, pero sí una declaración responsable previa ante la Administración forestal.",
+      },
+    ],
+    relacionados: ["valoracion-forestal-arbolado", "medicion-de-fincas", "segregacion-de-fincas", "valoracion-agraria"],
+  },
+  {
+    slug: "valoracion-forestal-arbolado",
+    nombre: "Valoración forestal y de arbolado",
+    title: "Valoración forestal y de arbolado: montes, dehesas y árboles ornamentales",
+    description:
+      "Valoramos montes, dehesas, madera, corcho y árboles ornamentales para herencias, compraventas, expropiaciones, daños e incendios. Informe firmado por ingeniero técnico forestal.",
+    intro:
+      "El valor de un monte no es solo el del suelo: cuentan la madera, el corcho, la leña, los pastos, la caza y la edad del arbolado. Un árbol de jardín, en cambio, se valora por su función ornamental y no por su madera. Elegimos el método según el bien y la finalidad, y lo justificamos en el informe.",
+    cuando: [
+      "Herencias, divorcios y compraventas de fincas forestales.",
+      "Daños por incendio, corta no autorizada u obras.",
+      "Reclamaciones a un seguro o a un vecino por un árbol dañado.",
+      "Expropiaciones y servidumbres que afectan al arbolado.",
+      "Venta de madera, leña o corcho en pie.",
+    ],
+    incluye: [
+      "Visita, identificación de especies y mediciones.",
+      "Inventario y estado del arbolado.",
+      "Elección y justificación del método de valoración.",
+      "Informe con fotografías, planos y cálculo detallado.",
+      "Ratificación en juicio, si se solicita.",
+    ],
+    secciones: [
+      {
+        titulo: "Qué método se aplica",
+        lista: [
+          "Madera, leña y corcho: por las existencias medidas y el precio de mercado, descontando los costes del aprovechamiento.",
+          "Masas jóvenes: por los costes de implantación o por el valor esperado al final del turno.",
+          "Fincas forestales completas: por comparación con ventas similares o por la renta que producen.",
+          "Árboles, palmeras y arbustos ornamentales: con la Norma Granada, método publicado por la Asociación Española de Parques y Jardines Públicos.",
+        ],
+      },
+      {
+        titulo: "Si el arbolado ha sufrido daños",
+        parrafos: [
+          "Haga fotografías con fecha y no retire los restos hasta que se hayan medido, salvo que exista peligro. Los tocones, las trozas y la madera quemada permiten calcular lo que había. Cuanto antes se visite la finca, más sólida es la valoración.",
+        ],
+      },
+      {
+        titulo: "Qué necesitamos para empezar",
+        lista: [
+          "Referencia catastral o localización de la finca.",
+          "Finalidad del informe y fecha a la que debe referirse el valor.",
+          "Fotografías, si hay daños.",
+          "Plan técnico, facturas de aprovechamientos u otros antecedentes, si existen.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
+    faqs: [
+      {
+        question: "¿Cuánto vale un árbol?",
+        answer:
+          "Depende de la especie, el tamaño, el estado, la ubicación y la finalidad del informe. No hay un precio por árbol válido para todos los casos.",
+      },
+      {
+        question: "¿La Norma Granada es obligatoria?",
+        answer:
+          "No con carácter general. Es un método técnico muy usado para arbolado ornamental, y algunas ordenanzas municipales remiten a él. No está pensado para valorar la madera de un monte.",
+      },
+      {
+        question: "¿El informe sirve para un juicio?",
+        answer:
+          "Sí, si se encarga como informe pericial. Debe indicarse desde el principio para darle la estructura adecuada y prever la ratificación.",
+      },
+    ],
+    relacionados: ["valoracion-agraria", "ordenacion-de-montes", "tasacion-pericial-contradictoria", "informe-pericial-topografico"],
+  },
+  {
+    slug: "estudio-hidrologico-inundabilidad",
+    nombre: "Estudios hidrológicos y de inundabilidad",
+    title: "Estudio hidrológico y de inundabilidad para fincas y construcciones",
+    description:
+      "Estudios hidrológicos e hidráulicos para obras y construcciones junto a ríos y arroyos: caudales de avenida, zona inundable y documentación para el organismo de cuenca. Jaén y Andalucía.",
+    intro:
+      "Construir, vallar o mover tierras cerca de un arroyo exige saber hasta dónde llega el agua en una crecida. El estudio hidrológico calcula el caudal; el hidráulico, la superficie que se inunda, la profundidad y la velocidad. Con esos datos el organismo de cuenca puede resolver y usted sabe si la obra es viable.",
+    cuando: [
+      "Quiere construir o ampliar a menos de 100 metros de un cauce.",
+      "Su parcela aparece como inundable en la cartografía oficial.",
+      "El ayuntamiento o la Confederación Hidrográfica le ha pedido el estudio.",
+      "Proyecta un paso, un badén o un vallado junto a un arroyo.",
+      "Va a comprar una finca con un cauce dentro o en el lindero.",
+    ],
+    incluye: [
+      "Consulta de la cartografía oficial de zonas inundables.",
+      "Delimitación de la cuenca y cálculo de caudales.",
+      "Topografía del cauce y sus márgenes.",
+      "Modelo hidráulico con calados y velocidades.",
+      "Memoria, planos y conclusiones sobre la viabilidad.",
+    ],
+    secciones: [
+      {
+        titulo: "Las distancias que debe conocer",
+        lista: [
+          "Zona de servidumbre: cinco metros a cada lado del cauce, para uso público.",
+          "Zona de policía: 100 metros a cada lado. Las construcciones, los movimientos de tierra importantes y otros usos están condicionados.",
+          "Zona de flujo preferente: donde se concentra la corriente o la crecida de 100 años puede causar daños graves. Tiene las limitaciones más estrictas.",
+          "Zona inundable: puede extenderse más allá de los 100 metros.",
+        ],
+      },
+      {
+        titulo: "Qué trámite hace falta",
+        parrafos: [
+          "En zona de policía y en zona inundable hay que presentar una declaración responsable u obtener autorización previa del organismo de cuenca, según la actuación. Es un trámite distinto de la licencia municipal: tener una no exime de la otra.",
+          "En la mayor parte de Jaén el organismo competente es la Confederación Hidrográfica del Guadalquivir. Antes de encargar el estudio completo comprobamos si es necesario, porque algunas actuaciones pueden resolverse con documentación más sencilla.",
+        ],
+      },
+      {
+        titulo: "Cuándo no se puede construir",
+        parrafos: [
+          "En suelo rural situado en zona de flujo preferente no se permiten, con carácter general, nuevas edificaciones ni obras que aumenten la ocupación o el volumen de las existentes. El estudio puede precisar los límites de esa zona, pero no sustituye a la prohibición.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
+    fuentes: [
+      { nombre: "Reglamento del Dominio Público Hidráulico, artículos 6, 9, 9 bis, 14 bis y 78", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638" },
+    ],
+    faqs: [
+      {
+        question: "¿Un arroyo seco también tiene zona de policía?",
+        answer:
+          "Puede tenerla. Un cauce público no deja de serlo por estar seco parte del año. Hay que comprobar en cada caso si es un cauce público o una vaguada privada.",
+      },
+      {
+        question: "¿El estudio garantiza la autorización?",
+        answer:
+          "No. Aporta los datos para que el organismo de cuenca resuelva. Si el resultado es desfavorable, permite buscar otra ubicación antes de gastar en el proyecto.",
+      },
+      {
+        question: "¿Mi finca sale inundable y nunca se ha inundado, puedo corregirlo?",
+        answer:
+          "La cartografía oficial considera crecidas poco frecuentes, así que no haberla visto inundada no basta. Un estudio de detalle puede aportar datos más precisos, que debe valorar la Administración.",
+      },
+    ],
+    relacionados: ["levantamiento-topografico", "proyecto-caseta-aperos-nave-agraria", "deslinde-y-amojonamiento", "servidumbres-y-caminos"],
   },
 ];
 

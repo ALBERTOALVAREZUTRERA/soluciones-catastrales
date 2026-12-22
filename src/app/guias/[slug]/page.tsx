@@ -67,7 +67,7 @@ export default async function GuiaPage({ params }: Props) {
               author: {
                 "@type": "Person",
                 name: "Alberto Álvarez Utrera",
-                jobTitle: "Ingeniero técnico",
+                jobTitle: "Ingeniero técnico forestal",
                 url: SITE_URL,
               },
               publisher: {
