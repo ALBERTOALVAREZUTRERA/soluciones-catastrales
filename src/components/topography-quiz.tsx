@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { WhatsAppFallback } from "@/components/shared/whatsapp-fallback";
 import { Button } from "@/components/ui/button";
+import { trackAnalyticsEvent } from "@/lib/free-tool-feedback";
 import { Trees, Building2, MapPin, Calculator, FileWarning, LandPlot, AlertTriangle, Scale, ArrowRight, CheckCircle2 } from "lucide-react";
 import {
     HoneypotField,
@@ -77,6 +78,7 @@ Contacto (Tel/Email): ${data.contact}`,
             if (!res.ok) {
                 throw new Error(result.error || "No se pudo enviar la solicitud.");
             }
+            if (!website) trackAnalyticsEvent("generate_lead", { form_name: "cuestionario" });
             setSuccess(true);
         } catch (error) {
             setSubmitError(

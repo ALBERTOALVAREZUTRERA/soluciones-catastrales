@@ -5,6 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { Button } from "@/components/ui/button";
 import { useCookieConsent } from "@/hooks/use-cookie-consent";
+import { contactClickEvent, trackAnalyticsEvent } from "@/lib/free-tool-feedback";
 
 const GA_ID = "G-SJB5J4ZTW7";
 
@@ -36,6 +37,19 @@ export function AnalyticsScripts() {
         ad_personalization: "denied",
       });
     }
+  }, [consent]);
+
+  useEffect(() => {
+    if (consent !== "accepted") return;
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      const eventName = link && contactClickEvent(link.href);
+      // Solo la ruta: el enlace de WhatsApp puede llevar datos de la consulta.
+      if (eventName) trackAnalyticsEvent(eventName, { page_path: window.location.pathname });
+    };
+    // En captura, para que ningún stopPropagation oculte el clic.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, [consent]);
 
   if (consent !== "accepted") return null;
