@@ -21,7 +21,7 @@ const tramites = [
         servicio: "rectificacion-de-cabida",
         icon: Scale,
         articulo: "Art. 199 LH",
-        titulo: "Rectificación de Cabida",
+        titulo: "Exceso y Rectificación de Cabida",
         subtitulo: "Corrección de la superficie ante el Registro",
         descripcion:
             "Cuando la superficie real de tu finca difiere de la inscrita en el Registro de la Propiedad, el artículo 199 de la Ley Hipotecaria permite corregirla incorporando la representación gráfica de la finca. Se usa la de Catastro si es correcta o, si no lo es, una representación gráfica alternativa. El registrador notifica a los colindantes antes de decidir.",
@@ -75,7 +75,7 @@ const tramites = [
     },
     {
         id: "obra-nueva",
-        servicio: "informe-catastral-ubicacion-construcciones",
+        servicio: "obra-nueva-antigua-certificado-antiguedad",
         icon: Building2,
         articulo: "Art. 202 LH",
         titulo: "Declaración de Obra Nueva",
@@ -94,7 +94,7 @@ const tramites = [
     },
     {
         id: "inmatriculacion",
-        servicio: "representacion-grafica-alternativa",
+        servicio: "inmatriculacion-expediente-de-dominio",
         icon: FileSearch,
         articulo: "Art. 203 LH",
         titulo: "Inmatriculación de Fincas",
@@ -104,7 +104,7 @@ const tramites = [
         pasos: [
             "Estudio de documentación previa (títulos de propiedad).",
             "Levantamiento topográfico y georreferenciación de la finca.",
-            "Elaboración del GML v4 y obtención del Certificado Catastral.",
+            "Corrección de Catastro, si no coincide, y obtención de la certificación catastral.",
             "Acta notarial de inmatriculación con notificación a colindantes y Catastro.",
             "Inscripción en el Registro de la Propiedad.",
         ],

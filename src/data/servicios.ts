@@ -25,7 +25,7 @@ export const SERVICIOS: readonly Servicio[] = [
     nombre: "Levantamiento topográfico",
     title: "Levantamiento topográfico en Jaén y Andalucía",
     description:
-      "Levantamiento topográfico de fincas rústicas, solares y construcciones con GNSS y estación total. Planos georreferenciados, superficies y curvas de nivel para proyectos, escrituras y Catastro.",
+      "Levantamientos topográficos en Jaén y provincia: fincas rústicas, solares y construcciones con GNSS y estación total. Plano georreferenciado, superficie y curvas de nivel. Pida presupuesto.",
     intro:
       "Un levantamiento topográfico es la medición precisa de un terreno y de lo que hay sobre él. El resultado es un plano fiel de la realidad, con coordenadas oficiales, que sirve de base para cualquier actuación posterior: una escritura, un proyecto, una licencia o una reclamación.",
     cuando: [
@@ -40,6 +40,35 @@ export const SERVICIOS: readonly Servicio[] = [
       "Coordenadas UTM ETRS89 y cálculo de superficies.",
       "Entrega en PDF firmado y en DXF.",
     ],
+    secciones: [
+      {
+        titulo: "Levantamientos topográficos en la provincia de Jaén",
+        parrafos: [
+          "Tenemos el despacho en Andújar y trabajamos en toda la provincia de Jaén: olivares, fincas de sierra, solares y parcelas en núcleos urbanos. También nos desplazamos al resto de Andalucía, según el trabajo.",
+          "Le atiende directamente el técnico que mide la finca y firma el plano. Si el trabajo termina en Catastro, en la notaría o en el Registro, preparamos también esa documentación.",
+        ],
+      },
+      {
+        titulo: "Cómo trabajamos",
+        lista: [
+          "Nos indica la referencia catastral y para qué necesita el plano.",
+          "Revisamos la finca y le damos un presupuesto antes de desplazarnos.",
+          "Medimos en campo, mejor con usted o con alguien que conozca los linderos.",
+          "Calculamos la superficie y la comparamos con Catastro y con la escritura, si la aporta.",
+          "Entregamos el plano firmado y le explicamos el resultado.",
+        ],
+      },
+      {
+        titulo: "De qué depende el precio",
+        lista: [
+          "Superficie y número de linderos.",
+          "Relieve, vegetación y accesos.",
+          "Nivel de detalle: solo linderos o también cotas y construcciones.",
+          "Documentación posterior: GML, informe pericial o expediente.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
     faqs: [
       {
         question: "¿Cuánto cuesta un levantamiento topográfico?",
@@ -52,7 +81,7 @@ export const SERVICIOS: readonly Servicio[] = [
           "El planimétrico representa linderos y elementos en planta. El altimétrico añade las cotas y las curvas de nivel, necesarias para proyectos de obra y movimientos de tierra.",
       },
     ],
-    relacionados: ["medicion-de-fincas", "plano-georreferenciado", "replanteo-topografico"],
+    relacionados: ["medicion-de-fincas", "plano-georreferenciado", "replanteo-topografico", "rectificacion-de-cabida"],
   },
   {
     slug: "medicion-de-fincas",
@@ -452,12 +481,12 @@ export const SERVICIOS: readonly Servicio[] = [
   },
   {
     slug: "rectificacion-de-cabida",
-    nombre: "Rectificación de cabida",
-    title: "Rectificación de cabida en el Registro de la Propiedad",
+    nombre: "Exceso y rectificación de cabida",
+    title: "Exceso de cabida: rectificar la superficie en el Registro",
     description:
-      "Corregimos la superficie de su finca en el Registro cuando no coincide con la real: medición, representación gráfica georreferenciada, GML y expediente registral o notarial. Jaén y Andalucía.",
+      "Su finca mide más o menos que en la escritura: rectificamos el exceso o defecto de cabida con medición, representación gráfica, GML y expediente registral o notarial. Jaén y Andalucía.",
     intro:
-      "La cabida es la superficie que consta en la escritura y en el Registro. En muchas fincas procede de medidas antiguas y no coincide con la que hay sobre el terreno. Medimos la finca, la comparamos con el Registro y con Catastro y preparamos la documentación técnica para inscribir la superficie correcta.",
+      "La cabida es la superficie que consta en la escritura y en el Registro. Si la finca mide más de lo inscrito, hay un exceso de cabida; si mide menos, un defecto. Suele deberse a medidas antiguas. Medimos la finca, la comparamos con el Registro y con Catastro y preparamos la documentación técnica para inscribir la superficie correcta.",
     cuando: [
       "La finca mide más o menos de lo que dice la escritura.",
       "Va a vender, y el comprador o el banco piden que las superficies coincidan.",
@@ -517,7 +546,12 @@ export const SERVICIOS: readonly Servicio[] = [
     ],
     faqs: [
       {
-        question: "¿Hay un límite de diferencia para rectificar la cabida?",
+        question: "¿Qué hago si los metros de Catastro no coinciden con la escritura?",
+        answer:
+          "Primero hay que medir la finca para saber cuál de los dos datos es correcto, si alguno lo es. Si falla la escritura, se rectifica la cabida en el Registro. Si falla Catastro, se corrige también allí.",
+      },
+      {
+        question: "¿Hay un límite de diferencia para rectificar un exceso de cabida?",
         answer:
           "Los límites del 5 % y del 10 % solo sirven para evitar el expediente. Las vías de los artículos 199 y 201.1 de la Ley Hipotecaria no fijan un porcentaje máximo, pero cuanto mayor es la diferencia, más importa justificar que la finca es la misma.",
       },
@@ -543,6 +577,190 @@ export const SERVICIOS: readonly Servicio[] = [
       },
     ],
     relacionados: ["medicion-de-fincas", "representacion-grafica-alternativa", "gml-parcela-catastral", "nota-simple-registro-propiedad", "deslinde-y-amojonamiento"],
+  },
+  {
+    slug: "inmatriculacion-expediente-de-dominio",
+    nombre: "Inmatriculación y expediente de dominio",
+    title: "Inmatriculación de fincas y expediente de dominio",
+    description:
+      "Preparamos la documentación técnica para inscribir por primera vez una finca en el Registro: medición, corrección de Catastro y apoyo en el expediente de dominio o el doble título. Jaén y Andalucía.",
+    intro:
+      "Inmatricular es inscribir una finca en el Registro de la Propiedad por primera vez. Es habitual en fincas rústicas heredadas o compradas en documento privado. Comprobamos si ya consta inscrita, la medimos, corregimos Catastro si hace falta y preparamos la parte técnica que piden la notaría y el Registro.",
+    cuando: [
+      "Ha heredado una finca que nunca se inscribió.",
+      "La compró con un contrato privado y no figura en el Registro.",
+      "Quiere vender o hipotecar y le piden que la finca esté inscrita.",
+      "Tiene escritura, pero el Registro no encuentra la finca.",
+      "La finca está inscrita a nombre de un propietario muy antiguo.",
+    ],
+    incluye: [
+      "Búsqueda de la finca en el Registro y en Catastro.",
+      "Medición y plano con coordenadas.",
+      "Comprobación de que Catastro coincide con el título y con el terreno.",
+      "Corrección previa de Catastro, si no coincide.",
+      "Informe técnico y coordinación con la notaría.",
+    ],
+    secciones: [
+      {
+        titulo: "Dos formas de inscribir una finca por primera vez",
+        lista: [
+          "Expediente de dominio ante notario (artículo 203 de la Ley Hipotecaria): se aporta el título de propiedad y la certificación catastral, y se notifica a colindantes, ayuntamiento y demás interesados.",
+          "Doble título público (artículo 205): hace falta una escritura a su favor y que quien transmite acredite, también con título público, que adquirió la finca al menos un año antes.",
+        ],
+        parrafos: [
+          "La vía depende sobre todo de los documentos que conserve. En las dos, la descripción de la finca debe coincidir con la certificación catastral.",
+        ],
+      },
+      {
+        titulo: "Para qué sirve hoy el expediente de dominio",
+        parrafos: [
+          "Desde 2015 se tramita ante notario. Se utiliza para inmatricular una finca, para reanudar el tracto cuando la inscripción está a nombre de un propietario anterior y falta algún paso intermedio, y para rectificar la superficie o los linderos de una finca ya inscrita.",
+          "Si compró o heredó directamente del titular que figura en el Registro, no hace falta este expediente. Basta con presentar el documento de la transmisión.",
+        ],
+      },
+      {
+        titulo: "Documentos para empezar",
+        lista: [
+          "Título de propiedad: escritura, cuaderno particional o contrato, según el caso.",
+          "Referencia catastral o recibo del IBI.",
+          "Nota simple o certificación de que la finca no consta inscrita, que podemos solicitar.",
+          "Nombre y domicilio de los colindantes que conozca.",
+          "Documentos antiguos de la finca: escrituras anteriores, planos o recibos.",
+        ],
+      },
+      {
+        titulo: "Por qué se atascan estos expedientes",
+        parrafos: [
+          "Los problemas más comunes son que Catastro no coincide con el título, que la finca ya consta inscrita con otra descripción o que puede invadir dominio público, como un camino o un cauce. Conviene comprobarlo antes de ir a la notaría.",
+          "Si un interesado se opone con causa durante el expediente de dominio, el notario lo cierra y la discusión pasa al juzgado. Por eso es útil hablar antes con los colindantes y tener los linderos bien medidos.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
+    guias: ["diferencia-metros-escritura-catastro-registro"],
+    fuentes: [
+      { nombre: "Ley Hipotecaria, artículos 201, 203, 205 y 208", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
+    ],
+    faqs: [
+      {
+        question: "¿Se puede inmatricular una finca sin escritura?",
+        answer:
+          "El expediente de dominio exige aportar un título de propiedad. Si solo tiene un contrato privado o ningún documento, la notaría debe valorar si basta o si antes hay que formalizar la herencia, la compraventa u otro título.",
+      },
+      {
+        question: "¿Cómo sé si mi finca está inscrita?",
+        answer:
+          "Con una búsqueda en el Registro por titular, por datos antiguos o por referencia catastral. A veces la finca está inscrita con otro nombre de paraje o a nombre de un antepasado.",
+      },
+      {
+        question: "¿Estar en Catastro equivale a estar inscrita?",
+        answer:
+          "No. Catastro es un registro administrativo con fines fiscales. Una finca puede pagar IBI desde hace años y no constar en el Registro de la Propiedad.",
+      },
+      {
+        question: "¿Cuánto tarda?",
+        answer:
+          "Depende de la notaría, del Registro y de si hay que corregir Catastro antes. En el expediente de dominio, los interesados disponen de un mes para presentar alegaciones.",
+      },
+      {
+        question: "¿Ustedes sustituyen al notario o al abogado?",
+        answer:
+          "No. Hacemos la parte técnica: medición, Catastro, planos e informes. El expediente lo tramita el notario y, si hay conflicto sobre la propiedad, conviene contar con un abogado.",
+      },
+    ],
+    relacionados: ["nota-simple-registro-propiedad", "medicion-de-fincas", "subsanacion-discrepancias-catastrales", "rectificacion-de-cabida", "cambio-titularidad-catastral"],
+  },
+  {
+    slug: "obra-nueva-antigua-certificado-antiguedad",
+    nombre: "Obra nueva antigua y certificado de antigüedad",
+    title: "Declaración de obra nueva antigua y certificado de antigüedad",
+    description:
+      "Documentación técnica para inscribir naves, casetas, almacenes y ampliaciones terminadas hace años: certificado de antigüedad, superficies, coordenadas e informe ICUC. Jaén y Andalucía.",
+    intro:
+      "Muchas construcciones se terminaron hace años y nunca se llevaron al Registro. La ley permite inscribirlas acreditando su antigüedad cuando ya ha pasado el plazo para ordenar su demolición. Estudiamos la fecha y la situación de la construcción y preparamos la documentación técnica para la escritura.",
+    cuando: [
+      "La nave, la caseta o el almacén no aparece en la escritura.",
+      "Va a vender o a hipotecar y la construcción no consta en el Registro.",
+      "Hizo una ampliación o una piscina que nunca declaró.",
+      "En una herencia hay construcciones sin escriturar.",
+      "La notaría le pide un certificado técnico de antigüedad.",
+    ],
+    incluye: [
+      "Estudio de la fecha con ortofotos históricas y documentos.",
+      "Medición de la construcción y superficies por planta.",
+      "Certificado de antigüedad y descripción, cuando proceda.",
+      "Coordenadas del suelo ocupado e informe ICUC.",
+      "Alta o corrección de la construcción en Catastro.",
+    ],
+    secciones: [
+      {
+        titulo: "Qué se necesita para inscribirla",
+        parrafos: [
+          "Hace falta una escritura de declaración de obra nueva y una prueba de que la obra se terminó en una fecha determinada, con una descripción que coincida con la escritura. La ley admite cualquiera de estos documentos:",
+        ],
+        lista: [
+          "Certificación del ayuntamiento.",
+          "Certificación de técnico competente.",
+          "Acta notarial descriptiva de la finca.",
+          "Certificación catastral descriptiva y gráfica.",
+        ],
+      },
+      {
+        titulo: "Cuántos años deben haber pasado",
+        parrafos: [
+          "Debe haber vencido el plazo del ayuntamiento para restablecer la legalidad. En Andalucía es, con carácter general, de seis años desde la terminación completa de la obra.",
+          "Hay casos en los que ese plazo no se aplica, como el dominio público y sus servidumbres de protección, el suelo con riesgo cierto de inundación o los bienes catalogados. Las obras anteriores a la ley actual pueden exigir revisar la norma de su época.",
+        ],
+      },
+      {
+        titulo: "Inscribir no es legalizar",
+        parrafos: [
+          "La inscripción refleja que la construcción existe, pero no la convierte en legal. El Registro comunica la inscripción al ayuntamiento, que debe hacer constar la situación urbanística y las limitaciones.",
+          "Si la construcción es irregular y ya no puede ordenarse su demolición, puede quedar en situación de asimilado a fuera de ordenación (AFO). La reconoce el ayuntamiento y es necesaria, por ejemplo, para acceder a los servicios básicos o hacer determinadas obras.",
+        ],
+      },
+      {
+        titulo: "Cómo se demuestra la antigüedad",
+        parrafos: [
+          "Comparamos ortofotos de distintos años para acotar cuándo aparece la construcción y si se amplió después. Lo completamos con la fecha que consta en Catastro, licencias, facturas, recibos y la inspección de la obra. Si las pruebas no permiten fijar una fecha, no la certificamos.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
+    guias: ["declarar-obra-nueva-piscina-nave-catastro-icuc"],
+    fuentes: [
+      { nombre: "Texto refundido de la Ley de Suelo y Rehabilitación Urbana, artículo 28", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723" },
+      { nombre: "Ley Hipotecaria, artículo 202", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
+      { nombre: "Ley 7/2021 (LISTA), artículos 153, 173 y 174", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2021-20916" },
+    ],
+    faqs: [
+      {
+        question: "¿Se puede inscribir una construcción sin licencia?",
+        answer:
+          "Sí, si se acredita que se terminó hace el tiempo suficiente para que ya no pueda ordenarse su demolición, y se cumplen los demás requisitos. El registrador comprueba, entre otras cosas, que no conste un expediente de disciplina urbanística.",
+      },
+      {
+        question: "¿Quién puede firmar el certificado de antigüedad?",
+        answer:
+          "Un técnico competente según el tipo de construcción. Trabajamos sobre todo con construcciones agrarias y rurales. Si se trata de una vivienda, comprobamos antes si debe firmarlo un arquitecto o un arquitecto técnico y se lo indicamos.",
+      },
+      {
+        question: "¿Basta con que la construcción esté en Catastro?",
+        answer:
+          "Puede servir como prueba si la certificación catastral recoge la fecha de terminación y la descripción coincide con la escritura. Si la fecha o la superficie son incorrectas, conviene corregirlas antes.",
+      },
+      {
+        question: "¿Hacen falta coordenadas?",
+        answer:
+          "Sí. La Ley Hipotecaria exige identificar con coordenadas la porción de suelo que ocupa la construcción. También hay que comprobar que queda dentro de la finca.",
+      },
+      {
+        question: "¿Necesito el AFO para inscribirla?",
+        answer:
+          "Son trámites distintos. El artículo 28.4 de la Ley de Suelo no lo incluye entre los documentos para acreditar la antigüedad, pero puede necesitarlo para los suministros o para hacer obras. Conviene consultarlo con la notaría y el ayuntamiento en cada caso.",
+      },
+    ],
+    relacionados: ["informe-catastral-ubicacion-construcciones", "declaracion-catastral", "proyecto-caseta-aperos-nave-agraria", "certificado-de-superficie"],
   },
   {
     slug: "segregacion-de-fincas",
