@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { trackAnalyticsEvent } from "@/lib/free-tool-feedback";
 import { Download, BookOpen, CheckCircle2, ArrowRight } from "lucide-react";
 import {
     HoneypotField,
@@ -38,6 +39,7 @@ export function LeadMagnet() {
                 throw new Error(result.error || "No se pudo procesar la solicitud.");
             }
 
+            if (res.ok && !website) trackAnalyticsEvent("generate_lead", { form_name: "guia_gratuita" });
             setIsSuccess(true);
         } catch (error) {
             setSubmitError(
