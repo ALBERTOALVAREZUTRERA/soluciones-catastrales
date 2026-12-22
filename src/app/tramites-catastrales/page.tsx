@@ -20,8 +20,9 @@ import { Button } from "@/components/ui/button";
 const tramites = [
     {
         id: "declaracion-alteracion",
+        servicio: "declaracion-catastral",
         icon: Home,
-        modelo: "Modelo 902",
+        modelo: "Modelo 900D",
         titulo: "Declaración de Alteración de Bienes Inmuebles",
         subtitulo: "Altas, bajas y modificaciones ante el Catastro",
         descripcion:
@@ -29,7 +30,7 @@ const tramites = [
         pasos: [
             "Identificación de la alteración producida (alta, baja o modificación).",
             "Recogida de documentación técnica y jurídica soporte.",
-            "Cumplimentación del Modelo 902 de declaración catastral.",
+            "Cumplimentación del modelo 900D de declaración catastral.",
             "Aportación de documentación gráfica (planos, GML) si procede.",
             "Presentación telemática en la Sede Electrónica del Catastro.",
             "Seguimiento y resolución del expediente catastral.",
@@ -39,36 +40,38 @@ const tramites = [
     },
     {
         id: "titularidad",
+        servicio: "cambio-titularidad-catastral",
         icon: Users,
-        modelo: "Modelo 901 / Notaría",
+        modelo: "Modelo 900D / Notaría",
         titulo: "Cambio de Titularidad Catastral",
         subtitulo: "Herencias, compraventas y donaciones",
         descripcion:
-            "Cuando se transmite la propiedad de un inmueble (compraventa, herencia, donación, permuta), el nuevo propietario debe comunicarlo al Catastro para que figure como titular a efectos del IBI y otros tributos. En muchos casos, las notarías y registros comunican automáticamente el cambio, pero en herencias o situaciones complejas es necesaria una declaración expresa.",
+            "Cuando se transmite la propiedad de un inmueble (compraventa, herencia, donación, permuta), el nuevo propietario debe comunicarlo al Catastro para que figure como titular a efectos del IBI y otros tributos. Si hay escritura pública con la referencia catastral, el notario comunica el cambio. En documentos privados, títulos antiguos o escrituras sin referencia, debe declararlo el nuevo titular.",
         pasos: [
             "Obtención de escritura pública o documento privado de transmisión.",
             "Verificación del estado catastral actual (titular inscrito, descripción).",
-            "Cumplimentación del Modelo 901 o comunicación notarial.",
-            "Aportación de certificado de defunción y testamento en herencias.",
+            "Cumplimentación del modelo 900D, si no hubo comunicación notarial.",
+            "Aportación del título: escritura, nota simple, sentencia o contrato privado.",
             "Presentación ante la Gerencia del Catastro correspondiente.",
             "Comprobación de la actualización en la base de datos catastral.",
         ],
-        nota: "El IBI se devengará a nombre del nuevo titular a partir del año siguiente a la transmisión.",
+        nota: "El plazo es de dos meses, también en herencias. El nuevo titular figura en el IBI desde el 1 de enero siguiente a la transmisión.",
         color: "indigo",
     },
     {
         id: "linderos",
+        servicio: "subsanacion-discrepancias-catastrales",
         icon: PenLine,
-        modelo: "Modelo 902 N",
+        modelo: "Subsanación de discrepancias",
         titulo: "Modificación de Linderos y Superficie",
         subtitulo: "Corrección de errores de cabida y descripción gráfica",
         descripcion:
-            "Cuando la superficie o los linderos que figuran en el Catastro no se corresponden con la realidad física de la finca, es posible solicitar su corrección mediante una declaración de alteración con documentación técnica acreditativa. Esta corrección es imprescindible para coordinar el Catastro con el Registro de la Propiedad y evitar discrepancias en escrituras.",
+            "Cuando la superficie o los linderos que figuran en el Catastro no se corresponden con la realidad física de la finca, es posible solicitar su corrección mediante la subsanación de discrepancias, con documentación técnica acreditativa. Esta corrección es imprescindible para coordinar el Catastro con el Registro de la Propiedad y evitar discrepancias en escrituras.",
         pasos: [
             "Levantamiento topográfico de precisión con GPS/GNSS.",
             "Elaboración del informe técnico de discrepancia superficial.",
             "Generación del fichero GML v4 con la representación gráfica correcta.",
-            "Cumplimentación del Modelo 902 con la nueva descripción.",
+            "Escrito de subsanación de discrepancias (artículo 18 de la Ley del Catastro).",
             "Presentación de la documentación ante la Gerencia Catastral.",
             "Resolución por parte del Catastro (puede incluir inspección de campo).",
         ],
@@ -77,8 +80,9 @@ const tramites = [
     },
     {
         id: "obra-nueva",
+        servicio: "informe-catastral-ubicacion-construcciones",
         icon: Hammer,
-        modelo: "Modelo 902 N",
+        modelo: "Modelo 900D",
         titulo: "Declaración de Obra Nueva ante Catastro",
         subtitulo: "Alta de construcciones y ampliaciones",
         descripcion:
@@ -88,16 +92,16 @@ const tramites = [
             "Levantamiento de la superficie construida por planta y uso.",
             "Elaboración de planos de distribución y fachadas.",
             "Generación del GML de Edificio (INSPIRE bu-ext2d) si se georreferencia.",
-            "Cumplimentación del Modelo 902 N con los datos constructivos.",
+            "Cumplimentación del modelo 900D con los datos constructivos.",
             "Presentación y seguimiento hasta la actualización del Catastro.",
         ],
-        nota: "Las obras terminadas hace más de 4 años prescriben para posibles infracciones, pero deben declararse igualmente.",
         color: "amber",
     },
     {
         id: "segregacion",
+        servicio: "segregacion-de-fincas",
         icon: Scissors,
-        modelo: "Modelo 902 / 904",
+        modelo: "Modelo 900D",
         titulo: "Segregación, Agrupación y División",
         subtitulo: "Alta de nuevas parcelas y unificación de fincas",
         descripcion:
@@ -107,7 +111,7 @@ const tramites = [
             "Levantamiento topográfico de las nuevas parcelas resultantes.",
             "Elaboración de los planos de segregación, agrupación o división.",
             "Generación de los ficheros GML v4 para cada parcela resultante.",
-            "Cumplimentación de los Modelos 902/904 según el caso.",
+            "Cumplimentación del modelo 900D, si no hubo comunicación notarial.",
             "Coordinación con el expediente notarial y registral.",
         ],
         nota: "La segregación catastral debe coincidir con la registral; cualquier discrepancia puede bloquear futuras transmisiones.",
@@ -115,8 +119,9 @@ const tramites = [
     },
     {
         id: "uso-cultivo",
+        servicio: "declaracion-catastral",
         icon: Leaf,
-        modelo: "Modelo 902 N",
+        modelo: "Modelo 900D",
         titulo: "Cambio de Uso y Cultivo",
         subtitulo: "Rústico a urbano, cambio de aprovechamiento agrícola",
         descripcion:
@@ -125,7 +130,7 @@ const tramites = [
             "Verificación del planeamiento urbanístico vigente (urbano/urbanizable).",
             "Obtención de la licencia de actividad o cambio de uso.",
             "Documentación del nuevo uso o cultivo (contratos, fotografías, informes).",
-            "Cumplimentación del Modelo 902 N con el nuevo destino.",
+            "Cumplimentación del modelo 900D con el nuevo destino.",
             "Presentación ante la Gerencia del Catastro.",
             "Actualización de la ponencia de valores si el municipio la tiene vigente.",
         ],
@@ -275,6 +280,9 @@ export default function TramitesCatastralesPage() {
                                                     <ArrowRight className="h-4 w-4" />
                                                 </Link>
                                             </Button>
+                                            <Link href={`/servicios/${tramite.servicio}`} className="mt-4 block text-center font-semibold text-primary underline underline-offset-4 hover:text-accent">
+                                                Documentos, plazos y preguntas frecuentes
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>
@@ -293,9 +301,9 @@ export default function TramitesCatastralesPage() {
                     </h2>
                     <div className="grid md:grid-cols-3 gap-6">
                         {[
-                            { plazo: "2 meses", desc: "Plazo general para declarar cualquier alteración desde que se produce el hecho.", color: "border-accent text-accent" },
-                            { plazo: "3 meses", desc: "Plazo para herencias: desde la fecha de aceptación de la herencia.", color: "border-blue-400 text-blue-400" },
-                            { plazo: "Inmediato", desc: "Notarías y registros comunican automáticamente compraventas y segregaciones.", color: "border-emerald-400 text-emerald-400" },
+                            { plazo: "2 meses", desc: "Plazo general para declarar una alteración, desde el día siguiente al hecho o a la fecha del documento.", color: "border-accent text-accent" },
+                            { plazo: "2 meses", desc: "Herencias: el mismo plazo, desde el día siguiente a la fecha de la escritura o del documento.", color: "border-blue-400 text-blue-400" },
+                            { plazo: "Sin declarar", desc: "Si el notario o el registrador comunican la transmisión con su referencia catastral, no hay que presentar declaración.", color: "border-emerald-400 text-emerald-400" },
                         ].map((item, i) => (
                             <div key={i} className={`border-l-4 ${item.color} pl-5 py-2`}>
                                 <p className={`text-3xl font-black mb-2 ${item.color.split(" ")[1]}`}>{item.plazo}</p>

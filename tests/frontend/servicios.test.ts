@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
+import { readFileSync } from "node:fs";
+import { getGuia } from "../../src/data/guias";
 import { SERVICIOS, getServicio } from "../../src/data/servicios";
 
 describe("páginas de servicio", () => {
@@ -15,6 +17,15 @@ describe("páginas de servicio", () => {
         assert.ok(getServicio(related), `${servicio.slug} -> ${related}`);
         assert.notEqual(related, servicio.slug);
       }
+      for (const guia of servicio.guias ?? []) assert.ok(getGuia(guia), `${servicio.slug} -> ${guia}`);
     }
+  });
+
+  test("los trámites enlazan a su servicio y no citan modelos catastrales derogados", () => {
+    const page = readFileSync("src/app/tramites-catastrales/page.tsx", "utf8");
+    const slugs = [...page.matchAll(/^\s+servicio: "([^"]+)"/gm)].map((match) => match[1]);
+    assert.equal(slugs.length, 6);
+    for (const slug of slugs) assert.ok(getServicio(slug), slug);
+    assert.doesNotMatch(page, /90[1-4]\b/);
   });
 });

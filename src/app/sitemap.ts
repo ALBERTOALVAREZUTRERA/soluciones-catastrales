@@ -43,10 +43,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
             path: `/servicios/${servicio.slug}`,
             priority: 0.85,
             changeFreq: 'monthly' as const,
-            lastModified: SERVICES_UPDATED_AT,
+            lastModified: servicio.updatedAt ? new Date(`${servicio.updatedAt}T09:00:00Z`) : SERVICES_UPDATED_AT,
         })),
         { path: '/tramites-registrales',                priority: 0.9,  changeFreq: 'monthly', lastModified: SERVICES_UPDATED_AT },
-        { path: '/tramites-catastrales',                priority: 0.9,  changeFreq: 'monthly', lastModified: SERVICES_UPDATED_AT },
+        { path: '/tramites-catastrales',                priority: 0.9,  changeFreq: 'monthly', lastModified: new Date('2026-12-22T09:00:00Z') },
         // Guías técnicas orientadas al problema del propietario
         { path: '/guias',                               priority: 0.9,  changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
         ...GUIAS.map((guia) => ({

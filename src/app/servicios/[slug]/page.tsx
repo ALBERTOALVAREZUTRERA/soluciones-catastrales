@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { JsonLd } from "@/components/json-ld";
 import { whatsappUrl } from "@/components/shared/whatsapp-fallback";
+import { getGuia } from "@/data/guias";
 import { SERVICIOS, getServicio } from "@/data/servicios";
 import { absoluteUrl, createPageMetadata, SITE_URL } from "@/lib/site-config";
 
@@ -34,6 +35,9 @@ export default async function ServicioPage({ params }: Props) {
   const url = absoluteUrl(`/servicios/${servicio.slug}`);
   const relacionados = servicio.relacionados
     .map((slug) => getServicio(slug))
+    .filter((item) => item !== null);
+  const guias = (servicio.guias ?? [])
+    .map((slug) => getGuia(slug))
     .filter((item) => item !== null);
 
   return (
@@ -109,6 +113,33 @@ export default async function ServicioPage({ params }: Props) {
           ))}
         </ul>
 
+        {servicio.secciones?.map((seccion) => (
+          <section key={seccion.titulo}>
+            <h2 className={h2}>{seccion.titulo}</h2>
+            {seccion.parrafos?.map((parrafo) => (
+              <p key={parrafo} className="mt-4 leading-relaxed text-slate-700">{parrafo}</p>
+            ))}
+            {seccion.lista && (
+              <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+                {seccion.lista.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        {guias.length > 0 && (
+          <>
+            <h2 className={h2}>Guías paso a paso</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+              {guias.map((guia) => (
+                <li key={guia.slug}>
+                  <Link href={`/guias/${guia.slug}`} className="font-semibold underline">{guia.title}</Link>.
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
         <div className="mt-10 rounded-2xl bg-primary p-8 text-white">
           <h2 className="font-headline text-2xl font-bold">Presupuesto previo y sin compromiso</h2>
           <p className="mt-3 text-blue-100">
@@ -161,6 +192,19 @@ export default async function ServicioPage({ params }: Props) {
             <Link href="/guias" className="font-semibold underline">Guías paso a paso sobre discrepancias catastrales, lindes e IBI</Link>.
           </li>
         </ul>
+
+        {servicio.fuentes && (
+          <>
+            <h2 className={h2}>Normativa consultada</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-6 text-sm text-slate-700">
+              {servicio.fuentes.map((fuente) => (
+                <li key={fuente.href}>
+                  <a href={fuente.href} target="_blank" rel="noopener noreferrer" className="underline">{fuente.nombre}</a>.
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <p className="mt-10 text-sm text-slate-600">
           Información de carácter general. El alcance, el procedimiento y la viabilidad

@@ -513,6 +513,177 @@ export const GUIAS: readonly Guia[] = [
       },
     ],
   },
+  {
+    slug: "cambio-titularidad-catastro-herencia",
+    nombreCorto: "Cambio de titular por herencia",
+    title: "Cambio de titularidad en Catastro por herencia: documentos, plazo y pasos",
+    description:
+      "Cómo poner a nombre de los herederos un inmueble que sigue en Catastro a nombre del fallecido: quién lo declara, qué documentos hacen falta, el modelo 900D y el plazo de dos meses.",
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    tiempoLectura: "4 min",
+    resumen:
+      "Es habitual que el recibo del IBI siga llegando a nombre de un familiar fallecido años después de repartir la herencia. El cambio en Catastro necesita un documento que acredite quién ha adquirido cada bien y en qué porcentaje. Si la escritura de herencia incluía la referencia catastral, el notario debió comunicarlo. Si no, lo declaran los herederos.",
+    sintomas: [
+      "El recibo del IBI sigue llegando a nombre del padre, la madre o un abuelo fallecido.",
+      "La herencia se repartió en un documento privado y nunca llegó a Catastro.",
+      "La escritura de herencia no recogía la referencia catastral de alguna finca.",
+      "Los porcentajes de los herederos en Catastro no coinciden con los de la partición.",
+      "Hay que vender o segregar la finca y el titular catastral no es el actual propietario.",
+    ],
+    pasos: [
+      {
+        titulo: "1. Localizar todos los inmuebles y su referencia catastral.",
+        detalle:
+          "Se parte de los recibos del IBI y del título de la herencia. En fincas rústicas conviene comprobar en el mapa que la parcela de Catastro es la descrita en la escritura, porque los nombres y las superficies antiguas suelen cambiar.",
+      },
+      {
+        titulo: "2. Revisar el documento que acredita la adquisición.",
+        detalle:
+          "Debe indicar qué bien recibe cada heredero, con qué derecho (propiedad, nuda propiedad o usufructo) y en qué porcentaje. Lo habitual es la escritura de aceptación y partición de herencia o la nota simple, si ya está inscrita.",
+      },
+      {
+        titulo: "3. Presentar el modelo 900D.",
+        detalle:
+          "Se puede presentar en la Sede Electrónica del Catastro, en la Gerencia o en el ayuntamiento. Un único modelo sirve para varios inmuebles adquiridos en el mismo acto y basta con que lo presente uno de los herederos obligados.",
+      },
+      {
+        titulo: "4. Atender requerimientos y comprobar el resultado.",
+        detalle:
+          "Catastro puede pedir documentación adicional. Cuando notifique la resolución, hay que revisar que figuran todos los titulares con su NIF, su derecho y su porcentaje.",
+      },
+    ],
+    documentacion: [
+      "Escritura de aceptación y partición de herencia, nota simple u otro documento que acredite la adquisición.",
+      "Referencia catastral de cada inmueble o último recibo del IBI.",
+      "Nombre, NIF y domicilio fiscal de los herederos y porcentaje de cada uno.",
+      "Documento de representación, si el trámite lo presenta otra persona.",
+    ],
+    herramientas: [
+      {
+        nombre: "Visor cartográfico catastral",
+        href: "/herramientas/visor-catastral",
+        descripcion: "Localice la finca heredada en el mapa y obtenga su referencia catastral.",
+      },
+      {
+        nombre: "Conversor de cuerdas, fanegas y celemines a m²",
+        href: "/herramientas/conversor-medidas-agrarias",
+        descripcion: "Compare la superficie de la escritura antigua con la que figura en Catastro.",
+      },
+    ],
+    serviciosRelacionados: [
+      "cambio-titularidad-catastral",
+      "nota-simple-registro-propiedad",
+      "segregacion-de-fincas",
+      "medicion-de-fincas",
+    ],
+    guiasRelacionadas: [
+      "cambio-titularidad-catastro-compraventa",
+      "diferencia-metros-escritura-catastro-registro",
+    ],
+    faqs: [
+      {
+        question: "¿Qué plazo hay para cambiar el titular en Catastro tras una herencia?",
+        answer:
+          "Dos meses desde el día siguiente a la fecha de la escritura o del documento en que se formaliza la adquisición. Si el plazo ya pasó, la declaración debe presentarse igualmente, aunque puede haber sanción.",
+      },
+      {
+        question: "¿Se puede cambiar el titular sin haber hecho la escritura de herencia?",
+        answer:
+          "Depende de los documentos disponibles. La norma admite otros medios de prueba además de la escritura, pero deben acreditar quién adquiere y en qué porcentaje. Si la herencia no está aceptada ni repartida, lo primero suele ser resolverla con un notario.",
+      },
+      {
+        question: "¿El cambio en Catastro me convierte en propietario?",
+        answer:
+          "No. Catastro no acredita la propiedad. Para vender, hipotecar o proteger su derecho necesita el título de herencia y conviene inscribirlo en el Registro de la Propiedad.",
+      },
+    ],
+  },
+  {
+    slug: "cambio-titularidad-catastro-compraventa",
+    nombreCorto: "Cambio de titular por compraventa",
+    title: "Cambio de titularidad en Catastro por compraventa: quién lo comunica y qué hacer si no consta",
+    description:
+      "Quién comunica a Catastro la compra de una vivienda o finca, qué hacer si el IBI sigue a nombre del vendedor y cómo declararlo con un contrato privado mediante el modelo 900D.",
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    tiempoLectura: "4 min",
+    resumen:
+      "En una compraventa con escritura y referencia catastral, el notario comunica el cambio a Catastro y el comprador no tiene que presentar nada. El problema aparece con contratos privados, compras antiguas o escrituras sin referencia: el vendedor sigue figurando como titular y recibiendo el IBI hasta que alguien lo declara.",
+    sintomas: [
+      "Compró hace tiempo y el IBI sigue llegando a nombre del vendedor.",
+      "Vendió un inmueble y continúa recibiendo el recibo.",
+      "La compra se hizo en contrato privado y no se elevó a escritura pública.",
+      "La escritura no recogía la referencia catastral o recogía la de otra finca.",
+    ],
+    pasos: [
+      {
+        titulo: "1. Comprobar qué consta en Catastro.",
+        detalle:
+          "El titular puede consultar sus datos en la Sede Electrónica. Si la escritura es reciente, conviene confirmar primero si el notario ya envió la comunicación.",
+      },
+      {
+        titulo: "2. Comprobar que la referencia catastral corresponde a la finca comprada.",
+        detalle:
+          "Es un error frecuente en fincas rústicas y en edificios con varios inmuebles. Si la referencia es de otra finca, hay que aclararlo antes de pedir el cambio.",
+      },
+      {
+        titulo: "3. Declarar la adquisición con el modelo 900D.",
+        detalle:
+          "Se presenta con la escritura, la nota simple o el contrato privado. Si compraron varias personas, debe constar el porcentaje de cada una.",
+      },
+      {
+        titulo: "4. Revisar el siguiente recibo del IBI.",
+        detalle:
+          "El IBI se devenga el 1 de enero. El nuevo titular figura a partir del primer devengo posterior a la compra, por lo que el recibo del año en curso sigue a nombre de quien era titular ese día.",
+      },
+    ],
+    documentacion: [
+      "Escritura de compraventa, nota simple o contrato privado.",
+      "Referencia catastral del inmueble o último recibo del IBI.",
+      "Nombre, NIF y domicilio fiscal de los compradores y porcentaje de cada uno.",
+      "Justificantes de pago u otros antecedentes, si solo existe contrato privado.",
+    ],
+    herramientas: [
+      {
+        nombre: "Visor cartográfico catastral",
+        href: "/herramientas/visor-catastral",
+        descripcion: "Compruebe en el mapa que la referencia catastral es la de la finca comprada.",
+      },
+      {
+        nombre: "Tipos de IBI en los 97 municipios de Jaén",
+        href: "/ibi",
+        descripcion: "Consulte el tipo de IBI del municipio donde está el inmueble.",
+      },
+    ],
+    serviciosRelacionados: [
+      "cambio-titularidad-catastral",
+      "nota-simple-registro-propiedad",
+      "subsanacion-discrepancias-catastrales",
+      "medicion-de-fincas",
+    ],
+    guiasRelacionadas: [
+      "cambio-titularidad-catastro-herencia",
+      "diferencia-metros-escritura-catastro-registro",
+    ],
+    faqs: [
+      {
+        question: "He vendido y me sigue llegando el IBI, ¿qué hago?",
+        answer:
+          "Compruebe primero la fecha: el recibo del año de la venta corresponde a quien era titular el 1 de enero. Si llega el de un año posterior, reúna la escritura de venta y solicite que se corrija la titularidad.",
+      },
+      {
+        question: "¿Sirve un contrato privado de compraventa?",
+        answer:
+          "La norma lo admite como documento acreditativo ante Catastro, que puede pedir pruebas adicionales. No permite inscribir la compra en el Registro de la Propiedad: para eso hace falta, con carácter general, documento público.",
+      },
+      {
+        question: "¿El inmueble responde del IBI que dejó sin pagar el vendedor?",
+        answer:
+          "Sí, puede responder. El artículo 64 de la Ley Reguladora de las Haciendas Locales deja el inmueble afecto al pago del impuesto, con responsabilidad subsidiaria. Por eso conviene comprobar las deudas de IBI antes de comprar.",
+      },
+    ],
+  },
 ];
 
 export function getGuia(slug: string): Guia | null {
