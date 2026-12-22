@@ -7,6 +7,14 @@ export interface Servicio {
   intro: string;
   cuando: string[];
   incluye: string[];
+  /** Apartados propios del servicio, con párrafos o lista. */
+  secciones?: { titulo: string; parrafos?: string[]; lista?: string[] }[];
+  /** Guías prácticas que desarrollan el servicio. */
+  guias?: string[];
+  /** Fecha de la última revisión del contenido (AAAA-MM-DD). */
+  updatedAt?: string;
+  /** Normativa oficial consultada. */
+  fuentes?: { nombre: string; href: string }[];
   faqs: { question: string; answer: string }[];
   relacionados: string[];
 }
@@ -321,36 +329,92 @@ export const SERVICIOS: readonly Servicio[] = [
   {
     slug: "cambio-titularidad-catastral",
     nombre: "Cambio de titularidad catastral",
-    title: "Cambio de titularidad catastral",
+    title: "Cambio de titularidad catastral por herencia, compra o donación",
     description:
-      "Tramitamos el cambio de titular en Catastro tras una compraventa, herencia, donación o disolución de condominio, para que el recibo del IBI llegue a quien corresponde.",
+      "Tramitamos el cambio de titular en Catastro por herencia, compraventa, donación o error en los datos: modelo 900D, documentos, plazo de dos meses y seguimiento. Jaén y Andalucía.",
     intro:
-      "El cambio de titularidad actualiza quién figura como propietario en Catastro. Cuando no se ha hecho, el IBI sigue llegando al anterior titular o a un causante fallecido, y cualquier trámite posterior se complica.",
+      "El cambio de titularidad actualiza quién figura como propietario en Catastro. Cuando no se ha hecho, el IBI sigue llegando al anterior titular o a un familiar fallecido, y cualquier trámite posterior se complica. Revisamos su título, preparamos la declaración y la seguimos hasta que Catastro resuelve.",
     cuando: [
       "Herencias en las que el inmueble sigue a nombre del fallecido.",
       "Compraventas en documento privado o antiguas.",
       "Donaciones, permutas y disoluciones de comunidad.",
-      "Errores en el nombre, el NIF o el porcentaje de propiedad.",
+      "Cambios en el usufructo o en el porcentaje de cada propietario.",
+      "Errores en el nombre, el NIF o la cuota de propiedad.",
     ],
     incluye: [
       "Revisión del título que acredita la propiedad.",
-      "Preparación de la solicitud y de la documentación.",
-      "Presentación ante Catastro.",
-      "Comprobación del alta del nuevo titular.",
+      "Comprobación de que la finca del título es la que figura en Catastro.",
+      "Preparación del modelo 900D y de la documentación.",
+      "Presentación ante Catastro con su autorización.",
+      "Atención a los requerimientos y comprobación del nuevo titular.",
+    ],
+    secciones: [
+      {
+        titulo: "Cuándo tiene que declararlo usted",
+        parrafos: [
+          "Si la transmisión consta en escritura pública o se inscribe en el Registro, y se aportó la referencia catastral, el notario o el registrador la comunican a Catastro. En ese caso no hay que presentar declaración.",
+          "Debe declararla el nuevo titular cuando no existe esa comunicación: documentos privados, escrituras sin referencia catastral o títulos antiguos que nunca llegaron a Catastro. Si hay varios obligados, basta con que la presente uno.",
+        ],
+      },
+      {
+        titulo: "Documentos necesarios",
+        lista: [
+          "Nombre, NIF y domicilio fiscal del declarante.",
+          "Referencia catastral, que aparece en el recibo del IBI.",
+          "Documento que acredite el cambio: escritura, nota simple o certificación del Registro, sentencia, contrato privado u otro.",
+          "Porcentaje que corresponde a cada propietario, si son varios, o a cada cónyuge.",
+          "Documento de representación, si lo presenta otra persona en su nombre.",
+        ],
+      },
+      {
+        titulo: "Modelo y plazo",
+        parrafos: [
+          "La declaración se presenta con el modelo 900D, que sustituyó a los modelos anteriores en 2018. Un mismo impreso sirve para varios inmuebles si se transmitieron en el mismo acto.",
+          "El plazo es de dos meses desde el día siguiente a la fecha de la escritura o del documento que formaliza el cambio. Fuera de plazo también debe presentarse, aunque puede haber sanción. Conviene hacerlo antes de recibir un requerimiento.",
+        ],
+      },
+      {
+        titulo: "Desde cuándo cambia el recibo del IBI",
+        parrafos: [
+          "El IBI se devenga el 1 de enero. El cambio se aplica en el primer devengo posterior a la transmisión: si compra en junio, el nuevo titular figura en el IBI del año siguiente.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-22",
+    guias: ["cambio-titularidad-catastro-herencia", "cambio-titularidad-catastro-compraventa"],
+    fuentes: [
+      { nombre: "Orden HAC/1293/2018, modelo 900D", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16616" },
+      { nombre: "Texto refundido de la Ley del Catastro Inmobiliario, artículos 13, 14 y 16", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4163" },
+      { nombre: "Real Decreto 417/2006, artículo 28", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-7264" },
     ],
     faqs: [
       {
         question: "¿No lo comunica el notario?",
         answer:
-          "En las escrituras recientes, notarías y registros comunican la transmisión. En documentos privados, herencias antiguas o cuando falta la referencia catastral, debe solicitarlo el interesado.",
+          "Sí, cuando hay escritura pública y se aportó la referencia catastral. En documentos privados, títulos antiguos o escrituras sin referencia catastral, debe declararlo el interesado.",
+      },
+      {
+        question: "¿Puedo hacer el cambio de titularidad yo mismo?",
+        answer:
+          "Sí. Puede presentar el modelo 900D en la Sede Electrónica del Catastro, en la Gerencia o en el ayuntamiento. Nuestra ayuda tiene sentido cuando el título es antiguo o privado, hay varios herederos o la finca no coincide con la de Catastro.",
+      },
+      {
+        question: "¿Se puede cambiar el titular con un contrato privado?",
+        answer:
+          "La norma admite el contrato privado como documento acreditativo. Catastro puede pedir más pruebas si lo considera insuficiente, así que conviene acompañarlo de recibos, justificantes de pago y cualquier otro antecedente.",
+      },
+      {
+        question: "¿Cuánto tarda Catastro en resolver?",
+        answer:
+          "El plazo máximo para resolver y notificar es de seis meses. La duración real depende de la Gerencia y de que la documentación esté completa.",
       },
       {
         question: "¿Estar en Catastro acredita la propiedad?",
         answer:
-          "No. Catastro tiene finalidad fiscal. La propiedad se acredita con el título y su inscripción en el Registro de la Propiedad.",
+          "No. La propiedad se acredita con el título y su inscripción en el Registro de la Propiedad. Cambiar el titular en Catastro no sustituye a la escritura ni a la inscripción.",
       },
     ],
-    relacionados: ["nota-simple-registro-propiedad", "declaracion-catastral", "subsanacion-discrepancias-catastrales"],
+    relacionados: ["nota-simple-registro-propiedad", "declaracion-catastral", "subsanacion-discrepancias-catastrales", "segregacion-de-fincas"],
   },
   {
     slug: "nota-simple-registro-propiedad",

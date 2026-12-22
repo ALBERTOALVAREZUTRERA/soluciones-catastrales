@@ -148,7 +148,7 @@ export default function Home() {
                 </div>
                 <div className="p-8 space-y-3">
                   {[
-                    "Declaración de Alteración (Modelo 902)",
+                    "Declaración de Alteración (Modelo 900D)",
                     "Cambio de Titularidad Catastral",
                     "Modificación de Linderos y Superficie",
                     "Obra Nueva ante Catastro",
