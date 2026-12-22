@@ -17,6 +17,17 @@ export function trackAnalyticsEvent(
 }
 
 /**
+ * Evento de contacto que corresponde a un enlace, o null si no lo es.
+ * Los wa.me sin número son botones de compartir y no cuentan.
+ */
+export function contactClickEvent(href: string) {
+  if (href.startsWith("tel:")) return "phone_click";
+  if (href.startsWith("mailto:")) return "email_click";
+  if (/^https:\/\/wa\.me\/\d/.test(href)) return "whatsapp_click";
+  return null;
+}
+
+/**
  * Notifica la descarga o exportación completada de una herramienta gratuita.
  * Muestra el diálogo voluntario de apoyo como máximo una vez por sesión.
  */
