@@ -58,9 +58,9 @@ describe("accesibilidad estructural", () => {
   });
 
   test("los CTA largos no fuerzan desplazamiento horizontal en móvil", () => {
-    const leadMagnet = readSource("src/components/shared/lead-magnet.tsx");
-    assert.match(leadMagnet, /w-full sm:w-auto/);
-    assert.match(leadMagnet, /whitespace-normal/);
+    const helpCard = readSource("src/components/shared/tool-help-card.tsx");
+    assert.match(helpCard, /flex-col gap-3 sm:flex-row/);
+    assert.doesNotMatch(helpCard, /whitespace-nowrap/);
   });
 
   test("los formularios principales anuncian carga y facilitan autocompletado", () => {

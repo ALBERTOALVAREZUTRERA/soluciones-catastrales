@@ -17,12 +17,15 @@ import {
   type FreeToolSuccessDetail,
 } from "@/lib/free-tool-feedback";
 import { GOOGLE_BUSINESS_REVIEW_URL, SITE_URL } from "@/lib/site-config";
+import { whatsappUrl } from "@/components/shared/whatsapp-fallback";
+import { toolHelpForPath, type ToolHelp } from "@/data/tool-help";
 
 export function PostDownloadReviewDialog() {
   const [open, setOpen] = useState(false);
   const [toolName, setToolName] = useState("esta herramienta");
   const [shareUrl, setShareUrl] = useState(SITE_URL);
   const [copied, setCopied] = useState(false);
+  const [help, setHelp] = useState<ToolHelp>();
 
   useEffect(() => {
     const handleSuccess = (event: Event) => {
@@ -30,6 +33,7 @@ export function PostDownloadReviewDialog() {
       setToolName(custom.detail?.toolName || "esta herramienta");
       setShareUrl(window.location.href || SITE_URL);
       setCopied(false);
+      setHelp(toolHelpForPath(window.location.pathname));
       setOpen(true);
     };
 
@@ -56,18 +60,31 @@ export function PostDownloadReviewDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-md border-slate-200 bg-white font-body">
+      <DialogContent className="max-h-[80dvh] overflow-y-auto sm:max-w-md border-slate-200 bg-white font-body">
         <DialogHeader className="space-y-3">
-          <div className="mx-auto sm:mx-0 flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 text-amber-600">
-            <Star className="h-6 w-6 fill-amber-500 text-amber-500" aria-hidden="true" />
-          </div>
           <DialogTitle className="font-headline text-xl font-bold text-primary">
             Su descarga gratuita está lista
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed text-slate-700">
-            Mantenemos <strong>{toolName}</strong> abierta, gratuita y sin registro para facilitar el trabajo a propietarios y técnicos. Si le ha resultado útil, una valoración sincera en Google o compartir el enlace nos ayuda a darle visibilidad y sostener el mantenimiento de la página.
+            <strong>{toolName}</strong> es gratis y sin registro. Si le ha resultado útil, una valoración sincera en Google nos ayuda a mantenerla.
           </DialogDescription>
         </DialogHeader>
+
+        {help && (
+          <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
+            <p className="font-bold text-primary">{help.title}</p>
+            <p className="mt-1 text-sm text-slate-700">{help.text}</p>
+            <a
+              href={whatsappUrl(help.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#116b40] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0d5432]"
+            >
+              Consultar mi caso por WhatsApp
+            </a>
+          </div>
+        )}
 
         <div className="mt-2 flex flex-col gap-3">
           <a
@@ -84,7 +101,7 @@ export function PostDownloadReviewDialog() {
             Dejar una valoración en Google
           </a>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             <a
               href={whatsappShareHref}
               target="_blank"
@@ -95,7 +112,7 @@ export function PostDownloadReviewDialog() {
                   tool_name: toolName,
                 })
               }
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#128C7E]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               Compartir por WhatsApp
