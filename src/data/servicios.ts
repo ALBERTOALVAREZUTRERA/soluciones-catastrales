@@ -1279,7 +1279,178 @@ export const SERVICIOS: readonly Servicio[] = [
           "Los aprovechamientos domésticos de menor cuantía no requieren autorización, pero sí una declaración responsable previa ante la Administración forestal.",
       },
     ],
-    relacionados: ["valoracion-forestal-arbolado", "medicion-de-fincas", "segregacion-de-fincas", "valoracion-agraria"],
+    relacionados: ["plan-prevencion-incendios-autoproteccion", "plan-tecnico-de-caza", "valoracion-forestal-arbolado", "medicion-de-fincas", "segregacion-de-fincas"],
+  },
+  {
+    slug: "plan-prevencion-incendios-autoproteccion",
+    nombre: "Prevención de incendios y autoprotección",
+    title: "Plan de prevención de incendios forestales y autoprotección",
+    description:
+      "Redactamos planes de prevención de incendios para fincas forestales y planes de autoprotección para urbanizaciones, campings e instalaciones junto al monte. Jaén y Andalucía.",
+    intro:
+      "Son dos documentos distintos. El plan de prevención organiza los trabajos que reducen el riesgo de incendio en una finca forestal. El plan de autoprotección indica cómo actuar y evacuar si el fuego amenaza una urbanización, un camping o una instalación. Le decimos cuál necesita y lo preparamos.",
+    cuando: [
+      "Tiene una finca forestal o una dehesa sin plan técnico de ordenación.",
+      "Su plan de prevención está caducado o hay que revisarlo.",
+      "Debe acreditar los trabajos de prevención realizados.",
+      "Gestiona una urbanización, un camping o un alojamiento junto al monte.",
+      "El ayuntamiento o la Junta le han pedido un plan de autoprotección.",
+    ],
+    incluye: [
+      "Visita y estudio de la vegetación, los accesos y las construcciones.",
+      "Valoración del riesgo de incendio.",
+      "Fajas, desbroces, cortafuegos, caminos y puntos de agua necesarios.",
+      "Cartografía y calendario de trabajos.",
+      "Medios, avisos y evacuación, en los planes de autoprotección.",
+      "Presentación ante la Junta de Andalucía o el ayuntamiento.",
+    ],
+    secciones: [
+      {
+        titulo: "Plan de prevención: para fincas forestales",
+        parrafos: [
+          "La Ley 3/2026, de Montes de Andalucía, lo exige cuando el monte no tiene un instrumento de ordenación aprobado. Si ya tiene un plan técnico o un proyecto de ordenación, las medidas contra incendios van incluidas en él.",
+          "En montes de más de 400 hectáreas debe redactarlo un profesional con titulación forestal universitaria. Hasta esa superficie puede hacerlo el propietario con el formulario oficial, y nosotros podemos prepararlo por usted.",
+          "Lo aprueba la Consejería competente en materia forestal. Los propietarios de fincas colindantes pueden presentar un plan conjunto.",
+        ],
+      },
+      {
+        titulo: "Plan de autoprotección: para personas e instalaciones",
+        parrafos: [
+          "Es obligatorio en las Zonas de Peligro para los núcleos de población aislada, las urbanizaciones, los campings, las empresas y las instalaciones o actividades. También para las empresas y asociaciones que realizan explotación forestal en esas zonas.",
+          "Se presenta en el ayuntamiento, que lo aprueba y lo incorpora a su plan local de emergencia. En actividades nuevas, el plazo es de seis meses desde la autorización de emplazamiento o funcionamiento.",
+        ],
+      },
+      {
+        titulo: "Medidas básicas junto al monte",
+        lista: [
+          "Faja de seguridad de al menos 15 metros, sin residuos, matorral ni hierba seca. Los árboles pueden mantenerse aclarados.",
+          "Caminos privados y cunetas limpios de vegetación seca.",
+          "Tomas de agua accesibles y señalizadas para los vehículos de extinción, cuando el plan las exija.",
+          "En los campings, extintores de agua y una reserva mínima de 7.000 litros.",
+        ],
+      },
+      {
+        titulo: "Revisión y certificado de los trabajos",
+        parrafos: [
+          "La Ley 3/2026 obliga a acreditar cada cinco años los trabajos de prevención con un certificado de un profesional con titulación forestal universitaria. También prevé revisar los planes cada diez años.",
+          "El reglamento anterior, que se sigue aplicando en lo que no contradiga a la ley, fijaba una vigencia de unos cinco años. Por eso conviene comprobar la fecha y la resolución de cada plan.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-23",
+    fuentes: [
+      { nombre: "Ley 3/2026, de Montes de Andalucía, artículos 98, 100 y 102", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7559" },
+      { nombre: "Ley 5/1999, de Prevención y Lucha contra los Incendios Forestales, artículos 3 y 42 a 44", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1999-17140" },
+      { nombre: "Decreto 247/2001, Reglamento de Prevención y Lucha contra los Incendios Forestales, artículos 9, 24, 25 y 33", href: "https://noticias.juridicas.com/base_datos/CCAA/an-d247-2001.html" },
+    ],
+    faqs: [
+      {
+        question: "¿Necesito un plan si mi finca es pequeña?",
+        answer:
+          "La ley permite que un reglamento fije una superficie mínima por debajo de la cual no haga falta. Mientras tanto, conviene comprobar si el terreno es forestal y si tiene ya un plan. Con la referencia catastral podemos orientarle.",
+      },
+      {
+        question: "¿Un cortijo o una casa aislada necesita plan de autoprotección?",
+        answer:
+          "Depende de su ubicación y de su uso. La obligación se refiere a núcleos de población aislada, urbanizaciones e instalaciones o actividades en Zona de Peligro. La faja de seguridad de 15 metros sí se exige a las edificaciones en general. Lo comprobamos en cada caso.",
+      },
+      {
+        question: "¿Cuál es la época de más riesgo?",
+        answer:
+          "En Andalucía, la época de peligro alto va del 1 de junio al 15 de octubre. Es mejor preparar el plan y hacer los trabajos en otoño e invierno.",
+      },
+      {
+        question: "¿Me conviene más un plan de prevención o un plan técnico de ordenación?",
+        answer:
+          "Si quiere aprovechar madera, leña o corcho de forma regular, suele interesar el plan técnico, porque ya incluye la prevención de incendios. Si solo necesita cumplir con la prevención, basta con el plan de prevención.",
+      },
+      {
+        question: "¿Qué pasa si no tengo el plan?",
+        answer:
+          "No elaborar un plan obligatorio está tipificado como infracción. La sanción depende de cada caso.",
+      },
+    ],
+    relacionados: ["ordenacion-de-montes", "plan-tecnico-de-caza", "valoracion-forestal-arbolado", "medicion-de-fincas"],
+  },
+  {
+    slug: "plan-tecnico-de-caza",
+    nombre: "Plan técnico de caza",
+    title: "Plan técnico de caza para cotos en Jaén y Andalucía",
+    description:
+      "Redactamos y tramitamos planes técnicos de caza para cotos de caza mayor y menor: censos, capturas, cartografía, renovación y modificaciones ante la Junta de Andalucía.",
+    intro:
+      "El plan técnico de caza es el documento que permite cazar en un coto. Recoge qué especies hay, cuántas piezas se pueden abatir, con qué modalidades y qué zonas quedan en reserva. Es obligatorio en todos los terrenos cinegéticos de Andalucía y sin un plan en vigor no se puede cazar.",
+    cuando: [
+      "Va a constituir un coto de caza.",
+      "Su plan termina esta temporada y hay que renovarlo.",
+      "Ha incorporado o retirado fincas del coto.",
+      "Quiere cambiar especies, cupos o modalidades.",
+      "Varios cotos colindantes quieren gestionar la caza en común.",
+    ],
+    incluye: [
+      "Estudio del coto, sus límites y su documentación.",
+      "Censos de las especies cinegéticas y datos del resto de la fauna.",
+      "Propuesta de capturas, modalidades y medidas de gestión.",
+      "Cartografía con zona de reserva, manchas, itinerarios de censo y zonas de seguridad.",
+      "Firma y presentación electrónica ante la Junta de Andalucía.",
+    ],
+    secciones: [
+      {
+        titulo: "Cuánto dura y cuándo hay que renovarlo",
+        parrafos: [
+          "La vigencia es de cinco años y se cuenta por temporadas completas, del 1 de junio al 31 de mayo. En los cotos acogidos a evaluación continua es indefinida, mientras cumplan sus requisitos.",
+          "Presente el nuevo plan al menos tres meses antes de que termine el actual. Si lo hace y la Junta no ha resuelto a tiempo, el plan se prorroga hasta que haya resolución. Si se presenta más tarde, no podrá cazar hasta que se apruebe el nuevo.",
+        ],
+      },
+      {
+        titulo: "Cuándo basta una modificación y cuándo hace falta otro plan",
+        lista: [
+          "Modificación: si cambia hasta el 25 por ciento de la superficie del coto o quiere una gestión no prevista en el plan.",
+          "Plan nuevo: si cambia más del 25 por ciento de la superficie, si instala cercados no previstos que superen ese porcentaje o si implanta un sistema de calidad cinegética.",
+        ],
+      },
+      {
+        titulo: "Superficie mínima de un coto",
+        parrafos: [
+          "Con carácter general, 250 hectáreas si el aprovechamiento principal es la caza menor y 500 si es la caza mayor. En los cotos deportivos son 500 y 1.000 hectáreas, respectivamente.",
+          "Antes de solicitar el coto comprobamos la superficie, los límites y los derechos de caza sobre cada parcela. Es donde aparecen más problemas.",
+        ],
+      },
+      {
+        titulo: "La memoria anual es aparte",
+        parrafos: [
+          "El titular del coto debe presentar cada año, antes del 15 de junio, la memoria de actividades de la temporada anterior. Recoge las capturas, las cacerías celebradas y las repoblaciones. Podemos ayudarle a prepararla.",
+        ],
+      },
+    ],
+    updatedAt: "2026-12-23",
+    fuentes: [
+      { nombre: "Decreto 126/2017, Reglamento de Ordenación de la Caza en Andalucía, artículos 12 a 16 y 37", href: "https://www.juntadeandalucia.es/boja/2017/149/5" },
+      { nombre: "Junta de Andalucía, trámite de aprobación de planes técnicos de caza", href: "https://www.juntadeandalucia.es/servicios/sede/tramites/procedimientos/detalle/747.html" },
+    ],
+    faqs: [
+      {
+        question: "¿Quién firma el plan técnico de caza?",
+        answer:
+          "Un técnico competente, junto con la persona o entidad titular del aprovechamiento. En nuestro caso lo redacta y firma un ingeniero técnico forestal.",
+      },
+      {
+        question: "¿Cuánto tarda la Junta en aprobarlo?",
+        answer:
+          "El plazo general es de tres meses. Si no hay respuesta en ese tiempo, el plan se entiende desestimado. En los planes integrados de varios cotos, el plazo es de seis meses.",
+      },
+      {
+        question: "¿Puedo cazar mientras se tramita la renovación?",
+        answer:
+          "Solo si presentó el nuevo plan con al menos tres meses de antelación. En ese caso se prorroga la última temporada del plan anterior hasta que la Junta resuelva.",
+      },
+      {
+        question: "¿Cuándo conviene empezar?",
+        answer:
+          "Con tiempo suficiente para hacer los censos en la época adecuada. Si el plan termina el 31 de mayo, lo prudente es empezar el otoño anterior y presentarlo antes de finales de febrero.",
+      },
+    ],
+    relacionados: ["ordenacion-de-montes", "plan-prevencion-incendios-autoproteccion", "medicion-de-fincas", "valoracion-forestal-arbolado"],
   },
   {
     slug: "valoracion-forestal-arbolado",
