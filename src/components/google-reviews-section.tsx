@@ -13,10 +13,35 @@ export type VerifiedGoogleReview = {
 };
 
 /**
- * Reseñas reales publicadas en el Perfil de Empresa verificado en Google.
- * Se mantiene vacío mientras la ficha no tenga reseñas publicadas para no mostrar testimonios sin respaldo.
+ * Reseñas reales de la ficha de Google, copiadas literalmente el 23/12/2026.
+ * Añadir solo reseñas publicadas en la ficha, sin corregir el texto.
  */
-export const VERIFIED_GOOGLE_REVIEWS: VerifiedGoogleReview[] = [];
+export const VERIFIED_GOOGLE_REVIEWS: VerifiedGoogleReview[] = [
+  {
+    author: "kodowi",
+    context: "Reseña en Google, diciembre de 2026.",
+    rating: 5,
+    comment: "Su página web va perfecta. He conseguido en medio minuto lo que llevo horas intentando en otras páginas.",
+  },
+  {
+    author: "Clara Lapeña",
+    context: "Reseña en Google, diciembre de 2026.",
+    rating: 5,
+    comment: "Genial , el conversor!! gracias",
+  },
+  {
+    author: "Jesus P",
+    context: "Reseña en Google, diciembre de 2026.",
+    rating: 5,
+    comment: "Grandes Profesionales",
+  },
+  {
+    author: "robert",
+    context: "Reseña en Google, diciembre de 2026.",
+    rating: 5,
+    comment: "Genial",
+  },
+];
 
 export function GoogleReviewsSection() {
   const hasReviews = VERIFIED_GOOGLE_REVIEWS.length > 0;
