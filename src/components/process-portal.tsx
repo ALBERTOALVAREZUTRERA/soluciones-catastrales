@@ -217,6 +217,9 @@ export function ProcessPortal() {
                       <SelectItem value="subsanacion">Subsanación de Discrepancias Catastrales</SelectItem>
                       <SelectItem value="nota-simple">Nota Simple del Registro de la Propiedad</SelectItem>
                       <SelectItem value="proyecto-agrario">Proyecto de Caseta o Nave Agraria</SelectItem>
+                      <SelectItem value="montes">Ordenación de Montes / Plan Técnico</SelectItem>
+                      <SelectItem value="incendios">Prevención de Incendios / Autoprotección</SelectItem>
+                      <SelectItem value="caza">Plan Técnico de Caza</SelectItem>
                       <SelectItem value="titularidad">Cambio de Titularidad Catastral</SelectItem>
                       <SelectItem value="ibi">Revisión de Valor / Impuesto IBI</SelectItem>
                       <SelectItem value="segregacion">Segregación / Agrupación de Fincas</SelectItem>

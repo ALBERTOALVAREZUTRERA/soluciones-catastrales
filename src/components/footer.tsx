@@ -44,6 +44,9 @@ export function Footer() {
               <li><Link href="/servicios/rectificacion-de-cabida" className="hover:text-accent">Exceso y rectificación de cabida</Link></li>
               <li><Link href="/servicios/inmatriculacion-expediente-de-dominio" className="hover:text-accent">Inmatriculación y expediente de dominio</Link></li>
               <li><Link href="/servicios/obra-nueva-antigua-certificado-antiguedad" className="hover:text-accent">Obra nueva antigua y antigüedad</Link></li>
+              <li><Link href="/servicios/ordenacion-de-montes" className="hover:text-accent">Ordenación de montes</Link></li>
+              <li><Link href="/servicios/plan-prevencion-incendios-autoproteccion" className="hover:text-accent">Prevención de incendios y autoprotección</Link></li>
+              <li><Link href="/servicios/plan-tecnico-de-caza" className="hover:text-accent">Plan técnico de caza</Link></li>
               <li><Link href="/servicios/representacion-grafica-alternativa" className="hover:text-accent">Representación gráfica alternativa e ICUC</Link></li>
               <li><Link href="/servicios/subsanacion-discrepancias-catastrales" className="hover:text-accent">Subsanación de discrepancias catastrales</Link></li>
               <li><Link href="/servicios/revision-valor-catastral-ibi" className="hover:text-accent">Revisión de valor catastral e IBI</Link></li>
