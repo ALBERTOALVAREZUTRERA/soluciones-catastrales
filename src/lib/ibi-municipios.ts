@@ -41,6 +41,15 @@ export const IBI_PROVINCE_AVERAGE = {
     IBI_MUNICIPIOS.length,
 };
 
+/** Pares de municipios de Jaén para comparar cuotas con bases fijas. */
+export const IBI_COMPARISONS: Readonly<Record<string, string>> = {
+  arjonilla: "arjona",
+  "castillo-de-locubin": "alcala-la-real",
+  hornos: "segura-de-la-sierra",
+  "la-carolina": "carboneros",
+  rus: "canena",
+};
+
 export function getIbiMunicipio(slug: string) {
   return IBI_MUNICIPIOS.find((item) => item.slug === slug) ?? null;
 }

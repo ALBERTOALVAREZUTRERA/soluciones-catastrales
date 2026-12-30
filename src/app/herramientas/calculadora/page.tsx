@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { slugifyMunicipio } from "@/lib/ibi-municipios";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -532,7 +533,8 @@ export default function CalculadoraPage() {
                                                         {municipalIbiReference && (
                                                             <p className="text-[10px] font-medium text-emerald-700">
                                                                 IBI {JAEN_MUNICIPAL_IBI_TAX_YEAR}: urbano general {(municipalIbiReference.generalUrbanRate * 100).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}% · rústico {(municipalIbiReference.rusticRate * 100).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}%. Catastro consultado el {JAEN_MUNICIPAL_IBI_VERIFIED_ON.split("-").reverse().join("/")}.{' '}
-                                                                <a href={getOfficialJaenIbiSourceUrl()} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Fuente oficial</a>.
+                                                                <a href={getOfficialJaenIbiSourceUrl()} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Fuente oficial</a>.{' '}
+                                                                <Link href={`/ibi/${slugifyMunicipio(municipalIbiReference.name)}`} className="underline underline-offset-2">Ejemplos de cuota en {municipalIbiReference.name}</Link>.
                                                             </p>
                                                         )}
                                                     </div>

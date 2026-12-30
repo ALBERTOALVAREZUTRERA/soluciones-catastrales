@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createPageMetadata } from "@/lib/site-config";
 
 export const metadata = createPageMetadata({
@@ -63,6 +64,10 @@ export default function Privacidad() {
                     Aplicamos medidas técnicas y organizativas orientadas a proteger la integridad y confidencialidad de los datos y a impedir accesos no autorizados.
                 </p>
             </section>
+            <p className="mb-8">
+                Para revisar su elección sobre la medición del uso de la web, consulte{" "}
+                <Link href="/legal/cookies" className="text-primary underline">cómo cambiar las preferencias de cookies</Link>.
+            </p>
         </main>
     );
 }

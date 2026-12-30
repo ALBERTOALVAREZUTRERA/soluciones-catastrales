@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createPageMetadata } from "@/lib/site-config";
 
 export const metadata = createPageMetadata({
@@ -9,7 +10,7 @@ export const metadata = createPageMetadata({
 export default function Cookies() {
     return (
         <main id="contenido-principal" tabIndex={-1} className="max-w-4xl mx-auto px-6 py-20 font-sans text-slate-800">
-            <h1 className="text-3xl font-bold mb-8 border-b pb-4 text-primary">Política de Cookies</h1>
+            <h1 className="text-3xl font-bold mb-8 border-b pb-4 text-primary">Política de cookies.</h1>
 
             <section className="mb-8">
                 <h2 className="text-xl font-bold mb-4">1. ¿Qué son las cookies?</h2>
@@ -36,7 +37,11 @@ export default function Cookies() {
             <section className="mb-8">
                 <h2 className="text-xl font-bold mb-4">3. Consentimiento y retirada</h2>
                 <p>
-                    Al acceder por primera vez puede aceptar o rechazar las cookies opcionales. La decisión se almacena localmente en su navegador. Puede volver a abrir el panel mediante el botón “Cookies” situado en la esquina inferior izquierda y modificar su elección en cualquier momento.
+                    La primera vez que acceda a Soluciones Catastrales puede elegir «Rechazar opcionales» o «Aceptar analítica». El navegador guarda su elección en este dispositivo.
+                </p>
+                <p className="mt-3">
+                    Para cambiarla, pulse «Cookies» y seleccione la nueva opción en el panel. Si utiliza otro navegador o dispositivo, revise allí sus preferencias. Consulte también la{" "}
+                    <Link href="/legal/privacidad" className="text-primary underline">política de privacidad</Link>.
                 </p>
             </section>
 
