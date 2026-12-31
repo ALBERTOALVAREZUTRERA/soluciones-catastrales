@@ -9,8 +9,11 @@ import {
   getOfficialJaenIbiSourceUrl,
 } from "@/data/cadastral-municipal-ibi";
 import {
+  IBI_COMPARISONS,
   IBI_MUNICIPIOS,
   IBI_PROVINCE_AVERAGE,
+  formatEuros,
+  getIbiMunicipio,
   formatRate,
 } from "@/lib/ibi-municipios";
 import { absoluteUrl, createPageMetadata } from "@/lib/site-config";
@@ -56,6 +59,26 @@ export default function IbiIndexPage() {
           Pulse sobre un municipio para ver un ejemplo de cuota y cómo revisar su
           recibo.
         </p>
+
+        <section className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5">
+          <h2 className="font-headline text-xl font-bold text-primary">Cuánto cambia la cuota de un municipio a otro.</h2>
+          <p className="mt-2 text-slate-700">
+            Estos cinco ejemplos usan la misma base liquidable urbana de {formatEuros(60_000)}.
+            Abra cada ficha para comparar también el IBI rústico con el de otro municipio.
+          </p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {Object.keys(IBI_COMPARISONS).map((slug) => {
+              const town = getIbiMunicipio(slug);
+              return town && (
+                <li key={slug}>
+                  <Link href={`/ibi/${slug}`} className="font-semibold text-primary underline underline-offset-4">
+                    {town.name}
+                  </Link>{" "}· {formatEuros(60_000 * town.generalUrbanRate)}.
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
         <div className="mt-10 overflow-x-auto rounded-xl border">
           <table className="w-full text-left text-sm">

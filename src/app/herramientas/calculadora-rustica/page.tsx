@@ -1,5 +1,6 @@
 import React from 'react'
 import { RusticCalculator } from '@/components/tools/rustic-calculator'
+import Link from 'next/link'
 import { ToolSeoSection } from '@/components/shared/tool-seo-section'
 import { ToolHelpCard } from '@/components/shared/tool-help-card'
 import { WhatsAppButton } from "@/components/whatsapp-button";
@@ -27,6 +28,12 @@ export default function CalculadoraRusticaPage() {
 
                 <div className="max-w-5xl mx-auto space-y-8">
                     <ToolHelpCard tool="calculadora-rustica" />
+                    <p className="text-sm leading-relaxed text-slate-700">
+                        Si la escritura expresa la cabida en fanegas o cuerdas, use el{' '}
+                        <Link className="font-semibold text-primary underline" href="/herramientas/conversor-medidas-agrarias">conversor de medidas agrarias</Link>.
+                        Para comprobar el recibo, consulte el{' '}
+                        <Link className="font-semibold text-primary underline" href="/ibi">tipo de IBI rústico de su municipio en Jaén</Link>.
+                    </p>
                     <ToolSeoSection toolKey="calculadora-rustica" />
                     <CrossSelling currentTool="calculadora-rustica" />
                 </div>

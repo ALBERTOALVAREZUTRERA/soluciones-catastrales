@@ -11,6 +11,7 @@ import {
   getOfficialJaenIbiSourceUrl,
 } from "@/data/cadastral-municipal-ibi";
 import {
+  IBI_COMPARISONS,
   IBI_MUNICIPIOS,
   IBI_PROVINCE_AVERAGE,
   formatEuros,
@@ -56,14 +57,16 @@ export default async function IbiMunicipioPage({ params }: Props) {
     (offset) => IBI_MUNICIPIOS[(index + offset) % total],
   );
 
+  const peer = getIbiMunicipio(IBI_COMPARISONS[item.slug] ?? "");
+
   const faqs = [
     {
       question: `¿Cuál es el tipo de IBI urbano en ${item.name} en ${YEAR}?`,
-      answer: `El tipo de gravamen general del IBI urbano en ${item.name} es del ${formatRate(item.generalUrbanRate)} sobre la base liquidable. Con un valor catastral de ${formatEuros(EXAMPLE_URBAN_VALUE)}, la cuota íntegra sería de ${formatEuros(urbanFee)}, antes de bonificaciones.`,
+      answer: `El tipo de gravamen general del IBI urbano en ${item.name} es del ${formatRate(item.generalUrbanRate)} sobre la base liquidable. Con una base liquidable de ${formatEuros(EXAMPLE_URBAN_VALUE)}, la cuota íntegra sería de ${formatEuros(urbanFee)}, antes de bonificaciones.`,
     },
     {
       question: `¿Cuánto se paga de IBI rústico en ${item.name}?`,
-      answer: `El tipo del IBI rústico en ${item.name} es del ${formatRate(item.rusticRate)}. Una finca con ${formatEuros(EXAMPLE_RUSTIC_VALUE)} de valor catastral tendría una cuota íntegra de ${formatEuros(rusticFee)}.`,
+      answer: `El tipo del IBI rústico en ${item.name} es del ${formatRate(item.rusticRate)}. Una finca con ${formatEuros(EXAMPLE_RUSTIC_VALUE)} de base liquidable tendría una cuota íntegra de ${formatEuros(rusticFee)}.`,
     },
     {
       question: `¿Cuándo se revisaron los valores catastrales de ${item.name}?`,
@@ -71,7 +74,7 @@ export default async function IbiMunicipioPage({ params }: Props) {
     },
     {
       question: `¿Cómo puedo reclamar si pago IBI de más en ${item.name}?`,
-      answer: `El IBI se calcula sobre el valor catastral. Si los datos del inmueble en Catastro (superficie, uso, antigüedad, tipología o cultivo) no coinciden con la realidad, puede solicitarse su corrección y, en su caso, la devolución de ingresos indebidos de los ejercicios no prescritos. Requiere documentación técnica que acredite el error.`,
+      answer: `Compruebe la base liquidable y el tipo que figuran en el recibo del IBI. Si los datos del inmueble en Catastro (superficie, uso, antigüedad, tipología o cultivo) no coinciden con la realidad, puede solicitarse su corrección y, en su caso, la devolución de ingresos indebidos de los ejercicios no prescritos. Requiere documentación técnica que acredite el error.`,
     },
   ];
 
@@ -137,27 +140,46 @@ export default async function IbiMunicipioPage({ params }: Props) {
         </h2>
         <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
           <li>
-            Vivienda con valor catastral de {formatEuros(EXAMPLE_URBAN_VALUE)}: cuota
+            Vivienda con una base liquidable de {formatEuros(EXAMPLE_URBAN_VALUE)} y una cuota
             íntegra de <strong>{formatEuros(urbanFee)}</strong> al año.
           </li>
           <li>
-            Finca rústica con valor catastral de {formatEuros(EXAMPLE_RUSTIC_VALUE)}:
+            Finca rústica con una base liquidable de {formatEuros(EXAMPLE_RUSTIC_VALUE)} y una
             cuota íntegra de <strong>{formatEuros(rusticFee)}</strong> al año.
           </li>
         </ul>
         <p className="mt-4 text-sm text-slate-600">
-          Cálculo orientativo: cuota = base liquidable × tipo de gravamen, sin
-          reducciones, recargos ni bonificaciones de la ordenanza municipal.
+          Para comprobar la cuota íntegra, multiplique la base liquidable del recibo por el tipo de gravamen y divida entre 100 si el tipo está expresado en porcentaje.
+          La base liquidable puede diferir del valor catastral. Consulte el{" "}
+          <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214#a71" className="underline underline-offset-4">artículo 71 de la Ley Reguladora de las Haciendas Locales</a>.
         </p>
+
+        {peer && (
+          <section className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5">
+            <h2 className="font-headline text-xl font-bold text-primary">
+              Comparación del IBI de {item.name} y {peer.name} en {YEAR}.
+            </h2>
+            <p className="mt-3 leading-relaxed text-slate-700">
+              Para una misma base liquidable urbana de {formatEuros(EXAMPLE_URBAN_VALUE)},
+              la cuota íntegra sería de {formatEuros(urbanFee)} en {item.name} y de{" "}
+              {formatEuros(EXAMPLE_URBAN_VALUE * peer.generalUrbanRate)} en{" "}
+              <Link className="font-semibold text-primary underline underline-offset-4" href={`/ibi/${peer.slug}`}>{peer.name}</Link>.
+            </p>
+            <p className="mt-3 leading-relaxed text-slate-700">
+              Con una base liquidable rústica de {formatEuros(EXAMPLE_RUSTIC_VALUE)}, la cuota
+              sería de {formatEuros(rusticFee)} en {item.name} y de{" "}
+              {formatEuros(EXAMPLE_RUSTIC_VALUE * peer.rusticRate)} en {peer.name}.
+              La comparación mantiene fija la base para aislar el efecto del tipo municipal.
+            </p>
+          </section>
+        )}
 
         <h2 className="mt-12 font-headline text-2xl font-bold text-primary">
           Cuándo conviene revisar el valor catastral
         </h2>
         <p className="mt-4 leading-relaxed text-slate-700">
           Los valores catastrales de {item.name} proceden de una valoración colectiva
-          de {item.lastValuationYear}, hace {yearsSinceValuation} años. El tipo de
-          gravamen lo fija el Ayuntamiento y no es reclamable, pero la base sobre la
-          que se aplica sí puede corregirse cuando Catastro describe mal el inmueble.
+          de {item.lastValuationYear}, hace {yearsSinceValuation} años. Compruebe el tipo aplicado con la ordenanza del ejercicio y contraste la descripción catastral con las características reales del inmueble.
           Los errores más frecuentes son los siguientes.
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Scale } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -25,6 +26,19 @@ export default function ConversorMedidasAgrariasPage() {
           />
 
           <AgrarianConverter />
+
+          <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-6 text-slate-700">
+            <h2 className="font-headline text-xl font-bold text-primary">Cómo comparar la cabida de una escritura con Catastro.</h2>
+            <p>
+              Si el título indica 2 hectáreas, 35 áreas y 40 centiáreas, sume 20.000, 3.500 y 40 m².
+              La superficie es de 23.540 m². Si la parcela figura en Catastro con 23.700 m², la diferencia es de 160 m².
+            </p>
+            <p>
+              Si el título emplea fanegas, compruebe primero la equivalencia del término municipal.
+              Antes de atribuir la diferencia a un lindero, compruebe que compara las mismas parcelas en el{" "}
+              <Link className="font-semibold text-primary underline" href="/herramientas/visor-catastral">visor catastral</Link>.
+            </p>
+          </section>
 
           <ToolHelpCard tool="medidas-agrarias" />
           <ToolSeoSection toolKey="medidas-agrarias" />

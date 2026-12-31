@@ -86,8 +86,10 @@ export default function Home() {
             ¿Quiere saber qué tipo de IBI aplica su ayuntamiento?{" "}
             <Link href="/ibi" className="font-semibold text-primary underline underline-offset-4">
               Consulte los tipos de IBI de los municipios de Jaén
-            </Link>
-            .
+            </Link>. Si su escritura indica fanegas o cuerdas, utilice el{" "}
+            <Link href="/herramientas/conversor-medidas-agrarias" className="font-semibold text-primary underline underline-offset-4">
+              conversor de medidas agrarias a metros cuadrados
+            </Link>.
           </p>
         </div>
       </section>
