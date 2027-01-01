@@ -1,7 +1,28 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { generateDXFWithBackend } from "../../src/lib/backend-api";
+import { generateDXFWithBackend, queryCatastro } from "../../src/lib/backend-api";
+
+test("la consulta catastral reintenta una sola vez ante un error 5xx", async () => {
+  const originalFetch = globalThis.fetch;
+  const replies = [500, 200, 500, 500, 400];
+  let calls = 0;
+  globalThis.fetch = (async () => {
+    calls += 1;
+    return Response.json({ ok: true }, { status: replies.shift() });
+  }) as typeof fetch;
+
+  try {
+    assert.deepEqual(await queryCatastro("/catastro/buscar-rc", {}), { ok: true });
+    assert.equal(calls, 2);
+    await assert.rejects(queryCatastro("/catastro/buscar-rc", {}), /HTTP 500/);
+    assert.equal(calls, 4);
+    await assert.rejects(queryCatastro("/catastro/buscar-rc", {}), /HTTP 400/);
+    assert.equal(calls, 5);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
 
 
 test("la descarga conserva el archivo binario generado", async () => {
