@@ -131,9 +131,18 @@ def _request_xml(base_url: str, method: str, params: dict[str, object]) -> ET.El
             context=ssl.create_default_context(),
             timeout=REQUEST_TIMEOUT_SECONDS,
             service="catastro_wcf",
+            # Catastro corta conexiones en ráfagas (ConnectionResetError). Un
+            # tercer intento con pausas de 0,3 y 0,6 s absorbe casi todas.
+            attempts=3,
+            base_delay_seconds=0.3,
         ) as response:
             payload = response.read(MAX_RESPONSE_BYTES + 1)
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        TimeoutError,
+        ConnectionError,
+    ) as exc:
         raise CatastroUpstreamError(
             "El servicio del Catastro no está disponible temporalmente"
         ) from exc
