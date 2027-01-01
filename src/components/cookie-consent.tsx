@@ -97,10 +97,10 @@ export function CookieConsentBanner() {
 
   return (
     <aside
-      className="sticky bottom-3 z-[100] mx-auto my-3 w-[calc(100%-1.5rem)] max-w-3xl rounded-xl border border-slate-200 bg-white p-3 font-sans shadow-xl md:p-4"
+      className="cookie-banner sticky bottom-2 z-[100] mx-auto my-2 w-[calc(100%-1rem)] max-w-3xl rounded-xl border border-slate-200 bg-white p-2 font-sans shadow-xl md:bottom-3 md:my-3 md:p-4"
       aria-label="Configuración de cookies"
     >
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">
         <div className="flex max-w-xl flex-wrap items-center gap-x-1 text-xs leading-relaxed text-slate-700 md:text-sm">
           <p>Cookies técnicas.</p>
           <p>Analítica opcional de Google y Meta.</p>
@@ -111,7 +111,8 @@ export function CookieConsentBanner() {
             Más información
           </Link>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 min-[400px]:flex-row min-[400px]:justify-center">
+        {/* En móvil, dos botones en una fila: el aviso ocupa un tercio menos de alto. */}
+        <div className="grid shrink-0 grid-cols-2 gap-2 [&>button]:px-2 md:flex">
           <Button
             type="button"
             variant="outline"
