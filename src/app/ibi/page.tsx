@@ -129,8 +129,8 @@ export default function IbiIndexPage() {
             <Link href="/herramientas/calculadora" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary">
               Calcular mi valor catastral
             </Link>
-            <Link href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 px-6 py-3 font-bold">
-              Solicitar revisión técnica
+            <Link href="/servicios/reduccion-ibi" className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 px-6 py-3 font-bold">
+              Solicitar la revisión del IBI.
             </Link>
           </div>
         </div>

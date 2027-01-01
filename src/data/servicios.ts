@@ -358,11 +358,9 @@ export const SERVICIOS: readonly Servicio[] = [
   {
     slug: "cambio-titularidad-catastral",
     nombre: "Cambio de titularidad catastral",
-    title: "Cambio de titularidad catastral por herencia, compra o donación",
-    description:
-      "Tramitamos el cambio de titular en Catastro por herencia, compraventa, donación o error en los datos: modelo 900D, documentos, plazo de dos meses y seguimiento. Jaén y Andalucía.",
-    intro:
-      "El cambio de titularidad actualiza quién figura como propietario en Catastro. Cuando no se ha hecho, el IBI sigue llegando al anterior titular o a un familiar fallecido, y cualquier trámite posterior se complica. Revisamos su título, preparamos la declaración y la seguimos hasta que Catastro resuelve.",
+    title: "Cambio de titularidad en Catastro por herencia o compra.",
+    description: "¿Sigue figurando el vendedor o un familiar fallecido? Revisamos su escritura, las cuotas y la comunicación a Catastro. Pida presupuesto para el cambio de titular.",
+    intro: "Si el inmueble sigue a nombre del vendedor o de un familiar fallecido, compare la escritura con los datos actuales del Catastro. Un recibo antiguo del IBI no basta para saber si falta el cambio. Comprobamos la referencia de cada finca, los derechos y los porcentajes antes de presentar una nueva declaración.",
     cuando: [
       "Herencias en las que el inmueble sigue a nombre del fallecido.",
       "Compraventas en documento privado o antiguas.",
@@ -379,9 +377,16 @@ export const SERVICIOS: readonly Servicio[] = [
     ],
     secciones: [
       {
+        titulo: "Precio del cambio de titularidad catastral.",
+        parrafos: [
+          "Para preparar el presupuesto, indique cuántas fincas hay, si se trata de una compra, una herencia o una donación y si dispone de escritura. Para esta primera consulta basta con describir el caso, sin enviar datos bancarios ni documentos de identidad.",
+          "Los honorarios dependen del número de referencias, los titulares y la documentación que debamos contrastar. Si la escritura incluye una vivienda y una plaza de garaje, comprobamos por separado si cada referencia se ha actualizado."
+        ]
+      },
+      {
         titulo: "Cuándo tiene que declararlo usted",
         parrafos: [
-          "Si la transmisión consta en escritura pública o se inscribe en el Registro, y se aportó la referencia catastral, el notario o el registrador la comunican a Catastro. En ese caso no hay que presentar declaración.",
+          "Compruebe si la escritura indica que el cambio se comunica al Catastro y a qué fincas afecta. Si la operación cumple los requisitos de comunicación notarial o registral, no tiene que duplicar el trámite con el modelo 900D.",
           "Debe declararla el nuevo titular cuando no existe esa comunicación: documentos privados, escrituras sin referencia catastral o títulos antiguos que nunca llegaron a Catastro. Si hay varios obligados, basta con que la presente uno.",
         ],
       },
@@ -409,7 +414,7 @@ export const SERVICIOS: readonly Servicio[] = [
         ],
       },
     ],
-    updatedAt: "2026-12-22",
+    updatedAt: "2027-01-01",
     guias: ["cambio-titularidad-catastro-herencia", "cambio-titularidad-catastro-compraventa"],
     fuentes: [
       { nombre: "Orden HAC/1293/2018, modelo 900D", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16616" },
@@ -443,7 +448,7 @@ export const SERVICIOS: readonly Servicio[] = [
           "No. La propiedad se acredita con el título y su inscripción en el Registro de la Propiedad. Cambiar el titular en Catastro no sustituye a la escritura ni a la inscripción.",
       },
     ],
-    relacionados: ["nota-simple-registro-propiedad", "declaracion-catastral", "subsanacion-discrepancias-catastrales", "segregacion-de-fincas"],
+    relacionados: ["reduccion-ibi", "nota-simple-registro-propiedad", "declaracion-catastral", "subsanacion-discrepancias-catastrales", "segregacion-de-fincas"],
   },
   {
     slug: "nota-simple-registro-propiedad",
@@ -1166,37 +1171,135 @@ export const SERVICIOS: readonly Servicio[] = [
   },
   {
     slug: "revision-valor-catastral-ibi",
-    nombre: "Revisión de valor catastral e IBI",
-    title: "Revisión del valor catastral y del IBI",
-    description:
-      "Revisamos cómo ha valorado Catastro su inmueble: superficies, uso, tipología, categoría y antigüedad. Si hay error, preparamos la corrección y estudiamos la devolución de IBI.",
-    intro:
-      "El IBI se calcula sobre el valor catastral, y este depende de cómo describe Catastro el inmueble. Una tipología, una categoría o una superficie mal asignadas elevan el recibo todos los años. La revisión técnica comprueba cada dato de la valoración.",
+    nombre: "Modificación del valor catastral",
+    title: "Modificación del valor catastral por errores en el inmueble.",
+    description: "Revisamos la superficie, el uso, la antigüedad y la categoría de su inmueble. Preparamos la justificación técnica para corregir el valor catastral cuando proceda.",
+    intro: "Para solicitar la modificación del valor catastral hay que identificar qué dato puede estar mal y cómo influye en la valoración. Contrastamos la ficha del Catastro con los planos, el estado del inmueble y la ponencia de valores del municipio.",
     cuando: [
-      "El recibo del IBI le parece excesivo para lo que es el inmueble.",
-      "Una nave agrícola tributa como vivienda.",
-      "Constan más metros construidos de los reales.",
-      "Ha recibido una regularización catastral.",
+      "Un almacén figura como vivienda.",
+      "Consta una ampliación que no existe o una construcción ya demolida.",
+      "La fecha de construcción o reforma no coincide con los antecedentes.",
+      "Ha recibido una notificación con una nueva valoración."
     ],
     incluye: [
-      "Análisis de la valoración local por local.",
-      "Comprobación con la ponencia de valores del municipio.",
-      "Medición y fotografías de la realidad.",
-      "Solicitud de corrección y estudio de ingresos indebidos.",
+      "Desglose de superficies y usos por planta y construcción.",
+      "Comprobación de la antigüedad, categoría y coeficientes aplicados.",
+      "Medición y documentación gráfica cuando resulten necesarias.",
+      "Informe de las diferencias y preparación de la solicitud que corresponda."
+    ],
+    secciones: [
+      {
+        titulo: "Qué documentos necesitamos para revisar el valor.",
+        parrafos: [
+          "Localice la referencia catastral, el último recibo del IBI y, si la tiene, la notificación de valoración completa. Si acaba de recibirla, indique la fecha de recepción y consulte el plazo que figura en el documento.",
+          "Para acreditar una diferencia de superficie sirven de punto de partida los planos acotados. Para una reforma, interesa la documentación que precise su fecha y alcance."
+        ]
+      },
+      {
+        titulo: "Ejemplo de una diferencia de superficie.",
+        parrafos: [
+          "Si su vivienda tiene 90 m² útiles y el Catastro indica 115 m² construidos, la diferencia de 25 m² no demuestra un error. Primero separamos los muros y la parte atribuida de elementos comunes. Después comprobamos si el plano incluye dos veces un anexo o una terraza que se cerró solo en parte."
+        ]
+      },
+      {
+        titulo: "Qué ocurre después de la comprobación.",
+        parrafos: [
+          "Si detectamos un error, identificamos el dato concreto, proponemos la corrección y aportamos las pruebas. Si hubo una obra sin declarar, estudiamos la declaración de la alteración. Cuando los datos coinciden, explicamos el cálculo antes de recomendar una reclamación."
+        ]
+      }
+    ],
+    guias: [
+      "catastro-mas-metros-reales-bajar-ibi",
+      "revisar-valor-catastral-recibo-ibi-jaen"
+    ],
+    updatedAt: "2027-01-01",
+    fuentes: [
+      {
+        nombre: "Ley del Catastro Inmobiliario, artículos 18 y 22 a 24.",
+        href: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4163#a22"
+      }
     ],
     faqs: [
       {
-        question: "¿Puedo comprobar yo mismo el valor catastral?",
-        answer:
-          "Nuestras calculadoras gratuitas permiten una primera estimación del valor urbano y rústico a partir de los datos del inmueble.",
+        question: "¿Basta con que la calculadora dé una cifra inferior?",
+        answer: "La calculadora ofrece una estimación. Para justificar el cambio hace falta comprobar la valoración individual y documentar la discrepancia."
       },
       {
-        question: "¿Se puede reclamar el tipo de IBI del ayuntamiento?",
-        answer:
-          "No. El tipo lo fija la ordenanza municipal. Lo que puede corregirse es la descripción catastral sobre la que se aplica.",
-      },
+        question: "¿Es lo mismo el valor catastral que el valor de referencia?",
+        answer: "Son valores distintos. Para revisar el IBI utilizamos el valor catastral del inmueble. Si su consulta se refiere a una liquidación por herencia o compra, indique qué valor consta en ella."
+      }
     ],
-    relacionados: ["subsanacion-discrepancias-catastrales", "tasacion-pericial-contradictoria", "declaracion-catastral"],
+    relacionados: [
+      "reduccion-ibi",
+      "subsanacion-discrepancias-catastrales",
+      "declaracion-catastral"
+    ],
+  },
+  {
+    slug: "reduccion-ibi",
+    nombre: "Reducción del IBI",
+    title: "Reducción del IBI y revisión del recibo municipal.",
+    description: "¿Paga más IBI que el año pasado? Comparamos los dos recibos, el tipo municipal y las bonificaciones para identificar si procede solicitar una corrección.",
+    intro: "Para saber si puede reducir el IBI, compare el último recibo con el del año anterior de la misma referencia catastral. Revisamos qué ha variado y si corresponde actuar ante el Ayuntamiento, el organismo de recaudación o el Catastro.",
+    cuando: [
+      "La cuota ha subido y desconoce el motivo.",
+      "Ha desaparecido una bonificación del recibo.",
+      "Catastro ha corregido el inmueble y quiere comprobar los ejercicios afectados."
+    ],
+    incluye: [
+      "Comparación de las bases y cuotas de ambos ejercicios.",
+      "Consulta de la ordenanza fiscal aplicable al municipio y al año del recibo.",
+      "Identificación del dato que explica la diferencia y del organismo competente.",
+      "Estudio de la rectificación o devolución que proceda según el expediente."
+    ],
+    secciones: [
+      {
+        titulo: "Cómo comprobar el cálculo del IBI.",
+        parrafos: [
+          "Busque en el recibo la base liquidable, el tipo de gravamen y las bonificaciones. Multiplique la base liquidable por el tipo expresado en porcentaje y reste las bonificaciones aplicables. La base liquidable puede diferir del valor catastral.",
+          "Ejemplo sin bonificaciones ni recargos. Sobre una base liquidable de 80.000 €, un tipo del 0,50 % da una cuota de 400 €. Si el tipo pasa al 0,55 %, la cuota sube a 440 €. En este supuesto los 40 € de diferencia se explican por el tipo municipal."
+        ]
+      },
+      {
+        titulo: "Dónde solicitar la revisión.",
+        parrafos: [
+          "Si falta una bonificación, compruebe en la ordenanza los requisitos, el plazo y si exige solicitud previa. Si el recibo aplica un tipo distinto al aprobado, consulte al órgano que gestiona el impuesto.",
+          "Si el origen está en los metros, el uso o la antigüedad de la construcción, revisamos la descripción catastral. Conserve la notificación y la fecha de recepción para comprobar los plazos del procedimiento."
+        ]
+      },
+      {
+        titulo: "Qué indicar para pedir presupuesto.",
+        parrafos: [
+          "Indique el municipio, el ejercicio, la cuota anterior y la actual. Si tiene una resolución catastral, señale desde qué fecha produce efectos. Con estos datos podemos delimitar el trabajo antes de pedirle más documentación."
+        ]
+      }
+    ],
+    guias: [
+      "revisar-valor-catastral-recibo-ibi-jaen",
+      "catastro-mas-metros-reales-bajar-ibi"
+    ],
+    updatedAt: "2027-01-01",
+    fuentes: [
+      {
+        nombre: "Ley Reguladora de las Haciendas Locales, artículos 65 a 77.",
+        href: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214#a65"
+      }
+    ],
+    faqs: [
+      {
+        question: "¿Una revisión garantiza que pagaré menos IBI?",
+        answer: "El resultado depende de los datos comprobados y de la ordenanza. Si la cuota es correcta, la revisión puede concluir sin reducción."
+      },
+      {
+        question: "¿Me devolverán el IBI de años anteriores?",
+        answer: "Hay que comprobar la fecha de efectos de la resolución, los recibos y los plazos aplicables a cada ejercicio. La devolución no es automática."
+      }
+    ],
+    relacionados: [
+      "revision-valor-catastral-ibi",
+      "cambio-titularidad-catastral",
+      "subsanacion-discrepancias-catastrales"
+    ],
   },
   {
     slug: "ordenacion-de-montes",

@@ -227,7 +227,8 @@ export default async function IbiMunicipioPage({ params }: Props) {
             <Link href="/herramientas/calculadora-rustica" className="underline">calculadora rústica</Link> para estimar su caso.
           </li>
           <li>
-            <Link href="/servicios/revision-valor-catastral-ibi" className="underline">Revisión de valor catastral e IBI</Link> y{" "}
+            <Link href="/servicios/revision-valor-catastral-ibi" className="underline">Modificación del valor catastral</Link>,{" "}
+            <Link href="/servicios/reduccion-ibi" className="underline">revisión del recibo del IBI</Link> y{" "}
             <Link href="/servicios/subsanacion-discrepancias-catastrales" className="underline">subsanación de discrepancias catastrales</Link> en {item.name}.
           </li>
           <li>
