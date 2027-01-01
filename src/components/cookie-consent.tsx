@@ -79,25 +79,41 @@ export function AnalyticsScripts() {
   );
 }
 
-export function CookieConsentBanner() {
-  const { consent, updateConsent, resetConsent } = useCookieConsent();
+const BANNER_ID = "aviso-cookies";
 
-  if (consent) {
-    return (
-      <button
-        type="button"
-        onClick={resetConsent}
-        className="cookie-settings fixed bottom-3 left-3 z-[100] rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-lg hover:bg-slate-50"
-        aria-label="Cambiar configuración de cookies"
-      >
-        Cookies
-      </button>
-    );
-  }
+// Va al final de la página, separado del aviso, que va al principio.
+export function CookieSettingsButton() {
+  const { consent, resetConsent } = useCookieConsent();
+
+  if (!consent) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        resetConsent();
+        // Este botón desaparece: el foco pasa al aviso cuando ya está en la página.
+        requestAnimationFrame(() => document.getElementById(BANNER_ID)?.focus());
+      }}
+      className="cookie-settings fixed bottom-3 left-3 z-[100] rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-lg hover:bg-slate-50"
+      aria-label="Cambiar configuración de cookies"
+    >
+      Cookies
+    </button>
+  );
+}
+
+// Va al principio del documento para que el teclado llegue a él antes que al contenido.
+export function CookieConsentBanner() {
+  const { consent, updateConsent } = useCookieConsent();
+
+  if (consent) return null;
 
   return (
     <aside
-      className="cookie-banner sticky bottom-2 z-[100] mx-auto my-2 w-[calc(100%-1rem)] max-w-3xl rounded-xl border border-slate-200 bg-white p-2 font-sans shadow-xl md:bottom-3 md:my-3 md:p-4"
+      id={BANNER_ID}
+      tabIndex={-1}
+      className="cookie-banner fixed inset-x-0 bottom-2 z-[100] mx-auto w-[calc(100%-1rem)] max-w-3xl rounded-xl border border-slate-200 bg-white p-2 font-sans shadow-xl md:bottom-3 md:p-4"
       aria-label="Configuración de cookies"
     >
       <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">

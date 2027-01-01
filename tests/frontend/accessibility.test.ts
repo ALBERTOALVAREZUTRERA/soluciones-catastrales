@@ -39,6 +39,19 @@ describe("accesibilidad estructural", () => {
     }
   });
 
+  test("el aviso de cookies va antes del contenido en el recorrido de teclado", () => {
+    const layout = readSource("src/app/layout.tsx");
+    const order = [
+      'className="skip-link"',
+      "<CookieConsentBanner />",
+      "{children}",
+      "<CookieSettingsButton />",
+    ].map((part) => layout.indexOf(part));
+
+    assert.ok(order.every((position) => position > 0));
+    assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  });
+
   test("el menú móvil expone estado, control y cierre por teclado", () => {
     const navbar = readSource("src/components/navbar.tsx");
 
