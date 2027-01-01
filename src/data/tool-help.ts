@@ -52,6 +52,7 @@ const TOOL_BY_PATH: Record<string, ToolSeoKey> = {
   "/herramientas/calculadora": "calculadora",
   "/herramientas/calculadora-rustica": "calculadora-rustica",
   "/herramientas/visor-catastral": "visor",
+  "/herramientas/ortofotos-historicas": "visor",
   "/herramientas/conversor-medidas-agrarias": "medidas-agrarias",
 };
 

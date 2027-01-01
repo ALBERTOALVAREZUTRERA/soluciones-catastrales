@@ -182,7 +182,7 @@ export function CatastroMap({ className = "" }: CatastroMapProps) {
         e?.preventDefault();
         const rc = normalizeCadastralReference(rcInput);
         if (!isValidCadastralReference(rc)) {
-            setSearchError("Introduce una referencia catastral de 14, 18 o 20 caracteres");
+            setSearchError("Introduzca una referencia catastral de 14, 18 o 20 caracteres");
             return;
         }
         setSearching(true);
@@ -293,7 +293,7 @@ export function CatastroMap({ className = "" }: CatastroMapProps) {
                 )}
 
                 <p className="text-slate-500 text-xs">
-                    También puedes{" "}
+                    También puede{" "}
                     <span className="text-accent">hacer clic directamente sobre cualquier parcela</span>{" "}
                     en el mapa para identificarla.
                 </p>

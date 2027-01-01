@@ -5,6 +5,8 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { Toaster } from "@/components/ui/toaster";
 import Image from "next/image";
 import Link from "next/link";
+import { ServicesSection } from "@/components/services-section";
+import { TechnicalResolution } from "@/components/technical-resolution";
 import { SERVICIOS } from "@/data/servicios";
 import { createPageMetadata } from "@/lib/site-config";
 
@@ -35,7 +37,7 @@ export default function ServiciosPage() {
                         Servicios Técnicos <span className="text-accent underline decoration-2 underline-offset-8">Catastrales</span>
                     </h1>
                     <p className="text-xl text-blue-100/80 max-w-3xl mx-auto mb-10 leading-relaxed italic">
-                        "Ingeniería de precisión para la seguridad jurídica de tus propiedades."
+                        "Ingeniería de precisión para la seguridad jurídica de sus propiedades."
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <span className="px-4 py-2 bg-accent/20 border border-accent/40 rounded-full text-accent font-bold text-sm uppercase tracking-widest">
@@ -98,7 +100,7 @@ export default function ServiciosPage() {
                                 <span className="text-accent">Discrepancias</span>
                             </h2>
                             <p className="text-lg text-slate-600 leading-relaxed">
-                                ¿Tu parcela mide más o menos de lo que indica el Catastro? Medimos la realidad física y preparamos la representación gráfica y la documentación técnica que corresponda al procedimiento.
+                                ¿Su parcela mide más o menos de lo que indica el Catastro? Medimos la realidad física y preparamos la representación gráfica y la documentación técnica que corresponda al procedimiento.
                             </p>
                             <ul className="space-y-4">
                                 {[
@@ -208,7 +210,7 @@ export default function ServiciosPage() {
                 </div>
             </section>
 
-            <section className="py-24 bg-white">
+            <section id="todos-los-servicios" className="py-16 bg-white">
                 <div className="container mx-auto px-4">
                     <h2 className="text-3xl md:text-4xl font-bold text-primary text-center">
                         Todos nuestros <span className="text-accent">servicios</span>
@@ -222,12 +224,15 @@ export default function ServiciosPage() {
                         ))}
                     </div>
                     <div className="mt-10 text-center">
-                        <a href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-8 py-3 font-bold text-primary">
+                        <a href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-8 py-3 font-bold text-white">
                             Pedir presupuesto sin compromiso
                         </a>
                     </div>
                 </div>
             </section>
+
+            <ServicesSection />
+            <TechnicalResolution />
 
             <Footer />
             <WhatsAppButton />

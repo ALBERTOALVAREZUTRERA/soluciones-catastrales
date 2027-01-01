@@ -20,7 +20,7 @@ export default function GmlConverterPage() {
                 <div className="max-w-5xl mx-auto space-y-8">
                     <ToolHeader
                         title="Generador GML de Parcela"
-                        description="Transforma planos topográficos DXF, SHP o coordenadas a GML y comprueba el archivo antes de validarlo en la Sede Electrónica del Catastro."
+                        description="Transforme planos topográficos DXF, SHP o coordenadas a GML y compruebe el archivo antes de validarlo en la Sede Electrónica del Catastro."
                         Icon={MapIcon}
                     />
 

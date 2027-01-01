@@ -20,7 +20,7 @@ export default function ConversorEdificioPage() {
                 <div className="max-w-5xl mx-auto space-y-8">
                     <ToolHeader
                         title="Conversor GML de Edificio"
-                        description="Genera archivos GML INSPIRE para construcciones y huellas de edificación a partir de tus planos DXF o proyectos en CAD/GIS."
+                        description="Genere archivos GML INSPIRE para construcciones y huellas de edificación a partir de sus planos DXF o proyectos en CAD/GIS."
                         Icon={Building2}
                     />
 

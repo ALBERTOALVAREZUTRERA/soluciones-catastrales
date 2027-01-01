@@ -7,7 +7,7 @@ const seo = HERRAMIENTAS_SEO['calculadora-rustica'];
 
 const tool = {
     title: 'Calculadora de valor catastral e IBI rústico (olivar y fincas)',
-    description: 'Obtén una estimación orientativa del valor catastral y la cuota de IBI de fincas rústicas, olivar y construcciones agrarias en Jaén y Andalucía.',
+    description: 'Obtenga una estimación orientativa del valor catastral y la cuota de IBI de fincas rústicas, olivar y construcciones agrarias en Jaén y Andalucía.',
     path: '/herramientas/calculadora-rustica',
     breadcrumbName: seo.breadcrumbName,
     faqs: seo.faqs,

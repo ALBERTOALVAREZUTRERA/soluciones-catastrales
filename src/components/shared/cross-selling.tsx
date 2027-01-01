@@ -73,7 +73,7 @@ export function CrossSelling({ currentTool }: CrossSellingProps) {
                     </a>
                     <Link
                         href="/#tramites"
-                        className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary"
+                        className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white"
                     >
                         Enviar mi caso
                     </Link>
@@ -87,7 +87,7 @@ export function CrossSelling({ currentTool }: CrossSellingProps) {
             </div>
 
             <div className="space-y-3">
-                <h2 className="text-3xl font-bold text-primary">Descubre nuestras Herramientas Técnicas Avanzadas</h2>
+                <h2 className="text-3xl font-bold text-primary">Otras herramientas gratuitas.</h2>
                 <p className="text-slate-600 max-w-2xl mx-auto text-lg">
                     Utilice el resto de utilidades gratuitas de cartografía, valoración catastral y generación de archivos GML INSPIRE o consulte nuestras{" "}
                     <Link href="/guias" className="font-semibold text-primary underline underline-offset-4 hover:text-accent">

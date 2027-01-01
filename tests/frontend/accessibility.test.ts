@@ -15,6 +15,10 @@ describe("accesibilidad estructural", () => {
       "src/app/page.tsx",
       "src/app/servicios/page.tsx",
       "src/app/servicios/[slug]/page.tsx",
+      "src/app/sobre-mi/page.tsx",
+      "src/app/presupuesto/page.tsx",
+      "src/app/herramientas/page.tsx",
+      "src/app/herramientas/ortofotos-historicas/page.tsx",
       "src/app/guias/page.tsx",
       "src/app/guias/[slug]/page.tsx",
       "src/app/ibi/[municipio]/page.tsx",
@@ -78,7 +82,7 @@ describe("accesibilidad estructural", () => {
 
   test("los formularios principales anuncian carga y facilitan autocompletado", () => {
     const sources = [
-      readSource("src/components/hero.tsx"),
+      readSource("src/components/contact-form.tsx"),
       readSource("src/components/process-portal.tsx"),
       readSource("src/components/lead-magnet.tsx"),
       readSource("src/components/topography-quiz.tsx"),

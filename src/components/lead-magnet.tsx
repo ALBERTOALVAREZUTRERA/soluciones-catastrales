@@ -53,7 +53,7 @@ export function LeadMagnet() {
     };
 
     return (
-        <section className="py-24 relative overflow-hidden bg-slate-50">
+        <section id="guia-gratuita" className="py-16 relative overflow-hidden bg-slate-50">
             {/* Background Decorators */}
             <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 rounded-full bg-accent/10 blur-3xl point-events-none" />
             <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl point-events-none" />
@@ -64,22 +64,22 @@ export function LeadMagnet() {
                     {/* Columna Izquierda: Texto y Beneficios */}
                     <div className="lg:w-3/5 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-bold w-fit mb-6">
-                            <BookOpen className="h-4 w-4" /> Guía Gratuita 2026
+                            <BookOpen className="h-4 w-4" /> Guía gratuita
                         </div>
 
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-headline text-primary mb-6 leading-tight">
-                            Los 5 errores catastrales que te hacen perder dinero <span className="text-accent underline decoration-4 underline-offset-4">(y cómo evitarlos)</span>
+                            Los 5 errores catastrales que le hacen perder dinero <span className="text-accent underline decoration-4 underline-offset-4">(y cómo evitarlos)</span>
                         </h2>
 
                         <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                            Los errores de superficie, uso, antigüedad o linderos pueden aumentar el IBI y bloquear operaciones ante Notaría. Descubre cómo revisar la información de tu propiedad.
+                            Los errores de superficie, uso, antigüedad o linderos pueden aumentar el IBI y bloquear operaciones ante Notaría. Vea cómo revisar la información de su propiedad.
                         </p>
 
                         <ul className="space-y-4 mb-10">
                             {[
                                 "Cómo detectar sobreprecios en el recibo del IBI.",
                                 "Los requisitos del Notario para vender o heredar.",
-                                "Qué hacer si tu vecino ha movido la linde.",
+                                "Qué hacer si su vecino ha movido la linde.",
                                 "Cuándo es obligatorio el archivo GML y el IVGA."
                             ].map((benefit, idx) => (
                                 <li key={idx} className="flex items-start gap-3">
@@ -103,7 +103,7 @@ export function LeadMagnet() {
                                 <>
                                     <div className="text-center mb-8">
                                         <h3 className="text-2xl font-bold mb-2">Descarga Inmediata</h3>
-                                        <p className="text-blue-200 text-sm">Rellena el formulario para desbloquear la descarga inmediata del PDF.</p>
+                                        <p className="text-blue-200 text-sm">Rellene el formulario para desbloquear la descarga inmediata del PDF.</p>
                                     </div>
 
                                     <form onSubmit={handleSubmit} className="space-y-4">
@@ -157,7 +157,7 @@ export function LeadMagnet() {
                                         <Button
                                             disabled={isSubmitting}
                                             aria-busy={isSubmitting}
-                                            className="w-full bg-accent hover:bg-emerald-400 text-primary font-bold shadow-lg shadow-accent/20 h-14 text-base transition-all group"
+                                            className="w-full bg-accent hover:bg-accent/90 text-white font-bold shadow-lg shadow-accent/20 h-14 text-base transition-all group"
                                         >
                                             {isSubmitting ? (
                                                 <span className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export function LeadMagnet() {
                                                 </span>
                                             ) : (
                                                 <span className="flex items-center gap-2">
-                                                    Recibir mi Guía Gratis <Download className="h-5 w-5 group-hover:translate-y-1 transition-transform" />
+                                                    Recibir la guía gratuita <Download className="h-5 w-5 group-hover:translate-y-1 transition-transform" />
                                                 </span>
                                             )}
                                         </Button>
@@ -177,14 +177,14 @@ export function LeadMagnet() {
                                     <div className="w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
                                         <CheckCircle2 className="h-10 w-10 text-white" />
                                     </div>
-                                    <h3 className="text-2xl font-bold mb-3">¡Petición Recibida!</h3>
+                                    <h3 className="text-2xl font-bold mb-3">Solicitud recibida.</h3>
                                     <p className="text-blue-100 mb-8 leading-relaxed">
-                                        Hemos procesado tu solicitud. Haz clic en el siguiente botón para descargar tu guía gratuita de forma segura y al instante.
+                                        Hemos recibido su solicitud. Haga clic en el siguiente botón para descargar la guía gratuita de forma segura y al instante.
                                     </p>
                                     <div className="flex flex-col gap-4 max-w-xs mx-auto">
                                         <a
                                             href="/descargas/guia-supervivencia-catastral.pdf"
-                                            download="Guia_Supervivencia_Catastro_2026.pdf"
+                                            download="Guia_Supervivencia_Catastro.pdf"
                                             className="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-4 px-6 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-all"
                                         >
                                             <Download className="h-5 w-5" /> Descargar PDF Ahora
@@ -198,7 +198,7 @@ export function LeadMagnet() {
                                                 setWebsite("");
                                             }}
                                         >
-                                            ⬅ Volver atrás
+                                            Volver atrás
                                         </Button>
                                     </div>
                                 </div>

@@ -1,9 +1,7 @@
 
 "use client";
 
-import Link from "next/link";
 import { ServiceCard } from "./service-card";
-import { SERVICIOS } from "@/data/servicios";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
 
 const services = [
@@ -57,7 +55,7 @@ const services = [
     description: "Revisamos la descripción y valoración catastral para detectar posibles errores. Si existen, preparamos la documentación técnica para solicitar su corrección y estudiar ingresos indebidos.",
     imgId: "revision-ibi", // Reusing the IBI image
     detailedContent: {
-      subtitle: "Comprueba si la descripción y los parámetros de valoración de tu inmueble son correctos.",
+      subtitle: "Compruebe si la descripción y los parámetros de valoración de su inmueble son correctos.",
       points: [
         "Estudio técnico completo de la ponencia de valores.",
         "Diferenciación precisa entre superficie útil y construida.",
@@ -114,7 +112,7 @@ const services = [
   },
   {
     title: "Visor Catastral Interactivo",
-    description: "Navega sobre la cartografía oficial (WMS) y obtén al instante Referencias Catastrales mediante geolocalización inversa haciendo clic en cualquier parcela de España.",
+    description: "Navegue sobre la cartografía oficial (WMS) y obtenga al instante Referencias Catastrales mediante geolocalización inversa haciendo clic en cualquier parcela de España.",
     imgId: "visor-catastral",
     detailedContent: {
       subtitle: "Mapas interactivos sincronizados con la Base de Datos Oficial.",
@@ -246,7 +244,7 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="servicios" className="py-24 bg-background">
+    <section id="detalle-servicios" className="py-16 bg-background">
       <div className="container mx-auto px-4 md:px-8">
         <div className="text-center mb-16 max-w-2xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary mb-4 uppercase tracking-tight">
@@ -273,19 +271,6 @@ export function ServicesSection() {
             );
           })}
         </div>
-
-        <nav aria-label="Todos los servicios" className="mt-16 rounded-2xl border bg-white p-8">
-          <h3 className="text-xl font-bold text-primary">Todos los servicios, uno por uno</h3>
-          <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICIOS.map((servicio) => (
-              <li key={servicio.slug}>
-                <Link href={`/servicios/${servicio.slug}`} className="text-sm text-slate-700 underline underline-offset-4 hover:text-accent">
-                  {servicio.nombre}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </section>
   );

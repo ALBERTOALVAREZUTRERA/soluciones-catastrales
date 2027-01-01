@@ -426,7 +426,7 @@ export function RusticCalculator() {
                     Calculadora de Valor Catastral Rústico
                 </h2>
                 <p className="text-muted-foreground max-w-2xl mx-auto">
-                    Estima el valor de tu parcela rústica a partir de los tipos evaluatorios publicados para Jaén y de los parámetros que introduzcas.
+                    Estime el valor de su parcela rústica a partir de los tipos evaluatorios publicados para Jaén y de los parámetros que introduzca.
                 </p>
             </div>
 
@@ -437,9 +437,9 @@ export function RusticCalculator() {
                         <Zap className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-emerald-900 dark:text-emerald-300 text-sm mb-1">1. Consulta catastral</h4>
+                        <h3 className="font-semibold text-emerald-900 dark:text-emerald-300 text-sm mb-1">1. Consulta catastral</h3>
                         <p className="text-emerald-700 dark:text-emerald-400/80 text-xs leading-relaxed">
-                            Introduce la referencia para consultar los datos públicos disponibles. La respuesta y su detalle dependen del servicio oficial del Catastro.
+                            Introduzca la referencia para consultar los datos públicos disponibles. La respuesta y su detalle dependen del servicio oficial del Catastro.
                         </p>
                     </div>
                 </div>
@@ -448,9 +448,9 @@ export function RusticCalculator() {
                         <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-blue-900 dark:text-blue-300 text-sm mb-1">2. El Ajuste Preciso</h4>
+                        <h3 className="font-semibold text-blue-900 dark:text-blue-300 text-sm mb-1">2. El Ajuste Preciso</h3>
                         <p className="text-blue-700 dark:text-blue-400/80 text-xs leading-relaxed">
-                            Por protección de datos, Catastro protege cosas como el Año exacto o la Categoría constructiva (1-9). Revisa estas casillas y ajústalas tú mismo usando los datos reales de la ponencia del IBI.
+                            Por protección de datos, Catastro protege cosas como el Año exacto o la Categoría constructiva (1-9). Revise estas casillas y ajústelas con los datos reales de la ponencia del IBI.
                         </p>
                     </div>
                 </div>
@@ -459,7 +459,7 @@ export function RusticCalculator() {
                         <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-purple-900 dark:text-purple-300 text-sm mb-1">3. Simulación controlada</h4>
+                        <h3 className="font-semibold text-purple-900 dark:text-purple-300 text-sm mb-1">3. Simulación controlada</h3>
                         <p className="text-purple-700 dark:text-purple-400/80 text-xs leading-relaxed">
                             El panel aplica las fórmulas configuradas y muestra una estimación. No reproduce una valoración oficial ni sustituye la ponencia aplicable.
                         </p>
@@ -539,7 +539,7 @@ export function RusticCalculator() {
                                         ))}
                                     </select>
                                     <p className="text-xs text-muted-foreground">
-                                        La lista identifica la RC; los módulos precargados son comunes y debes contrastarlos.
+                                        La lista identifica la RC; los módulos precargados son comunes y debe contrastarlos.
                                     </p>
                                 </div>
                                 <div className="space-y-2">
@@ -566,7 +566,7 @@ export function RusticCalculator() {
                                         }}
                                     />
                                     <p className="text-xs text-muted-foreground">
-                                        Se usa para calcular la antigüedad H. Confírmalo en la ponencia aplicable.
+                                        Se usa para calcular la antigüedad H. Confírmelo en la ponencia aplicable.
                                     </p>
                                 </div>
                                 {(["MBC", "MBR_urbano", "MBR_rustico", "RM"] as const).map((field) => (
@@ -614,8 +614,8 @@ export function RusticCalculator() {
                                     <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
                                     <div>
                                         <p className="font-semibold mb-1">Referencia fuera de la provincia de Jaén detectada</p>
-                                        <p>Por defecto, la herramienta ha obtenido tu huella constructiva y tus cultivos correctamente. Sin embargo, no dispone del <strong>Valor de Repercusión (RM)</strong> exacto de tu municipio.</p>
-                                        <p className="mt-1">La geometría puede conservarse, pero debes sustituir los módulos, el RM y los tipos evaluatorios por los que correspondan a la ubicación real.</p>
+                                        <p>Por defecto, la herramienta ha obtenido la huella constructiva y los cultivos correctamente. Sin embargo, no dispone del <strong>Valor de Repercusión (RM)</strong> exacto de su municipio.</p>
+                                        <p className="mt-1">La geometría puede conservarse, pero debe sustituir los módulos, el RM y los tipos evaluatorios por los que correspondan a la ubicación real.</p>
                                     </div>
                                 </div>
                             )}
@@ -815,7 +815,7 @@ export function RusticCalculator() {
                                             </div>
                                             <div className="col-span-2 space-y-1">
                                                 <label className="text-xs font-medium text-amber-800">Año const.</label>
-                                                <input type="number" min="1900" max="2026" step="1"
+                                                <input type="number" min="1900" max={new Date().getFullYear()} step="1"
                                                     className="flex h-9 w-full rounded-md border border-amber-200 bg-white px-2 py-1 text-sm"
                                                     value={uc.anioConstruccion}
                                                     onChange={(e) => updateConstruccion(uc.id, 'anioConstruccion', Number(e.target.value))} />

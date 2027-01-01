@@ -54,12 +54,12 @@ export function TopographyQuiz() {
         try {
             const contact = data.contact.trim();
             const payload = {
-                name: data.name || "Cliente del Quiz",
+                name: data.name || "Sin nombre",
                 email: contact.includes("@") ? contact : "",
                 phone: contact.includes("@") ? "" : contact,
-                type: "Presupuesto desde el Quiz Interactivo",
+                type: "Presupuesto desde la web",
                 ref: data.cadastralRef,
-                message: `¡NUEVO LEAD CUALIFICADO!
+                message: `Solicitud de presupuesto.
         
 Tipo de Propiedad: ${data.propertyType}
 Problema o Necesidad: ${data.problem}
@@ -99,12 +99,12 @@ Contacto (Tel/Email): ${data.contact}`,
                         <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
                             <CheckCircle2 className="h-10 w-10 text-emerald-600" />
                         </div>
-                        <h3 className="text-3xl font-bold text-primary mb-4 font-headline">¡Súper! Caso Recibido</h3>
+                        <h1 className="text-3xl font-bold text-primary mb-4 font-headline">Solicitud recibida.</h1>
                         <p className="text-lg text-slate-600 mb-8">
-                            Hemos recibido los detalles de tu finca <strong>{data.propertyType.toLowerCase()}</strong>. Revisaremos la información y contactaremos contigo para concretar la posible solución y su alcance: <strong>{data.contact}</strong>
+                            Hemos recibido los detalles de su finca <strong>{data.propertyType.toLowerCase()}</strong>. Revisaremos la información y contactaremos con usted para concretar la posible solución y su alcance: <strong>{data.contact}</strong>
                         </p>
                         <Button onClick={() => { setSuccess(false); setStep(1); setPrivacyAccepted(false); setWebsite(""); setData({ propertyType: "", problem: "", cadastralRef: "", contact: "", name: "" }); }} variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white">
-                            Hacer otra simulación
+                            Enviar otra solicitud
                         </Button>
                     </div>
                 </div>
@@ -113,16 +113,16 @@ Contacto (Tel/Email): ${data.contact}`,
     }
 
     return (
-        <section className="py-24 bg-gradient-to-br from-slate-50 to-blue-50/30">
+        <section className="py-10 md:py-16">
             <div className="container mx-auto px-4 max-w-4xl">
                 <div className="text-center mb-10">
                     <div className="inline-block bg-accent/10 px-4 py-1.5 rounded-full text-accent font-bold text-sm tracking-wide uppercase mb-4">
-                        Triaje Catastral Online
+                        Presupuesto previo
                     </div>
-                    <h2 className="text-3xl md:text-5xl font-bold font-headline text-primary mb-4">
-                        Calcula el Presupuesto de tu Proyecto
-                    </h2>
-                    <p className="text-lg text-slate-600">Responde a 3 preguntas para que podamos preparar una primera orientación sobre tu caso.</p>
+                    <h1 className="text-3xl md:text-4xl font-bold font-headline text-primary mb-4">
+                        Solicite el presupuesto de su trabajo.
+                    </h1>
+                    <p className="text-lg text-slate-600">Responda a tres preguntas para que podamos preparar una primera orientación sobre su caso.</p>
                 </div>
 
                 <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
@@ -134,7 +134,7 @@ Contacto (Tel/Email): ${data.contact}`,
                     <div className="p-8 md:p-12">
                         {step === 1 && (
                             <div className="animate-fade-in-up">
-                                <h3 className="text-2xl font-bold text-slate-800 mb-6 text-center">Paso 1: ¿Qué tipo de propiedad tienes?</h3>
+                                <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">Paso 1: ¿Qué tipo de propiedad tiene?</h2>
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     <button type="button" onClick={() => selectPropertyType("Rústica / Finca Agraria")} className="group flex flex-col items-center p-8 bg-slate-50 hover:bg-blue-50 border-2 border-transparent hover:border-accent rounded-2xl transition-all h-full">
                                         <div className="bg-white p-4 rounded-full shadow-sm group-hover:shadow-md mb-4 group-hover:scale-110 transition-transform">
@@ -157,7 +157,7 @@ Contacto (Tel/Email): ${data.contact}`,
                         {step === 2 && (
                             <div className="animate-fade-in-up">
                                 <button type="button" onClick={prevStep} className="min-h-11 text-sm text-slate-500 hover:text-accent mb-4 block">← Volver al paso anterior</button>
-                                <h3 className="text-2xl font-bold text-slate-800 mb-6 text-center">Paso 2: ¿Cuál es el problema u objetivo principal?</h3>
+                                <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">Paso 2: ¿Cuál es el problema u objetivo principal?</h2>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     {[
                                         { icon: Scale, text: "Vender/Heredar (El Notario pide GML)" },
@@ -184,7 +184,7 @@ Contacto (Tel/Email): ${data.contact}`,
                         {step === 3 && (
                             <div className="animate-fade-in-up max-w-lg mx-auto">
                                 <button type="button" onClick={prevStep} className="min-h-11 text-sm text-slate-500 hover:text-accent mb-4 block">← Volver al paso anterior</button>
-                                <h3 className="text-2xl font-bold text-slate-800 mb-6 text-center">Paso 3: ¿Tienes la Referencia Catastral a mano?</h3>
+                                <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">Paso 3: ¿Tiene la Referencia Catastral a mano?</h2>
                                 <p className="text-center text-slate-500 mb-6 text-sm">Nos ayuda a preparar el presupuesto más rápido, pero no es obligatoria ahora mismo.</p>
                                 <div className="space-y-4">
                                     <label htmlFor="quiz-cadastral-ref" className="sr-only">Referencia catastral opcional</label>
@@ -218,8 +218,8 @@ Contacto (Tel/Email): ${data.contact}`,
                             <div className="animate-fade-in-up max-w-lg mx-auto">
                                 <button type="button" onClick={prevStep} className="min-h-11 text-sm text-slate-500 hover:text-accent mb-4 block">← Volver al paso anterior</button>
                                 <div className="text-center mb-8">
-                                    <h3 className="text-2xl font-bold text-slate-800 mb-2">¡Todo listo para el estudio!</h3>
-                                    <p className="text-slate-500">¿A dónde te enviamos el presupuesto y la viabilidad sin compromiso?</p>
+                                    <h2 className="text-2xl font-bold text-slate-800 mb-2">Datos de contacto.</h2>
+                                    <p className="text-slate-500">¿Dónde le enviamos el presupuesto y la viabilidad sin compromiso?</p>
                                 </div>
 
                                 <form onSubmit={submitQuiz} className="space-y-4">
@@ -277,8 +277,8 @@ Contacto (Tel/Email): ${data.contact}`,
                                     )}
 
                                     <div className="pt-4">
-                                        <Button type="submit" disabled={loading} aria-busy={loading} className="w-full h-14 bg-accent hover:bg-emerald-500 text-primary text-lg font-bold shadow-xl shadow-accent/20">
-                                            {loading ? "Enviando al ingeniero..." : "Solicitar Presupuesto Gratuito"}
+                                        <Button type="submit" disabled={loading} aria-busy={loading} className="w-full h-14 bg-accent hover:bg-accent/90 text-white text-lg font-bold shadow-xl shadow-accent/20">
+                                            {loading ? "Enviando…" : "Solicitar presupuesto"}
                                         </Button>
                                     </div>
                                 </form>

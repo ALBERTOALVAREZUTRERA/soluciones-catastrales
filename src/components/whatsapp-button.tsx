@@ -1,17 +1,33 @@
 "use client";
 
-import { MessageSquare } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export function WhatsAppButton() {
+  const [hidden, setHidden] = useState(false);
+
+  // El formulario y el pie ya ofrecen contacto, y el mapa tiene controles propios: ahí el botón solo estorbaría.
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setHidden(visible.size > 0);
+    });
+    document.querySelectorAll("#tramites, footer, [data-mapa]").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="contact-whatsapp pointer-events-none fixed bottom-8 right-8 z-50 flex flex-col items-end gap-2 group">
-      <div className="bg-white text-primary px-4 py-2 rounded-lg shadow-xl text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity mb-2 pointer-events-none border">
-        ¿Dudas sobre linderos? <span className="text-accent">Consúltanos</span>
+    <div data-oculto={hidden} className="contact-whatsapp group pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2 md:bottom-8 md:right-8">
+      <div className="bg-white text-primary hidden px-4 py-2 rounded-lg shadow-md text-sm font-semibold group-hover:block border">
+        ¿Dudas sobre linderos? <span className="text-accent">Consúltenos.</span>
       </div>
       <Button
         size="icon"
-        className="pointer-events-auto h-16 w-16 rounded-full bg-[#25D366] hover:bg-[#128C7E] shadow-2xl transition-transform hover:scale-110 active:scale-95"
+        className="pointer-events-auto h-14 w-14 rounded-full bg-[#25D366] hover:bg-[#128C7E] shadow-md"
         asChild
       >
         <a

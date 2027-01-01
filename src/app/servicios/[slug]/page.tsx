@@ -96,7 +96,7 @@ export default async function ServicioPage({ params }: Props) {
           >
             Pedir presupuesto por WhatsApp
           </a>
-          <Link href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary">
+          <Link href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white">
             Enviar mi caso
           </Link>
         </div>
@@ -148,7 +148,7 @@ export default async function ServicioPage({ params }: Props) {
             técnico, en Jaén y Andalucía.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="tel:+34665890608" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary">
+            <a href="tel:+34665890608" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white">
               Llamar al 665 890 608
             </a>
             <Link href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 px-6 py-3 font-bold">

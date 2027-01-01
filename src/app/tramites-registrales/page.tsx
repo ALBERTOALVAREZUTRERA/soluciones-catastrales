@@ -24,7 +24,7 @@ const tramites = [
         titulo: "Exceso y Rectificación de Cabida",
         subtitulo: "Corrección de la superficie ante el Registro",
         descripcion:
-            "Cuando la superficie real de tu finca difiere de la inscrita en el Registro de la Propiedad, el artículo 199 de la Ley Hipotecaria permite corregirla incorporando la representación gráfica de la finca. Se usa la de Catastro si es correcta o, si no lo es, una representación gráfica alternativa. El registrador notifica a los colindantes antes de decidir.",
+            "Cuando la superficie real de su finca difiere de la inscrita en el Registro de la Propiedad, el artículo 199 de la Ley Hipotecaria permite corregirla incorporando la representación gráfica de la finca. Se usa la de Catastro si es correcta o, si no lo es, una representación gráfica alternativa. El registrador notifica a los colindantes antes de decidir.",
         pasos: [
             "Levantamiento topográfico GNSS de la finca.",
             "Generación del fichero GML v4 de la representación gráfica.",
@@ -194,12 +194,12 @@ export default function TramitesRegistralesPage() {
             <section className="py-16 bg-white border-b border-slate-100">
                 <div className="container mx-auto px-4 max-w-4xl text-center">
                     <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
-                        ¿Qué es un Trámite Registral y cuándo lo necesitas?
+                        ¿Qué es un Trámite Registral y cuándo lo necesita?
                     </h2>
                     <p className="text-lg text-slate-600 leading-relaxed mb-6">
                         Los trámites registrales son procedimientos jurídicos-técnicos que permiten poner en orden
                         la situación de una finca en el <strong>Registro de la Propiedad</strong> y en el{" "}
-                        <strong>Catastro</strong>. Son imprescindibles cuando vas a{" "}
+                        <strong>Catastro</strong>. Son imprescindibles cuando va a{" "}
                         <strong>vender, hipotecar, heredar o dividir</strong> una propiedad y la documentación
                         no coincide con la realidad.
                     </p>
@@ -214,8 +214,8 @@ export default function TramitesRegistralesPage() {
                                 desc: "Tierras heredadas o antiguas compraventas privadas que nunca se llevaron al Registro de la Propiedad.",
                             },
                             {
-                                title: "Necesitas dividir o unir fincas",
-                                desc: "Para vender solo una parte de tu terreno o unificar varias parcelas colindantes en una sola.",
+                                title: "Necesita dividir o unir fincas",
+                                desc: "Para vender solo una parte de su terreno o unificar varias parcelas colindantes en una sola.",
                             },
                         ].map((item, i) => (
                             <div key={i} className="bg-slate-50 rounded-xl p-5 border border-slate-200">
@@ -316,11 +316,11 @@ export default function TramitesRegistralesPage() {
                         <span className="text-accent font-bold uppercase tracking-widest text-sm">Consulta gratuita inicial</span>
                     </div>
                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                        ¿No sabes qué trámite <br />
-                        <span className="text-accent">necesitas?</span>
+                        ¿No sabe qué trámite <br />
+                        <span className="text-accent">necesita?</span>
                     </h2>
                     <p className="text-xl text-blue-100/80 mb-10 leading-relaxed">
-                        Cuéntanos tu caso y te indicamos el procedimiento más adecuado, los plazos estimados
+                        Cuéntenos su caso y le indicamos el procedimiento más adecuado, los plazos estimados
                         y los honorarios sin compromiso.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

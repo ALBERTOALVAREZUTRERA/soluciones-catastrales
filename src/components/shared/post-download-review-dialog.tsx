@@ -60,7 +60,7 @@ export function PostDownloadReviewDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-h-[80dvh] overflow-y-auto sm:max-w-md border-slate-200 bg-white font-body">
+      <DialogContent className="sm:max-w-md border-slate-200 bg-white font-body">
         <DialogHeader className="space-y-3">
           <DialogTitle className="font-headline text-xl font-bold text-primary">
             Su descarga gratuita está lista
