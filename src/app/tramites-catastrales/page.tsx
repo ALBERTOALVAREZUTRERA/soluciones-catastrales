@@ -281,7 +281,9 @@ export default function TramitesCatastralesPage() {
                                                 </Link>
                                             </Button>
                                             <Link href={`/servicios/${tramite.servicio}`} className="mt-4 block text-center font-semibold text-primary underline underline-offset-4 hover:text-accent">
-                                                Documentos, plazos y preguntas frecuentes
+                                                {tramite.servicio === "cambio-titularidad-catastral"
+                                                    ? "Cambio de titularidad en Catastro, documentos y presupuesto."
+                                                    : "Documentos, plazos y preguntas frecuentes."}
                                             </Link>
                                         </div>
                                     </div>

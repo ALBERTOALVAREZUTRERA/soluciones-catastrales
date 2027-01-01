@@ -88,6 +88,7 @@ export const GUIAS: readonly Guia[] = [
     serviciosRelacionados: [
       "subsanacion-discrepancias-catastrales",
       "revision-valor-catastral-ibi",
+      "reduccion-ibi",
       "certificado-de-superficie",
       "medicion-de-fincas",
     ],
@@ -492,6 +493,7 @@ export const GUIAS: readonly Guia[] = [
     ],
     serviciosRelacionados: [
       "revision-valor-catastral-ibi",
+      "reduccion-ibi",
       "tasacion-pericial-contradictoria",
       "subsanacion-discrepancias-catastrales",
       "valoracion-agraria",

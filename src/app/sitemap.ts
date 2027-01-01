@@ -8,8 +8,9 @@ import { JAEN_MUNICIPAL_IBI_VERIFIED_ON } from '@/data/cadastral-municipal-ibi'
 const SITE_UPDATED_AT = new Date('2026-12-03T09:00:00Z')
 const SERVICES_UPDATED_AT = new Date('2026-11-11T09:00:00Z')
 const CONTENT_UPDATED_AT = new Date('2026-12-30T00:00:00Z')
+const REVIEW_UPDATED_AT = new Date('2027-01-01T09:00:00Z')
 const IBI_UPDATED_AT = new Date(Math.max(
-    CONTENT_UPDATED_AT.getTime(),
+    REVIEW_UPDATED_AT.getTime(),
     Date.parse(`${JAEN_MUNICIPAL_IBI_VERIFIED_ON}T09:00:00Z`),
 ))
 const LEGAL_UPDATED_AT = new Date('2026-08-01T09:00:00Z')
@@ -61,9 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
         // Herramientas (alto valor SEO — tráfico orgánico nacional y local)
         { path: '/herramientas/conversor-gml',          priority: 0.95, changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
-        { path: '/herramientas/calculadora',            priority: 0.95, changeFreq: 'weekly',  lastModified: CONTENT_UPDATED_AT },
+        { path: '/herramientas/calculadora',            priority: 0.95, changeFreq: 'weekly',  lastModified: REVIEW_UPDATED_AT },
         { path: '/herramientas/conversor-edificio',     priority: 0.9,  changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
-        { path: '/herramientas/calculadora-rustica',    priority: 0.9,  changeFreq: 'weekly',  lastModified: CONTENT_UPDATED_AT },
+        { path: '/herramientas/calculadora-rustica',    priority: 0.9,  changeFreq: 'weekly',  lastModified: REVIEW_UPDATED_AT },
         { path: '/herramientas/conversor-medidas-agrarias', priority: 0.92, changeFreq: 'weekly', lastModified: CONTENT_UPDATED_AT },
         { path: '/herramientas/visor-catastral',        priority: 0.88, changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
         // IBI por municipio (captación local en Jaén)

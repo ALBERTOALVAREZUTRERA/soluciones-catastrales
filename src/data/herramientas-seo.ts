@@ -159,7 +159,8 @@ export const HERRAMIENTAS_SEO: Record<ToolSeoKey, ToolSeoContent> = {
       "Valoración por repercusión de edificabilidad máxima teórica en solares con cargas urbanísticas o sin desarrollo urbanístico ejecutado.",
     ],
     enlacesServicios: [
-      { label: "Revisión de valor catastral y recibo de IBI", href: "/servicios/revision-valor-catastral-ibi" },
+      { label: "Modificar el valor catastral por errores de superficie o uso.", href: "/servicios/revision-valor-catastral-ibi" },
+      { label: "Revisar el recibo para reducir el IBI.", href: "/servicios/reduccion-ibi" },
       { label: "Subsanación de discrepancias catastrales", href: "/servicios/subsanacion-discrepancias-catastrales" },
       { label: "Tasación pericial contradictoria", href: "/servicios/tasacion-pericial-contradictoria" },
       { label: "Certificado técnico de superficie", href: "/servicios/certificado-de-superficie" },
@@ -224,7 +225,8 @@ export const HERRAMIENTAS_SEO: Record<ToolSeoKey, ToolSeoContent> = {
     ],
     enlacesServicios: [
       { label: "Medición de fincas rústicas con GNSS", href: "/servicios/medicion-de-fincas" },
-      { label: "Revisión de valor catastral e IBI", href: "/servicios/revision-valor-catastral-ibi" },
+      { label: "Modificar el valor catastral por errores de superficie o uso.", href: "/servicios/revision-valor-catastral-ibi" },
+      { label: "Revisar el recibo para reducir el IBI.", href: "/servicios/reduccion-ibi" },
       { label: "Valoraciones agrarias y de olivar", href: "/servicios/valoracion-agraria" },
       { label: "Proyectos de casetas de aperos y naves agrarias", href: "/servicios/proyecto-caseta-aperos-nave-agraria" },
     ],
