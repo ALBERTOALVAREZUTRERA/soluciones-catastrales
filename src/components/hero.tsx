@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative w-full overflow-hidden py-10 md:py-20">
+    <section className="hero relative w-full overflow-hidden py-10 md:py-20">
       {/* La foto solo se pinta a partir de 768 px: en móvil no se descarga. */}
       <link rel="preload" as="image" href="/servicios/hero_servicios.webp" media="(min-width: 768px)" />
       <div className="hero-visual absolute inset-0 z-0" aria-hidden="true" />
