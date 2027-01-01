@@ -8,6 +8,7 @@ from core.catastro_client import (
     CatastroUpstreamError,
     cadastral_reference_from,
     catastro_error,
+    get_property,
     normalize_cadastral_reference,
 )
 from main import (
@@ -74,6 +75,14 @@ class CatastroXmlTests(unittest.TestCase):
             b"<lerr><err><cod>9</cod><des>NO EXISTE</des></err></lerr></r>"
         )
         self.assertEqual(catastro_error(error_root), "NO EXISTE")
+
+
+class CatastroConnectionTests(unittest.TestCase):
+    @patch("urllib.request.urlopen", side_effect=ConnectionResetError())
+    def test_connection_reset_is_retried_and_reported_as_upstream(self, urlopen):
+        with self.assertRaises(CatastroUpstreamError):
+            get_property("2749704YJ0624N")
+        self.assertEqual(urlopen.call_count, 3)
 
 
 class CatastroEndpointTests(unittest.TestCase):
