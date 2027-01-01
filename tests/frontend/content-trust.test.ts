@@ -34,8 +34,8 @@ describe("contenido comercial verificable", () => {
 
     assert.ok(ids.length > 0);
     for (const id of ids) {
-      const url = images.get(id);
-      assert.ok(url?.startsWith("/servicios/"), `${id} no tiene imagen propia`);
+      const url = images.get(id) ?? "";
+      assert.ok(url.startsWith("/servicios/"), `${id} no tiene imagen propia`);
       assert.ok(existsSync(join(process.cwd(), "public", url)), `${url} no existe`);
     }
   });
