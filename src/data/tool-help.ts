@@ -8,6 +8,11 @@ export interface ToolHelp {
 
 /** Ayuda profesional que se ofrece en cada herramienta gratuita. */
 export const TOOL_HELP: Record<ToolSeoKey, ToolHelp> = {
+  detector: {
+    title: "¿Necesita comprobar una diferencia?",
+    text: "Revisamos la ficha y los planos antes de proponer una medición o un trámite ante Catastro.",
+    whatsappMessage: "Hola, quiero revisar una diferencia detectada en mi ficha catastral.",
+  },
   "gml-parcela": {
     title: "¿Catastro le ha rechazado el GML?",
     text: "Revisamos el archivo, corregimos la geometría y preparamos la validación gráfica. Si hace falta medir la finca, también hacemos el levantamiento.",
@@ -41,6 +46,7 @@ export const TOOL_HELP: Record<ToolSeoKey, ToolHelp> = {
 };
 
 const TOOL_BY_PATH: Record<string, ToolSeoKey> = {
+  "/herramientas/detector-errores-catastrales": "detector",
   "/herramientas/conversor-gml": "gml-parcela",
   "/herramientas/conversor-edificio": "gml-edificio",
   "/herramientas/calculadora": "calculadora",

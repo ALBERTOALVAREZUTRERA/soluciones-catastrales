@@ -1,5 +1,6 @@
 "use client"
 
+import { DetectorLink } from "@/components/shared/detector-link";
 import React, { useState, useMemo, useCallback } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Calculator, Sprout, Home, Euro, Info, Plus, Trash2, Building2, Search, Loader2, Zap, Sparkles, ShieldCheck, AlertTriangle, Upload } from "lucide-react"
@@ -478,6 +479,7 @@ export function RusticCalculator() {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium">Referencia Catastral</label>
+                                    <DetectorLink rc={rc} />
                                     <div className="flex gap-2">
                                         <input type="text" maxLength={20} placeholder="Ej: 23005A010090120000WF"
                                             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono uppercase"

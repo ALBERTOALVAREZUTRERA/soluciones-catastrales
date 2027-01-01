@@ -29,6 +29,7 @@ const routes = new Map([
     "herramientas/conversor-medidas-agrarias.html",
     "/herramientas/conversor-medidas-agrarias",
   ],
+  ["herramientas/detector-errores-catastrales.html", "/herramientas/detector-errores-catastrales"],
   ["herramientas/visor-catastral.html", "/herramientas/visor-catastral"],
 ]);
 

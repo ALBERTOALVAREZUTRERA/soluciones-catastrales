@@ -3,6 +3,7 @@ export type ToolSeoKey =
   | "gml-edificio"
   | "calculadora"
   | "calculadora-rustica"
+  | "detector"
   | "visor"
   | "medidas-agrarias";
 
@@ -32,6 +33,40 @@ export interface ToolSeoContent {
 }
 
 export const HERRAMIENTAS_SEO: Record<ToolSeoKey, ToolSeoContent> = {
+  detector: {
+    key: "detector",
+    breadcrumbName: "Detector de errores catastrales",
+    heading: "Cómo comprobar una diferencia en el Catastro.",
+    resumenTecnico: "La comparación es orientativa. Identifique primero la finca y compruebe que los documentos describen el mismo inmueble y la misma fecha.",
+    pasosTitulo: "Documentos y comprobaciones.",
+    pasos: [
+      "Busque la referencia en el recibo del IBI y compruebe la parcela en el visor.",
+      "Consulte la descripción catastral o copie los datos de su ficha.",
+      "Compare las superficies con planos acotados que utilicen el mismo criterio de medición.",
+      "Guarde el resultado y reúna las pruebas de cada diferencia antes de solicitar una corrección.",
+    ],
+    casosTitulo: "Diferencias que conviene estudiar.",
+    casos: [
+      "Una terraza aparece cerrada en el plano y permanece abierta.",
+      "La superficie de la escritura incluye una parcela colindante con otra referencia.",
+      "Un garaje tiene referencia propia y ya se ha sumado en el total de la vivienda.",
+      "Una reforma posterior puede explicar que la antigüedad no coincida con la fecha original.",
+    ],
+    enlacesServicios: [
+      { label: "Subsanación de discrepancias.", href: "/servicios/subsanacion-discrepancias-catastrales" },
+      { label: "Medición de fincas.", href: "/servicios/medicion-de-fincas" },
+    ],
+    enlacesGuias: [
+      { label: "Superficies en escritura, Registro y Catastro.", href: "/guias/diferencia-metros-escritura-catastro-registro" },
+      { label: "Metros construidos e IBI.", href: "/guias/catastro-mas-metros-reales-bajar-ibi" },
+    ],
+    faqs: [
+      { question: "¿Qué ocurre si Catastro no devuelve una superficie?", answer: "El campo queda vacío. Puede copiar el dato de la ficha o dejar esa comparación pendiente." },
+      { question: "¿Puedo usar los metros útiles de un anuncio?", answer: "Para comparar la superficie construida necesita una medición equivalente que contemple muros y los elementos comunes que procedan." },
+      { question: "¿Se comprueban automáticamente las piscinas y los garajes?", answer: "La respuesta sobre anexos la aporta usted tras revisar la ficha. La herramienta no analiza ortofotos ni detecta obras automáticamente." },
+      { question: "¿Se comunica el resultado a Catastro?", answer: "La comparación no presenta ninguna solicitud ni modifica el Catastro. Puede imprimirla y consultarla con un técnico." },
+    ],
+  },
   "gml-parcela": {
     key: "gml-parcela",
     breadcrumbName: "Generador GML de Parcela",

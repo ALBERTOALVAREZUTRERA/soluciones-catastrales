@@ -45,9 +45,9 @@ describe("guías prácticas SEO", () => {
 });
 
 describe("contenido SEO en herramientas", () => {
-  test("las 6 herramientas tienen FAQs, pasos y enlaces internos verificados", () => {
+  test("las 7 herramientas tienen FAQs, pasos y enlaces internos verificados", () => {
     const entries = Object.values(HERRAMIENTAS_SEO);
-    assert.equal(entries.length, 6);
+    assert.equal(entries.length, 7);
 
     for (const item of entries) {
       assert.ok(item.pasos.length >= 4, item.key);
@@ -93,6 +93,7 @@ describe("cobertura completa del sitemap", () => {
     const urls = new Set(entries.map((entry: { url: string }) => entry.url));
 
     assert.ok(urls.has(absoluteUrl("/guias")));
+    assert.ok(urls.has(absoluteUrl("/herramientas/detector-errores-catastrales")));
     assert.ok(urls.has(absoluteUrl("/herramientas/conversor-medidas-agrarias")));
     for (const guia of GUIAS) {
       assert.ok(urls.has(absoluteUrl(`/guias/${guia.slug}`)), guia.slug);
