@@ -5,6 +5,7 @@ import FacebookPixel from '@/components/facebook-pixel';
 import {
   AnalyticsScripts,
   CookieConsentBanner,
+  CookieSettingsButton,
 } from '@/components/cookie-consent';
 import { PostDownloadReviewDialog } from '@/components/shared/post-download-review-dialog';
 import { JsonLd } from '@/components/json-ld';
@@ -158,11 +159,12 @@ export default function RootLayout({
         <a href="#contenido-principal" className="skip-link">
           Saltar al contenido principal
         </a>
+        <CookieConsentBanner />
         {children}
         <PostDownloadReviewDialog />
         <AnalyticsScripts />
         <FacebookPixel />
-        <CookieConsentBanner />
+        <CookieSettingsButton />
       </body>
     </html>
   );

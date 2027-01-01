@@ -253,5 +253,10 @@
 
 /* Con el aviso de cookies abierto, el foco y los saltos de ancla no quedan debajo de él. */
 html:has(.cookie-banner) {
-  scroll-padding-bottom: 7rem;
+  scroll-padding-bottom: 8.5rem;
+}
+
+/* El aviso es fijo: este hueco deja ver el final de la página por encima de él. */
+body:has(.cookie-banner) {
+  padding-bottom: 8.5rem;
 }
