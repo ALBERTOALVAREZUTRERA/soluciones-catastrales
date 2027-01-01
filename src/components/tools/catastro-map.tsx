@@ -1,5 +1,6 @@
 "use client";
 
+import { DetectorLink } from "@/components/shared/detector-link";
 import { useEffect, useState, useCallback } from "react";
 import { MapContainer, TileLayer, WMSTileLayer, useMapEvents, Marker, Popup, LayersControl, useMap, Polygon, LayerGroup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -109,6 +110,10 @@ export function CatastroMap({ className = "" }: CatastroMapProps) {
 
     // Búsqueda por RC
     const [rcInput, setRcInput] = useState("");
+    useEffect(() => {
+        const initial = new URLSearchParams(window.location.search).get("rc");
+        if (initial && isValidCadastralReference(initial)) setRcInput(normalizeCadastralReference(initial));
+    }, []);
     const [searching, setSearching] = useState(false);
     const [searchError, setSearchError] = useState<string | null>(null);
     const [flyTarget, setFlyTarget] = useState<[number, number] | null>(null);
@@ -233,7 +238,7 @@ export function CatastroMap({ className = "" }: CatastroMapProps) {
                             type="text"
                             id="rc-search-input"
                             value={rcInput}
-                            onChange={(e) => { setRcInput(e.target.value.toUpperCase()); setSearchError(null); }}
+                            onChange={(e) => { setRcInput(e.target.value.toUpperCase()); setPlotInfo(null); setSearchError(null); }}
                             placeholder="Ej: 7110106VH0171S0001HY  (14-20 caracteres)"
                             maxLength={20}
                             className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent pr-10"
@@ -260,6 +265,7 @@ export function CatastroMap({ className = "" }: CatastroMapProps) {
                         }
                     </button>
                 </form>
+                <div className="text-white"><DetectorLink rc={plotInfo?.rc || rcInput} /></div>
 
                 {/* Error */}
                 {searchError && (

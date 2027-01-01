@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { path: '/herramientas/conversor-edificio',     priority: 0.9,  changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
         { path: '/herramientas/calculadora-rustica',    priority: 0.9,  changeFreq: 'weekly',  lastModified: REVIEW_UPDATED_AT },
         { path: '/herramientas/conversor-medidas-agrarias', priority: 0.92, changeFreq: 'weekly', lastModified: CONTENT_UPDATED_AT },
+        { path: '/herramientas/detector-errores-catastrales', priority: 0.9, changeFreq: 'monthly', lastModified: new Date('2027-01-01T10:00:00Z') },
         { path: '/herramientas/visor-catastral',        priority: 0.88, changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
         // IBI por municipio (captación local en Jaén)
         { path: '/ibi',                                 priority: 0.88, changeFreq: 'monthly', lastModified: IBI_UPDATED_AT },

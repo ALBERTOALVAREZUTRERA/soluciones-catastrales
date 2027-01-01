@@ -1,5 +1,6 @@
 "use client";
 
+import { DetectorLink } from "@/components/shared/detector-link";
 import { useState, useEffect } from "react";
 import { slugifyMunicipio } from "@/lib/ibi-municipios";
 import Link from "next/link";
@@ -401,6 +402,7 @@ export default function CalculadoraPage() {
                                             <Search className="h-5 w-5 text-primary" />
                                             1. Escribe tu referencia catastral
                                         </Label>
+                                        <DetectorLink rc={formData.rc} />
                                         <div className="flex flex-col sm:flex-row gap-3">
                                             <Input
                                                 id="rc"

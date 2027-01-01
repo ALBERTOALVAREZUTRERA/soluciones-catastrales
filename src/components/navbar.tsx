@@ -30,6 +30,7 @@ const navigationGroups = {
   calculators: {
     label: "Calculadoras",
     items: [
+      { name: "Detector de errores catastrales", href: "/herramientas/detector-errores-catastrales" },
       { name: "Valor Catastral / IBI (Urbano)", href: "/herramientas/calculadora" },
       { name: "Valor Catastral Rústico", href: "/herramientas/calculadora-rustica" },
       { name: "Cuerdas y Fanegas a m²", href: "/herramientas/conversor-medidas-agrarias" },
