@@ -250,3 +250,8 @@
     margin: 0.75rem auto;
   }
 }
+
+/* Con el aviso de cookies abierto, el foco y los saltos de ancla no quedan debajo de él. */
+html:has(.cookie-banner) {
+  scroll-padding-bottom: 7rem;
+}
