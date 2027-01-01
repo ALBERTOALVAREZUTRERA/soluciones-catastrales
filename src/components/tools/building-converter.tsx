@@ -41,7 +41,7 @@ export function BuildingConverter() {
 
     const handleProcess = async () => {
         if (!file) {
-            toast({ title: "Error", description: "Selecciona un archivo DXF, SHP (zip) o KMZ.", variant: "destructive" });
+            toast({ title: "Error", description: "Seleccione un archivo DXF, SHP (zip) o KMZ.", variant: "destructive" });
             return;
         }
 
@@ -120,10 +120,10 @@ export function BuildingConverter() {
                     </div>
                     <div className="flex items-center gap-3 mb-3 relative z-10">
                         <div className="bg-emerald-100 text-emerald-700 w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
-                        <h3 className="font-bold text-emerald-900">Sube la Huella</h3>
+                        <h2 className="font-bold text-emerald-900">Suba la huella</h2>
                     </div>
                     <p className="text-sm text-emerald-800/80 relative z-10">
-                        Dibuja la huella exacta de tu edificio en AutoCAD (línea cerrada) y sube el DXF.
+                        Dibuje la huella exacta de su edificio en AutoCAD (línea cerrada) y suba el DXF.
                     </p>
                 </div>
 
@@ -133,10 +133,10 @@ export function BuildingConverter() {
                     </div>
                     <div className="flex items-center gap-3 mb-3 relative z-10">
                         <div className="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
-                        <h3 className="font-bold text-blue-900">Detección IA</h3>
+                        <h2 className="font-bold text-blue-900">Detección IA</h2>
                     </div>
                     <p className="text-sm text-blue-800/80 relative z-10">
-                        El sistema detecta automáticamente tu dibujo y lo transforma en geometría analítica georreferenciada.
+                        El sistema detecta automáticamente su dibujo y lo transforma en geometría analítica georreferenciada.
                     </p>
                 </div>
 
@@ -146,10 +146,10 @@ export function BuildingConverter() {
                     </div>
                     <div className="flex items-center gap-3 mb-3 relative z-10">
                         <div className="bg-purple-100 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
-                        <h3 className="font-bold text-purple-900">Preparado para validar</h3>
+                        <h2 className="font-bold text-purple-900">Preparado para validar</h2>
                     </div>
                     <p className="text-sm text-purple-800/80 relative z-10">
-                        Descarga el archivo estructurado según INSPIRE y compruébalo en el servicio de validación de Catastro antes de aportarlo.
+                        Descargue el archivo estructurado según INSPIRE y compruébelo en el servicio de validación de Catastro antes de aportarlo.
                     </p>
                 </div>
             </div>
@@ -167,7 +167,7 @@ export function BuildingConverter() {
                     <div className="flex flex-col items-center justify-center space-y-2">
                         <CardTitle className="text-2xl font-bold tracking-tight">Carga de Geometría de Edificio</CardTitle>
                         <CardDescription className="text-slate-400 font-medium">
-                            Sube el archivo DXF, ZIP (con SHP) o KMZ que contiene la huella del edificio.
+                            Suba el archivo DXF, ZIP (con SHP) o KMZ que contiene la huella del edificio.
                         </CardDescription>
                     </div>
                 </CardHeader>
@@ -245,7 +245,7 @@ export function BuildingConverter() {
 
                                 {/* Soporte Técnico Persistente */}
                                 <div className="mt-4 bg-blue-50/50 border border-blue-100 rounded-lg p-4 text-center">
-                                    <p className="text-sm font-medium text-slate-700 mb-3">¿Necesitas un informe pericial o ayuda con la validación?</p>
+                                    <p className="text-sm font-medium text-slate-700 mb-3">¿Necesita un informe pericial o ayuda con la validación?</p>
                                     <Button size="sm" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-bold uppercase text-[10px]" asChild>
                                         <Link href="/#tramites">
                                             Consultar con Alberto Álvarez

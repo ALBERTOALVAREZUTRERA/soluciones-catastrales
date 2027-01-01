@@ -113,7 +113,7 @@ export async function processFile(file: File, format: string, targetCrs: string)
             if (sourceCrs !== selectedCrs) {
                 throw new Error(
                     `El GML usa EPSG:${sourceCrs}, pero está seleccionado EPSG:${selectedCrs}. `
-                    + "Selecciona el sistema del archivo antes de procesarlo.",
+                    + "Seleccione el sistema del archivo antes de procesarlo.",
                 );
             }
             features = parseGml(text, baseName);

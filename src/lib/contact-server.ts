@@ -43,6 +43,7 @@ export const contactRequestSchema = z
     email: optionalEmail.default(""),
     phone: z.string().trim().max(30).default(""),
     type: z.string().trim().min(2).max(120),
+    municipality: z.string().trim().max(100).default(""),
     ref: z
       .string()
       .trim()

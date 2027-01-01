@@ -27,13 +27,13 @@ export default function VisorCatastralPage() {
 
                     <ToolHeader
                         title="Visor Cartográfico Catastral"
-                        description="Navega por el mapa de España, haz clic sobre cualquier parcela o inmueble, e identifica al instante su Referencia Catastral oficial para realizar cálculos de valor o expedientes analíticos."
+                        description="Navegue por el mapa de España, haga clic sobre cualquier parcela o inmueble, e identifique al instante su Referencia Catastral oficial para realizar cálculos de valor o expedientes analíticos."
                         Icon={MapPin}
                     />
 
                     <section className="bg-white rounded-2xl shadow-xl border border-primary/10 overflow-hidden">
                         {/* Note we render the map fully filling its container and add Z-index boundaries */}
-                        <div className="relative z-10">
+                        <div data-mapa className="relative z-10">
                             <CatastroMap className="h-[650px] w-full" />
                         </div>
                         <div className="p-4 bg-slate-50 border-t text-sm text-slate-600 flex justify-between items-center text-center sm:text-left">

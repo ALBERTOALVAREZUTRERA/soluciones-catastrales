@@ -126,7 +126,7 @@ export default function IbiIndexPage() {
             también lo es. Revisamos su caso y le indicamos si procede reclamar.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link href="/herramientas/calculadora" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary">
+            <Link href="/herramientas/calculadora" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white">
               Calcular mi valor catastral
             </Link>
             <Link href="/servicios/reduccion-ibi" className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 px-6 py-3 font-bold">

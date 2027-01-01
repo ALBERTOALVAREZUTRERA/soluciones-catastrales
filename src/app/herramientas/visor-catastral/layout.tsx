@@ -7,7 +7,7 @@ const seo = HERRAMIENTAS_SEO.visor;
 
 const tool = {
     title: 'Visor catastral oficial: mapa de parcelas, ortofoto y referencia',
-    description: 'Consulta cualquier parcela catastral de España sobre cartografía oficial del Catastro y ortofoto PNOA. Localiza su referencia catastral y comprueba linderos y superficies.',
+    description: 'Consulte cualquier parcela catastral de España sobre cartografía oficial del Catastro y ortofoto PNOA. Localice su referencia catastral y compruebe linderos y superficies.',
     path: '/herramientas/visor-catastral',
     breadcrumbName: seo.breadcrumbName,
     faqs: seo.faqs,

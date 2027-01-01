@@ -242,7 +242,7 @@ export default function CalculadoraPage() {
             toast({
                 variant: "destructive",
                 title: "Referencia no válida",
-                description: "Introduce una referencia catastral de 14, 18 o 20 caracteres.",
+                description: "Introduzca una referencia catastral de 14, 18 o 20 caracteres.",
             });
             return;
         }
@@ -296,7 +296,7 @@ export default function CalculadoraPage() {
                     parameters_confirmed: false,
                 }));
                 const selectionMessage = data.seleccion_aproximada
-                    ? ` La referencia de finca agrupa ${data.num_inmuebles} inmuebles; introduce la referencia completa de 20 caracteres para cargar datos constructivos.`
+                    ? ` La referencia de finca agrupa ${data.num_inmuebles} inmuebles; introduzca la referencia completa de 20 caracteres para cargar datos constructivos.`
                     : "";
                 const zoneMessage = officialZone?.landValue
                     ? ` Hemos localizado la zona ${officialZone.zoneCode} y cargado su valor automáticamente.`
@@ -314,10 +314,10 @@ export default function CalculadoraPage() {
                             ? "✅ Inmueble y zona encontrados"
                             : "Inmueble encontrado",
                     description: data.seleccion_aproximada
-                        ? `Introduce la referencia completa. Catastro devuelve ${data.num_inmuebles} inmuebles para esta finca.`
+                        ? `Introduzca la referencia completa. Catastro devuelve ${data.num_inmuebles} inmuebles para esta finca.`
                         : officialZone?.landValue
                             ? `${data.direccion} | Zona ${officialZone.zoneCode} · ${officialZone.landValue} €/m²`
-                            : `${data.direccion}. Revisa la zona antes de calcular.`,
+                            : `${data.direccion}. Revise la zona antes de calcular.`,
                 });
             } else {
                 setSearchStatus({ type: 'error', message: `Parcela NO Localizada: ${data.error || "No encontrada."}` });
@@ -356,7 +356,7 @@ export default function CalculadoraPage() {
 
                     <ToolHeader
                         title="Calculadora de Valor Catastral Online"
-                        description="Descubre al instante una estimación del valor de tu piso, casa o local comercial basándote en las normativas oficiales del Catastro. Rápido, gratis y sin registros."
+                        description="Obtenga al instante una estimación del valor de su piso, casa o local comercial a partir de las normativas oficiales del Catastro. Rápido, gratis y sin registros."
                         Icon={Calculator}
                     />
 
@@ -376,7 +376,7 @@ export default function CalculadoraPage() {
                                                     ? `${formData.municipio} · ponencia total + ${municipalReference.partialValuations.length} parciales`
                                                 : municipalReference
                                                     ? `${formData.municipio} · fechas e IBI ${JAEN_MUNICIPAL_IBI_TAX_YEAR} verificados`
-                                                    : "Sin perfil municipal · introduce la ponencia aplicable"}
+                                                    : "Sin perfil municipal · introduzca la ponencia aplicable"}
                                         </Badge>
                                     </div>
                                 </CardHeader>
@@ -400,7 +400,7 @@ export default function CalculadoraPage() {
                                     <div className="bg-blue-50 p-6 rounded-xl border-2 border-blue-200 space-y-3">
                                         <Label htmlFor="rc" className="text-slate-700 font-semibold flex items-center gap-2 text-base">
                                             <Search className="h-5 w-5 text-primary" />
-                                            1. Escribe tu referencia catastral
+                                            1. Escriba su referencia catastral
                                         </Label>
                                         <DetectorLink rc={formData.rc} />
                                         <div className="flex flex-col sm:flex-row gap-3">
@@ -413,10 +413,10 @@ export default function CalculadoraPage() {
                                                 className="font-mono text-lg h-12 shadow-sm border-slate-300 focus-visible:ring-primary"
                                             />
                                             <Button onClick={buscarRC} disabled={loading} size="lg" className="h-12 px-8 bg-slate-800 hover:bg-slate-700 text-white shadow-md">
-                                                {loading ? "Buscando tu inmueble..." : "Buscar y rellenar datos"}
+                                                {loading ? "Buscando su inmueble..." : "Buscar y rellenar datos"}
                                             </Button>
                                         </div>
-                                        <p className="text-xs text-slate-600 ml-1">La encontrarás en tu recibo del IBI. Es una combinación de 14 o 20 letras y números.</p>
+                                        <p className="text-xs text-slate-600 ml-1">La encontrará en su recibo del IBI. Es una combinación de 14 o 20 letras y números.</p>
                                         {searchStatus.type && (
                                             <div className={`mt-3 p-3 rounded-md text-sm font-medium border animate-in slide-in-from-top-2 ${searchStatus.type === 'success' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
                                                 searchStatus.type === 'error' ? 'bg-red-50 text-red-700 border-red-200' :
@@ -471,7 +471,7 @@ export default function CalculadoraPage() {
                                                         <Label htmlFor="valuation-municipality">Municipio</Label>
                                                         <Select value={formData.municipio} onValueChange={handleMunicipalityChange}>
                                                             <SelectTrigger id="valuation-municipality">
-                                                                <SelectValue placeholder="Selecciona municipio" />
+                                                                <SelectValue placeholder="Seleccione municipio" />
                                                             </SelectTrigger>
                                                             <SelectContent>
                                                                 {municipios.map(m => <SelectItem key={m} value={m}>{m}</SelectItem>)}
@@ -510,7 +510,7 @@ export default function CalculadoraPage() {
                                                         />
                                                         <p className="text-[10px] text-slate-400">
                                                             {documentedProfile
-                                                                ? `Perfil completo de referencia: G+B ${documentedProfile.gb}. Debes contrastarlo.`
+                                                                ? `Perfil completo de referencia: G+B ${documentedProfile.gb}. Debe contrastarlo.`
                                                                 : municipalReference
                                                                     ? `Fechas y tipo general de IBI ${JAEN_MUNICIPAL_IBI_TAX_YEAR} verificados; faltan módulos y valor del suelo.`
                                                                     : "Sin valor municipal precargado: introdúcelo desde la ponencia."}
@@ -527,7 +527,7 @@ export default function CalculadoraPage() {
                                                                     Este municipio también tiene ponencias parciales: {municipalReference.partialValuations.map(({ assessmentApprovalYear, assessmentEffectiveYear, assessmentPublicationDate }) => `aprobación ${assessmentApprovalYear}, efectos ${assessmentEffectiveYear}, publicación ${assessmentPublicationDate.split("-").reverse().join("/")}`).join("; ")}.
                                                                 </p>
                                                                 <p className="mt-1">
-                                                                    Por seguridad no se precarga el año: debes identificar cuál afecta a la parcela antes de confirmar los parámetros.{' '}
+                                                                    Por seguridad no se precarga el año: debe identificar cuál afecta a la parcela antes de confirmar los parámetros.{' '}
                                                                     <a href={getOfficialMunicipalValuationMapUrl(municipalReference)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Consultar mapa y datos numéricos</a>.
                                                                 </p>
                                                             </div>
@@ -748,22 +748,22 @@ export default function CalculadoraPage() {
                             <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                                 <MapIcon className="h-6 w-6 text-primary" />
                             </div>
-                            <h4 className="font-bold text-lg mb-2">Datos de parcela</h4>
+                            <h3 className="font-bold text-lg mb-2">Datos de parcela</h3>
                             <p className="text-slate-500 text-sm">El buscador intenta recuperar datos descriptivos y, cuando el servicio los facilita, una referencia de zona. Los parámetros no detectados quedan para revisión manual.</p>
                         </div>
                         <div className="p-6 bg-white rounded-xl shadow-sm border border-slate-100">
                             <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                                 <Landmark className="h-6 w-6 text-primary" />
                             </div>
-                            <h4 className="font-bold text-lg mb-2">IBI configurable</h4>
-                            <p className="text-slate-500 text-sm">La cuota se calcula con el tipo introducido. Debes contrastarlo con la ordenanza fiscal municipal del ejercicio correspondiente.</p>
+                            <h3 className="font-bold text-lg mb-2">IBI configurable</h3>
+                            <p className="text-slate-500 text-sm">La cuota se calcula con el tipo introducido. Debe contrastarlo con la ordenanza fiscal municipal del ejercicio correspondiente.</p>
                         </div>
                         <div className="p-6 bg-white rounded-xl shadow-sm border border-slate-100">
                             <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                                 <Calculator className="h-6 w-6 text-primary" />
                             </div>
-                            <h4 className="font-bold text-lg mb-2">Garantía Técnica</h4>
-                            <p className="text-slate-500 text-sm">La estimación aplica criterios del RD 1020/1993 con los parámetros que introduzcas; confirma los módulos y coeficientes en la ponencia de valores aplicable.</p>
+                            <h3 className="font-bold text-lg mb-2">Garantía Técnica</h3>
+                            <p className="text-slate-500 text-sm">La estimación aplica criterios del RD 1020/1993 con los parámetros que introduzca; confirme los módulos y coeficientes en la ponencia de valores aplicable.</p>
                         </div>
                     </div>
                     <ToolSeoSection toolKey="calculadora" />

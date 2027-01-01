@@ -16,5 +16,5 @@ const CatastroTimeViewer = dynamic(() => import("@/components/catastro-time-view
 });
 
 export function CatastroTimeWrapper() {
-    return <CatastroTimeViewer />;
+    return <div data-mapa><CatastroTimeViewer /></div>;
 }

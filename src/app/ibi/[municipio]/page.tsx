@@ -209,7 +209,7 @@ export default async function IbiMunicipioPage({ params }: Props) {
             >
               Consultar por WhatsApp
             </a>
-            <Link href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary">
+            <Link href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white">
               Enviar mi caso
             </Link>
             <a href="tel:+34665890608" className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 px-6 py-3 font-bold">

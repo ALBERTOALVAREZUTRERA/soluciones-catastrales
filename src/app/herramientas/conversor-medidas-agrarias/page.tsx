@@ -21,7 +21,7 @@ export default function ConversorMedidasAgrariasPage() {
         <div className="max-w-5xl mx-auto space-y-8">
           <ToolHeader
             title="Conversor de Cuerdas, Fanegas y Celemines a m²"
-            description="Pasa al instante medidas agrarias antiguas de escrituras de Jaén, Andalucía y Marco Real a metros cuadrados y hectáreas, y compáralas con la superficie de Catastro."
+            description="Pase al instante medidas agrarias antiguas de escrituras de Jaén, Andalucía y Marco Real a metros cuadrados y hectáreas, y compárelas con la superficie de Catastro."
             Icon={Scale}
           />
 

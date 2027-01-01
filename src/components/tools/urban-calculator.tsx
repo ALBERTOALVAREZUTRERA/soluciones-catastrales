@@ -119,7 +119,7 @@ export function UrbanCalculator({ formData, setFormData, onCalculate, loading }:
         if (!formData.parameters_confirmed) {
             toast({
                 title: "Falta confirmar los datos",
-                description: "Revisa los datos mostrados y marca la casilla de confirmación antes de calcular.",
+                description: "Revise los datos mostrados y marque la casilla de confirmación antes de calcular.",
                 variant: "destructive",
             });
             return;
@@ -128,7 +128,7 @@ export function UrbanCalculator({ formData, setFormData, onCalculate, loading }:
             setProfessionalMode(true);
             toast({
                 title: "Falta un dato para calcular",
-                description: "No hemos podido completar automáticamente todos los datos técnicos. Revisa los campos señalados en la configuración profesional.",
+                description: "No hemos podido completar automáticamente todos los datos técnicos. Revise los campos señalados en la configuración profesional.",
                 variant: "destructive",
             });
             return;
@@ -191,7 +191,7 @@ export function UrbanCalculator({ formData, setFormData, onCalculate, loading }:
         } catch (error) {
             toast({
                 title: "No se puede calcular",
-                description: error instanceof Error ? error.message : "Revisa los parámetros de valoración.",
+                description: error instanceof Error ? error.message : "Revise los parámetros de valoración.",
                 variant: "destructive",
             });
         }
@@ -206,7 +206,7 @@ export function UrbanCalculator({ formData, setFormData, onCalculate, loading }:
                         <FileText className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-emerald-900 dark:text-emerald-300 text-sm mb-1">1. Localizamos tu inmueble</h4>
+                        <h2 className="font-semibold text-emerald-900 dark:text-emerald-300 text-sm mb-1">1. Localizamos su inmueble</h2>
                         <p className="text-emerald-700 dark:text-emerald-400/80 text-xs leading-relaxed">
                             Con la referencia catastral intentamos rellenar municipio, superficie, antigüedad y zona.
                         </p>
@@ -217,9 +217,9 @@ export function UrbanCalculator({ formData, setFormData, onCalculate, loading }:
                         <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-blue-900 dark:text-blue-300 text-sm mb-1">2. Comprueba tres datos</h4>
+                        <h2 className="font-semibold text-blue-900 dark:text-blue-300 text-sm mb-1">2. Compruebe tres datos</h2>
                         <p className="text-blue-700 dark:text-blue-400/80 text-xs leading-relaxed">
-                            Revisa el tipo de inmueble, los metros construidos y el año. Corrígelos solo si no coinciden.
+                            Revise el tipo de inmueble, los metros construidos y el año. Corríjalos solo si no coinciden.
                         </p>
                     </div>
                 </div>
@@ -228,7 +228,7 @@ export function UrbanCalculator({ formData, setFormData, onCalculate, loading }:
                         <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-semibold text-purple-900 dark:text-purple-300 text-sm mb-1">3. Pulsa calcular</h4>
+                        <h2 className="font-semibold text-purple-900 dark:text-purple-300 text-sm mb-1">3. Pulse calcular</h2>
                         <p className="text-purple-700 dark:text-purple-400/80 text-xs leading-relaxed">
                             Te mostraremos por separado el suelo, la construcción, el total y una orientación del IBI.
                         </p>

@@ -128,7 +128,7 @@ export default async function GuiaPage({ params }: Props) {
           </a>
           <Link
             href="/#tramites"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white"
           >
             Pedir presupuesto previo
           </Link>
@@ -204,7 +204,7 @@ export default async function GuiaPage({ params }: Props) {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
               href="tel:+34665890608"
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary"
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white"
             >
               Llamar al 665 890 608
             </a>

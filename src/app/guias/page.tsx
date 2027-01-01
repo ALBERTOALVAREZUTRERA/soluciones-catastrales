@@ -3,6 +3,8 @@ import { ArrowRight, BookOpen, Calculator, Map as MapIcon } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { LeadMagnet } from "@/components/lead-magnet";
+import { TechnicalFaq } from "@/components/technical-faq";
 import { JsonLd } from "@/components/json-ld";
 import { whatsappUrl } from "@/components/shared/whatsapp-fallback";
 import { GUIAS } from "@/data/guias";
@@ -49,7 +51,7 @@ export default function GuiasIndexPage() {
         }}
       />
 
-      <section className="container mx-auto max-w-6xl px-4 pb-20 pt-32 md:px-8">
+      <section className="container mx-auto max-w-6xl px-4 pb-16 pt-10 md:px-8">
         <nav aria-label="Ruta de navegación" className="text-sm text-slate-600">
           <Link href="/" className="underline">Inicio</Link> · Guías prácticas
         </nav>
@@ -155,7 +157,7 @@ export default function GuiasIndexPage() {
               </a>
               <Link
                 href="/#tramites"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-primary"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white"
               >
                 Enviar formulario
               </Link>
@@ -163,6 +165,9 @@ export default function GuiasIndexPage() {
           </div>
         </div>
       </section>
+
+      <LeadMagnet />
+      <TechnicalFaq />
 
       <Footer />
       <WhatsAppButton />

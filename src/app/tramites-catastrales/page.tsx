@@ -191,7 +191,7 @@ export default function TramitesCatastralesPage() {
             <section className="py-16 bg-white border-b border-slate-100">
                 <div className="container mx-auto px-4 max-w-4xl text-center">
                     <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
-                        ¿Cuándo estás obligado a declarar al Catastro?
+                        ¿Cuándo está obligado a declarar al Catastro?
                     </h2>
                     <p className="text-lg text-slate-600 leading-relaxed mb-8">
                         La <strong>Ley del Catastro Inmobiliario</strong> (RDL 1/2004) obliga a declarar
@@ -324,7 +324,7 @@ export default function TramitesCatastralesPage() {
                         <span className="text-accent font-bold uppercase tracking-widest text-sm">Revisión técnica personalizada</span>
                     </div>
                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                        ¿Tienes una alteración <br />
+                        ¿Tiene una alteración <br />
                         <span className="text-accent">pendiente de declarar?</span>
                     </h2>
                     <p className="text-xl text-blue-100/80 mb-10 leading-relaxed">

@@ -9,6 +9,7 @@ const SITE_UPDATED_AT = new Date('2026-12-03T09:00:00Z')
 const SERVICES_UPDATED_AT = new Date('2026-11-11T09:00:00Z')
 const CONTENT_UPDATED_AT = new Date('2026-12-30T00:00:00Z')
 const REVIEW_UPDATED_AT = new Date('2027-01-01T09:00:00Z')
+const HOME_UPDATED_AT = new Date('2027-01-01T18:00:00Z')
 const IBI_UPDATED_AT = new Date(Math.max(
     REVIEW_UPDATED_AT.getTime(),
     Date.parse(`${JAEN_MUNICIPAL_IBI_VERIFIED_ON}T09:00:00Z`),
@@ -41,9 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: Date
     }> = [
         // Página principal
-        { path: '',                                     priority: 1.0,  changeFreq: 'weekly',  lastModified: CONTENT_UPDATED_AT },
+        { path: '',                                     priority: 1.0,  changeFreq: 'weekly',  lastModified: HOME_UPDATED_AT },
         // Servicios y trámites
-        { path: '/servicios',                           priority: 0.9,  changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
+        { path: '/servicios',                           priority: 0.9,  changeFreq: 'weekly',  lastModified: HOME_UPDATED_AT },
         ...SERVICIOS.map((servicio) => ({
             path: `/servicios/${servicio.slug}`,
             priority: 0.85,
@@ -52,8 +53,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
         { path: '/tramites-registrales',                priority: 0.9,  changeFreq: 'monthly', lastModified: new Date('2026-12-22T09:00:00Z') },
         { path: '/tramites-catastrales',                priority: 0.9,  changeFreq: 'monthly', lastModified: new Date('2026-12-22T09:00:00Z') },
+        { path: '/sobre-mi',                            priority: 0.8,  changeFreq: 'monthly', lastModified: HOME_UPDATED_AT },
+        { path: '/presupuesto',                         priority: 0.8,  changeFreq: 'monthly', lastModified: HOME_UPDATED_AT },
         // Guías técnicas orientadas al problema del propietario
-        { path: '/guias',                               priority: 0.9,  changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
+        { path: '/guias',                               priority: 0.9,  changeFreq: 'weekly',  lastModified: HOME_UPDATED_AT },
         ...GUIAS.map((guia) => ({
             path: `/guias/${guia.slug}`,
             priority: 0.85,
@@ -61,6 +64,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: new Date(`${guia.updatedAt}T09:00:00Z`),
         })),
         // Herramientas (alto valor SEO — tráfico orgánico nacional y local)
+        { path: '/herramientas',                        priority: 0.9,  changeFreq: 'monthly', lastModified: HOME_UPDATED_AT },
+        { path: '/herramientas/ortofotos-historicas',   priority: 0.85, changeFreq: 'monthly', lastModified: HOME_UPDATED_AT },
         { path: '/herramientas/conversor-gml',          priority: 0.95, changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },
         { path: '/herramientas/calculadora',            priority: 0.95, changeFreq: 'weekly',  lastModified: REVIEW_UPDATED_AT },
         { path: '/herramientas/conversor-edificio',     priority: 0.9,  changeFreq: 'weekly',  lastModified: SITE_UPDATED_AT },

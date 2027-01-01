@@ -70,7 +70,7 @@ export function GmlConverter() {
 
     const handleConvert = async () => {
         if (files.length === 0) {
-            toast({ title: "Error", description: "Por favor, añade al menos un archivo.", variant: "destructive" });
+            toast({ title: "Error", description: "Por favor, añada al menos un archivo.", variant: "destructive" });
             return;
         }
 
@@ -153,10 +153,10 @@ export function GmlConverter() {
                     </div>
                     <div className="flex items-center gap-3 mb-3 relative z-10">
                         <div className="bg-emerald-100 text-emerald-700 w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
-                        <h3 className="font-bold text-emerald-900">Sube tus Planos</h3>
+                        <h2 className="font-bold text-emerald-900">Suba sus planos</h2>
                     </div>
                     <p className="text-sm text-emerald-800/80 relative z-10">
-                        Arrastra tus archivos DXF, Shapefiles (en ZIP), KMZ de Google Earth o CSV de coordenadas.
+                        Arrastre sus archivos DXF, Shapefiles (en ZIP), KMZ de Google Earth o CSV de coordenadas.
                     </p>
                 </div>
 
@@ -166,10 +166,10 @@ export function GmlConverter() {
                     </div>
                     <div className="flex items-center gap-3 mb-3 relative z-10">
                         <div className="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
-                        <h3 className="font-bold text-blue-900">Configura el Huso</h3>
+                        <h2 className="font-bold text-blue-900">Configure el huso</h2>
                     </div>
                     <p className="text-sm text-blue-800/80 relative z-10">
-                        Selecciona el sistema de coordenadas de tu levantamiento (ej. UTM 30N para gran parte de la Península).
+                        Seleccione el sistema de coordenadas de su levantamiento (ej. UTM 30N para gran parte de la Península).
                     </p>
                 </div>
 
@@ -179,10 +179,10 @@ export function GmlConverter() {
                     </div>
                     <div className="flex items-center gap-3 mb-3 relative z-10">
                         <div className="bg-purple-100 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
-                        <h3 className="font-bold text-purple-900">Valida y Genera</h3>
+                        <h2 className="font-bold text-purple-900">Valide y genere</h2>
                     </div>
                     <p className="text-sm text-purple-800/80 relative z-10">
-                        El sistema validará la topología (solapes) automáticamente. Si todo está correcto, descarga tu GML listo para registro.
+                        El sistema validará la topología (solapes) automáticamente. Si todo está correcto, descargue su GML listo para registro.
                     </p>
                 </div>
             </div>
@@ -194,7 +194,7 @@ export function GmlConverter() {
                     <ul className="list-disc pl-4 space-y-1">
                         <li>Las parcelas deben ser <strong>Polilíneas Cerradas</strong> (Cerrada = Sí en Propiedades).</li>
                         <li>Las capas recomendadas son: <code>RECINTO</code>, <code>PARCELA</code> o similares.</li>
-                        <li>No mezclar metros con otras unidades; usa siempre coordenadas <strong>UTM</strong>.</li>
+                        <li>No mezclar metros con otras unidades; use siempre coordenadas <strong>UTM</strong>.</li>
                     </ul>
                 </div>
             </div>
@@ -230,7 +230,7 @@ export function GmlConverter() {
                                     crs={crs}
                                     setCrs={setCrs}
                                     accept=".gml,.xml"
-                                    desc="Visualiza y valida archivos GML existentes."
+                                    desc="Visualice y valide archivos GML existentes."
                                 />
                             </TabsContent>
                             <TabsContent value="dxf" className="mt-0">
@@ -240,7 +240,7 @@ export function GmlConverter() {
                                     crs={crs}
                                     setCrs={setCrs}
                                     accept=".dxf"
-                                    desc="Añade uno o varios archivos DXF. Puedes navegar y añadir más."
+                                    desc="Añada uno o varios archivos DXF. Puede navegar y añadir más."
                                 />
                             </TabsContent>
                             <TabsContent value="shp" className="mt-0">
@@ -250,7 +250,7 @@ export function GmlConverter() {
                                     crs={crs}
                                     setCrs={setCrs}
                                     accept=".zip"
-                                    desc="Añade archivos ZIP con SHP. Puedes añadir varios."
+                                    desc="Añada archivos ZIP con SHP. Puede añadir varios."
                                 />
                             </TabsContent>
                             <TabsContent value="kmz" className="mt-0">
@@ -260,7 +260,7 @@ export function GmlConverter() {
                                     crs={crs}
                                     setCrs={setCrs}
                                     accept=".kmz,.kml"
-                                    desc="Añade archivos KMZ o KML exportados de Google Earth u otros visores geográficos."
+                                    desc="Añada archivos KMZ o KML exportados de Google Earth u otros visores geográficos."
                                 />
                             </TabsContent>
                             <TabsContent value="csv" className="mt-0">
@@ -270,7 +270,7 @@ export function GmlConverter() {
                                     crs={crs}
                                     setCrs={setCrs}
                                     accept=".csv,.txt"
-                                    desc="Añade archivos CSV de coordenadas."
+                                    desc="Añada archivos CSV de coordenadas."
                                 />
                             </TabsContent>
                         </div>
@@ -306,7 +306,7 @@ export function GmlConverter() {
                                                         className="h-7 text-xs border-green-600 text-green-700 hover:bg-green-50"
                                                         onClick={() => downloadGml(fileResults[i]!, f.name)}
                                                         disabled={topologyIssues.length > 0}
-                                                        title={topologyIssues.length > 0 ? "Corrige los conflictos topológicos antes de descargar" : undefined}
+                                                        title={topologyIssues.length > 0 ? "Corrija los conflictos topológicos antes de descargar" : undefined}
                                                     >
                                                         <Download className="h-3 w-3 mr-1" />
                                                         GML
@@ -364,7 +364,7 @@ export function GmlConverter() {
                                         });
                                         toast({
                                             title: "Descargas de archivos individuales iniciadas",
-                                            description: "Es posible que el navegador te pida permiso para descargar varios archivos."
+                                            description: "Es posible que el navegador le pida permiso para descargar varios archivos."
                                         });
                                         notifyFreeToolSuccess("Generador GML de parcela");
                                     }}
@@ -394,7 +394,7 @@ export function GmlConverter() {
                                     a.click();
                                     document.body.removeChild(a);
                                     URL.revokeObjectURL(url);
-                                    toast({ title: "Descarga iniciada", description: "El archivo GML se ha guardado en tu equipo." });
+                                    toast({ title: "Descarga iniciada", description: "El archivo GML se ha guardado en su equipo." });
                                     notifyFreeToolSuccess("Generador GML de parcela");
                                 }}
                             >
@@ -637,7 +637,7 @@ export function GmlConverter() {
                             <div className="bg-slate-50 border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
                                 <h4 className="font-bold text-slate-800 mb-2">¿DUDAS CON LA CONVERSIÓN O EL IVG?</h4>
                                 <p className="text-sm text-slate-600 mb-4 max-w-lg mx-auto">
-                                    Si eres técnico y necesitas asesoramiento profesional para subsanaciones complejas o validaciones gráficas alternativas, contacta directamente con Alberto Álvarez.
+                                    Si es técnico y necesita asesoramiento profesional para subsanaciones complejas o validaciones gráficas alternativas, contacte directamente con Alberto Álvarez.
                                 </p>
                                 <Button className="bg-primary hover:bg-primary/90 font-bold uppercase tracking-wider" asChild>
                                     <Link href="/#tramites">
@@ -685,7 +685,7 @@ function FileUploader({ format, onFileChange, crs, setCrs, accept, desc }: any) 
                     />
                     <div className="flex flex-col items-center gap-2">
                         <Upload className="h-8 w-8 text-muted-foreground" />
-                        <p className="font-medium">Haz clic para añadir archivos</p>
+                        <p className="font-medium">Haga clic para añadir archivos</p>
                         <p className="text-xs text-muted-foreground">{desc}</p>
                     </div>
                 </div>

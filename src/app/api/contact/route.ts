@@ -50,7 +50,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const { name, email, phone, type, ref, message } = parsed.data;
+    const { name, email, phone, type, municipality, ref, message } = parsed.data;
 
     if (
       process.env.NODE_ENV !== "production" &&
@@ -69,6 +69,7 @@ export async function POST(req: Request) {
     const safeEmail = escapeHtml(email);
     const safePhone = escapeHtml(phone);
     const safeType = escapeHtml(type);
+    const safeMunicipality = escapeHtml(municipality || "No indicado");
     const safeRef = escapeHtml(ref || "No especificada");
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
     const subjectType = type.replace(/[\r\n]/g, " ");
@@ -86,6 +87,7 @@ export async function POST(req: Request) {
         `Email: ${email || "No indicado"}`,
         `Teléfono: ${phone || "No indicado"}`,
         `Tipo de trámite: ${type}`,
+        `Municipio: ${municipality || "No indicado"}`,
         `Referencia catastral: ${ref || "No especificada"}`,
         "",
         "Mensaje:",
@@ -97,6 +99,7 @@ export async function POST(req: Request) {
         <p><strong>Email:</strong> ${safeEmail || "No indicado"}</p>
         <p><strong>Teléfono:</strong> ${safePhone || "No indicado"}</p>
         <p><strong>Tipo de trámite:</strong> ${safeType}</p>
+        <p><strong>Municipio:</strong> ${safeMunicipality}</p>
         <p><strong>Referencia catastral:</strong> ${safeRef}</p>
         <hr />
         <h3>Mensaje / descripción del caso:</h3>

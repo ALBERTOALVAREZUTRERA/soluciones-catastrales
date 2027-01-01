@@ -7,7 +7,7 @@ const seo = HERRAMIENTAS_SEO['gml-edificio'];
 
 const tool = {
     title: 'Conversor DXF a GML de edificio para Catastro e ICUC gratis',
-    description: 'Convierte planos DXF de edificación a formato GML INSPIRE oficial para escrituras de declaración de obra nueva y el Informe Catastral de Ubicación de las Construcciones (ICUC).',
+    description: 'Convierta planos DXF de edificación a formato GML INSPIRE oficial para escrituras de declaración de obra nueva y el Informe Catastral de Ubicación de las Construcciones (ICUC).',
     path: '/herramientas/conversor-edificio',
     breadcrumbName: seo.breadcrumbName,
     faqs: seo.faqs,
