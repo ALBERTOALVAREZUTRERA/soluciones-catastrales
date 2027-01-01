@@ -1,4 +1,3 @@
-
 import data from './placeholder-images.json';
 
 export type ImagePlaceholder = {
@@ -8,13 +7,4 @@ export type ImagePlaceholder = {
   imageHint: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = (data as any).placeholderImages || [];
-
-export function getPlaceholderImage(id: string): ImagePlaceholder {
-  return PlaceHolderImages.find(img => img.id === id) || {
-    id: 'unknown',
-    description: 'Imagen no encontrada',
-    imageUrl: 'https://picsum.photos/seed/error/600/400',
-    imageHint: 'technical drawing'
-  };
-}
+export const PlaceHolderImages: ImagePlaceholder[] = data.placeholderImages;

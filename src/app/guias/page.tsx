@@ -151,7 +151,7 @@ export default function GuiasIndexPage() {
                 href={whatsappUrl("Hola, he leído las guías de la web y quiero consultar un caso catastral.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#25D366] px-6 py-3 font-bold text-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#116b40] px-6 py-3 font-bold text-white hover:bg-[#0d5432]"
               >
                 Consultar por WhatsApp
               </a>

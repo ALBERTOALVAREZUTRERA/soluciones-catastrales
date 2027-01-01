@@ -185,13 +185,13 @@ export function LeadMagnet() {
                                         <a
                                             href="/descargas/guia-supervivencia-catastral.pdf"
                                             download="Guia_Supervivencia_Catastro.pdf"
-                                            className="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-4 px-6 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-all"
+                                            className="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-all"
                                         >
                                             <Download className="h-5 w-5" /> Descargar PDF Ahora
                                         </a>
                                         <Button
                                             variant="outline"
-                                            className="border-white/20 text-white hover:bg-white inline-flex items-center font-bold px-8 pt-6 pb-6"
+                                            className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white inline-flex items-center font-bold px-8 pt-6 pb-6"
                                             onClick={() => {
                                                 setIsSuccess(false);
                                                 setPrivacyAccepted(false);

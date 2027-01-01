@@ -67,7 +67,7 @@ export function CrossSelling({ currentTool }: CrossSellingProps) {
                         href={whatsappUrl("Hola, he usado las herramientas de la web y necesito un trabajo técnico firmado.")}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#25D366] px-6 py-3 font-bold text-white"
+                        className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#116b40] px-6 py-3 font-bold text-white hover:bg-[#0d5432]"
                     >
                         Pedir presupuesto por WhatsApp
                     </a>

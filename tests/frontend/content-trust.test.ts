@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { join } from "node:path";
 
@@ -22,6 +22,21 @@ describe("contenido comercial verificable", () => {
       "Simulador oficial",
     ]) {
       assert.doesNotMatch(content, new RegExp(unsupportedClaim, "i"));
+    }
+  });
+
+  test("cada tarjeta de servicio usa una imagen propia que existe", () => {
+    const { placeholderImages } = JSON.parse(readSource("src/app/lib/placeholder-images.json")) as {
+      placeholderImages: { id: string; imageUrl: string }[];
+    };
+    const images = new Map(placeholderImages.map(({ id, imageUrl }) => [id, imageUrl]));
+    const ids = [...readSource("src/components/services-section.tsx").matchAll(/imgId: "([^"]+)"/g)].map((m) => m[1]);
+
+    assert.ok(ids.length > 0);
+    for (const id of ids) {
+      const url = images.get(id);
+      assert.ok(url?.startsWith("/servicios/"), `${id} no tiene imagen propia`);
+      assert.ok(existsSync(join(process.cwd(), "public", url)), `${url} no existe`);
     }
   });
 

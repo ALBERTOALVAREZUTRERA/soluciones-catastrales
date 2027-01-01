@@ -92,7 +92,7 @@ export default async function ServicioPage({ params }: Props) {
             href={whatsappUrl(`Hola, quiero presupuesto de: ${servicio.nombre}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#25D366] px-6 py-3 font-bold text-white"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#116b40] px-6 py-3 font-bold text-white hover:bg-[#0d5432]"
           >
             Pedir presupuesto por WhatsApp
           </a>

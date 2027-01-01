@@ -6,6 +6,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { JsonLd } from "@/components/json-ld";
 import { ProfilePhoto } from "@/components/profile-photo";
 import { Button } from "@/components/ui/button";
+import { COLEGIACION } from "@/lib/legal-config";
 import { absoluteUrl, createPageMetadata, SITE_URL } from "@/lib/site-config";
 
 export const metadata = createPageMetadata({
@@ -55,6 +56,7 @@ export default function SobreMiPage() {
           <div>
             <h1 className="font-headline text-3xl font-bold text-primary md:text-4xl">Alberto Álvarez Utrera.</h1>
             <p className="mt-1 text-lg font-semibold text-accent">Ingeniero Técnico Forestal.</p>
+            {COLEGIACION && <p className="text-slate-700">{COLEGIACION}</p>}
             <p className="mt-4 text-slate-700">
               Tengo el despacho en Andújar y trabajo para propietarios de Jaén y del resto de Andalucía. Mido fincas, corrijo discrepancias con el Catastro y preparo la documentación técnica que piden la Notaría y el Registro de la Propiedad.
             </p>

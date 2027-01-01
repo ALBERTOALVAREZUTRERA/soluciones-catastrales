@@ -15,7 +15,7 @@ export function WhatsAppFallback({ lines }: { lines: string[] }) {
       href={whatsappUrl(text)}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#25D366] px-4 py-2 text-sm font-bold text-white hover:bg-[#128C7E]"
+      className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#116b40] px-4 py-2 text-sm font-bold text-white hover:bg-[#0d5432]"
     >
       Enviar esta consulta por WhatsApp
     </a>

@@ -79,7 +79,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 relative h-[400px] rounded-3xl overflow-hidden shadow-2xl group bg-slate-900 border border-white/5">
                             <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/5 group-hover:opacity-60 transition-opacity duration-500 z-10" />
                             <Image
-                                src="/servicios/gml_v4_real.png"
+                                src="/servicios/gml_v4_real.webp"
                                 alt="Conversión GML v4 Catastro"
                                 fill
                                 sizes="(min-width: 768px) 50vw, 100vw"
@@ -119,7 +119,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 relative h-[400px] rounded-3xl overflow-hidden shadow-2xl group bg-white border border-slate-200">
                             <div className="absolute inset-0 bg-primary/5 group-hover:opacity-40 transition-opacity duration-500 z-10" />
                             <Image
-                                src="/servicios/ivga_real.png"
+                                src="/servicios/ivga_real.webp"
                                 alt="Informes de Validación Gráfica (IVG)"
                                 fill
                                 sizes="(min-width: 768px) 50vw, 100vw"
@@ -159,7 +159,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 relative h-[400px] rounded-3xl overflow-hidden shadow-2xl group bg-slate-900 border border-white/5">
                             <div className="absolute inset-0 bg-primary/20 group-hover:opacity-60 transition-opacity duration-500 z-10" />
                             <Image
-                                src="/servicios/topografia_real.png"
+                                src="/servicios/hero_servicios.webp"
                                 alt="Topografía Profesional"
                                 fill
                                 sizes="(min-width: 768px) 50vw, 100vw"
@@ -199,7 +199,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 relative h-[400px] rounded-3xl overflow-hidden shadow-2xl group bg-white border border-slate-200">
                             <div className="absolute inset-0 bg-primary/5 group-hover:opacity-40 transition-opacity duration-500 z-10" />
                             <Image
-                                src="/servicios/gml_edificio_real.png"
+                                src="/servicios/gml_edificio_real.webp"
                                 alt="GML de Edificios y Construcciones"
                                 fill
                                 sizes="(min-width: 768px) 50vw, 100vw"

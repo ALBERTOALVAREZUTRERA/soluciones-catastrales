@@ -342,7 +342,7 @@ export default function TramitesCatastralesPage() {
                                 <ArrowRight className="h-5 w-5" />
                             </a>
                         </Button>
-                        <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 font-bold px-8" asChild>
+                        <Button size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 font-bold px-8" asChild>
                             <Link href="/tramites-registrales">
                                 Ver Trámites Registrales
                             </Link>
