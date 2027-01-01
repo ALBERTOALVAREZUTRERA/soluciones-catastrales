@@ -89,14 +89,18 @@ export async function queryCatastro<T>(
     body: Record<string, unknown>,
 ): Promise<T> {
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 20_000);
+    const timeout = globalThis.setTimeout(() => controller.abort(), 20_000);
     try {
-        const response = await fetch(`${API_BASE_URL}${path}`, {
+        const send = () => fetch(`${API_BASE_URL}${path}`, {
             method: 'POST',
             headers: requestHeaders(),
             body: JSON.stringify(body),
             signal: controller.signal,
         });
+        // Las consultas son de solo lectura. Un único reintento absorbe los
+        // fallos 5xx puntuales del servicio sin superar la espera total.
+        let response = await send();
+        if (response.status >= 500) response = await send();
         const payload = await response.json().catch(() => null) as BackendErrorPayload | T | null;
         if (!response.ok) {
             throw new Error(backendErrorMessage(
@@ -111,7 +115,7 @@ export async function queryCatastro<T>(
         }
         throw error;
     } finally {
-        window.clearTimeout(timeout);
+        globalThis.clearTimeout(timeout);
     }
 }
 

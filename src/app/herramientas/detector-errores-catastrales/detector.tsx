@@ -58,7 +58,7 @@ export default function Detector() {
         <h2 className={title}>1. Localice su inmueble.</h2>
         <form className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={e=>{ e.preventDefault(); void lookup(); }}>
           <label className="flex-1 font-medium">Referencia catastral.
-            <input className={input + " font-mono uppercase"} value={ref} disabled={busy} maxLength={32} placeholder="14, 18 o 20 caracteres" onChange={e=>{if (!manual) reset(); else setError(""); setRef(e.target.value.toUpperCase());}} />
+            <input className={input + " font-mono uppercase"} value={ref} disabled={busy} maxLength={32} placeholder="14, 18 o 20 caracteres" onChange={e=>{setError(""); setRef(e.target.value.toUpperCase());}} />
           </label>
           <button className={button} disabled={busy}>{busy ? "Consultando…" : "Consultar Catastro"}</button>
         </form>
@@ -75,7 +75,7 @@ export default function Detector() {
         catch (err) {setIssue((err as Error).message);}
       }}>
         <h2 className={title}>2. Compare los datos.</h2>
-        <p role="status" className="my-4 rounded-lg bg-slate-100 p-4 font-medium">{data ? [rc, data.municipio, data.uso].filter(Boolean).join(" · ") : "Ficha manual. Copie los datos de su documento catastral."}</p>
+        <p role="status" className="my-4 rounded-lg bg-slate-100 p-4 font-medium">{data ? [data.rc, data.municipio, data.uso].filter(Boolean).join(" · ") : "Ficha manual. Copie los datos de su documento catastral."}</p>
         <p>Rellene solo lo que pueda comprobar. Compare metros construidos, incluidos los elementos comunes que correspondan, nunca metros útiles. Para el terreno use la parcela completa, sin repartirla por cuotas.</p>
         <p className="mt-2 text-sm text-slate-600">Escriba las superficies sin separador de miles, por ejemplo 1250,50. Si falta un dato de Catastro, puede completarlo con su ficha.</p>
         {keys.map(k=><fieldset key={k} className="mt-5 min-w-0">
@@ -100,14 +100,14 @@ export default function Detector() {
       </form>}
       {result.length>0 && <section ref={report} tabIndex={-1} aria-label="Diagnóstico orientativo" className={card}>
         <h2 className={title}>{count ? (count===1?"1 diferencia para revisar.":count+" diferencias para revisar.") : "Sin diferencias en los datos comparados."}</h2>
-        <p className="my-3">{data ? rc + " · Consulta catastral y datos aportados." : "Comparación manual."} Comprobaciones realizadas: {result.length} de 5.</p>
+        <p className="my-3">{data ? data.rc + " · Consulta catastral y datos aportados." : "Comparación manual."} Comprobaciones realizadas: {result.length} de 5.</p>
         {result.map(item=><div key={item.label} className="flex items-start gap-3 border-t py-4">
           {item.review?<AlertTriangle aria-hidden className="shrink-0 text-amber-700"/>:<CheckCircle2 aria-hidden className="shrink-0 text-emerald-700"/>}
           <div><h3 className="font-bold">{item.label}.</h3><p>{item.detail}</p></div>
         </div>)}
         <p className="rounded-lg bg-amber-50 p-4 text-amber-950">Resultado orientativo. Una diferencia requiere comprobación documental. Este análisis no acredita errores, titularidad ni derecho a una reducción del IBI.</p>
         <div className="mt-5 flex flex-wrap items-center gap-5 print:hidden">
-          <a className={button} rel="noreferrer" href={whatsappUrl("Hola, quiero solicitar una revisión técnica de mi inmueble tras utilizar el detector catastral.")}>Solicitar revisión por WhatsApp</a>
+          <a className={button} target="_blank" rel="noopener noreferrer" href={whatsappUrl("Hola, quiero solicitar una revisión técnica de mi inmueble tras utilizar el detector catastral.")}>Solicitar revisión por WhatsApp</a>
           <button className="underline" onClick={()=>window.print()}>Imprimir o guardar como PDF</button>
         </div>
       </section>}
