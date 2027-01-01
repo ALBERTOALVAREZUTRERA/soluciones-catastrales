@@ -115,7 +115,7 @@ export default function Detector() {
         <h2 className={title}>Consulte el mapa y las valoraciones.</h2>
         <p className="my-3">{valid(rc) ? "Se abrirá otra pestaña con la referencia indicada. Pulse buscar en el visor o en la calculadora urbana." : "Abra el visor o una calculadora en otra pestaña para consultar su finca."}</p>
         <div className="grid gap-3 sm:grid-cols-3">{links.map(([slug,label,Icon])=>
-          <Link key={slug} prefetch={false} target="_blank" rel="noopener noreferrer" href={"/herramientas/"+slug+(valid(rc)?"?rc="+rc:"")} className="flex items-center gap-3 rounded-xl border border-slate-300 p-4 font-semibold text-primary hover:bg-slate-100"><Icon aria-hidden className="shrink-0"/>{label}</Link>)}</div>
+          <Link key={slug} prefetch={false} target="_blank" rel="noopener noreferrer" href={{ pathname: "/herramientas/" + slug, query: valid(rc) ? { rc } : undefined }} className="flex items-center gap-3 rounded-xl border border-slate-300 p-4 font-semibold text-primary hover:bg-slate-100"><Icon aria-hidden className="shrink-0"/>{label}</Link>)}</div>
         <p className="mt-6">Si la diferencia afecta al recibo, consulte la <Link href="/servicios/reduccion-ibi" className="underline">revisión del IBI</Link>. Para errores de superficie o uso, consulte la <Link className="underline" href="/servicios/revision-valor-catastral-ibi">modificación del valor catastral</Link>.</p>
       </section>
     </div>
