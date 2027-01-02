@@ -18,6 +18,7 @@ interface ServiceCardProps {
   title: string;
   description: string;
   imageUrl: string;
+  imageAlt: string;
   imageHint: string;
   detailedContent?: {
     subtitle: string;
@@ -26,13 +27,13 @@ interface ServiceCardProps {
   };
 }
 
-export function ServiceCard({ title, description, imageUrl, imageHint, detailedContent }: ServiceCardProps) {
+export function ServiceCard({ title, description, imageUrl, imageAlt, imageHint, detailedContent }: ServiceCardProps) {
   return (
     <Card className="group overflow-hidden border bg-white shadow-sm">
       <div className="relative h-48 w-full overflow-hidden">
         <Image
           src={imageUrl}
-          alt={title}
+          alt={imageAlt}
           fill
           sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
           className="object-cover"
@@ -75,7 +76,7 @@ export function ServiceCard({ title, description, imageUrl, imageHint, detailedC
                 <div className="relative h-44 overflow-hidden rounded-lg border bg-slate-50 md:h-full md:min-h-[320px]">
                   <Image
                     src={imageUrl}
-                    alt={title}
+                    alt={imageAlt}
                     fill
                     sizes="(min-width: 768px) 440px, 90vw"
                     className="object-contain p-4"

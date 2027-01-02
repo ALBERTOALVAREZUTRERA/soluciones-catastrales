@@ -9,6 +9,7 @@ import {
 } from '@/components/cookie-consent';
 import { PostDownloadReviewDialog } from '@/components/shared/post-download-review-dialog';
 import { JsonLd } from '@/components/json-ld';
+import { PERSONA_JSONLD } from '@/lib/legal-config';
 import {
   absoluteUrl,
   createPageMetadata,
@@ -106,12 +107,7 @@ export default function RootLayout({
                   { '@type': 'AdministrativeArea', name: 'Jaén' },
                   { '@type': 'AdministrativeArea', name: 'Andalucía' },
                 ],
-                founder: {
-                  '@type': 'Person',
-                  name: 'Alberto Álvarez Utrera',
-                  jobTitle: 'Ingeniero técnico forestal',
-                  url: absoluteUrl('/sobre-mi'),
-                },
+                founder: PERSONA_JSONLD,
                 hasOfferCatalog: {
                   '@type': 'OfferCatalog',
                   name: 'Servicios',

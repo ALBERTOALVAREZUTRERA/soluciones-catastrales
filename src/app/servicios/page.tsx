@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ServicesSection } from "@/components/services-section";
 import { TechnicalResolution } from "@/components/technical-resolution";
+import { LOCALIDADES_MENU } from "@/data/localidades-tipos";
 import { SERVICIOS } from "@/data/servicios";
 import { createPageMetadata } from "@/lib/site-config";
 
@@ -34,7 +35,7 @@ export default function ServiciosPage() {
                 <div className="absolute inset-0 bg-grid-white/[0.03] bg-[size:20px_20px]" />
                 <div className="container mx-auto px-4 relative z-10 text-center">
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Servicios Técnicos <span className="text-accent underline decoration-2 underline-offset-8">Catastrales</span>
+                        Servicios Técnicos <span className="text-accent underline decoration-2 underline-offset-8">Catastrales</span>.
                     </h1>
                     <p className="text-xl text-blue-100/80 max-w-3xl mx-auto mb-10 leading-relaxed italic">
                         "Ingeniería de precisión para la seguridad jurídica de sus propiedades."
@@ -57,7 +58,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 space-y-6">
                             <h2 className="text-3xl md:text-4xl font-bold text-primary">
                                 Conversión GML v4 y <br />
-                                <span className="text-accent">Georreferenciación</span>
+                                <span className="text-accent">Georreferenciación</span>.
                             </h2>
                             <p className="text-lg text-slate-600 leading-relaxed">
                                 Preparamos representaciones de parcela en GML a partir de planos y mediciones, conforme al esquema y al sistema de referencia aplicables al expediente.
@@ -97,7 +98,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 space-y-6">
                             <h2 className="text-3xl md:text-4xl font-bold text-primary">
                                 Subsanación de <br />
-                                <span className="text-accent">Discrepancias</span>
+                                <span className="text-accent">Discrepancias</span>.
                             </h2>
                             <p className="text-lg text-slate-600 leading-relaxed">
                                 ¿Su parcela mide más o menos de lo que indica el Catastro? Medimos la realidad física y preparamos la representación gráfica y la documentación técnica que corresponda al procedimiento.
@@ -137,7 +138,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 space-y-6">
                             <h2 className="text-3xl md:text-4xl font-bold text-primary">
                                 Georreferenciación y <br />
-                                <span className="text-accent">Topografía de Campo</span>
+                                <span className="text-accent">Topografía de Campo</span>.
                             </h2>
                             <p className="text-lg text-slate-600 leading-relaxed">
                                 Utilizamos equipos GNSS y estación total para documentar la geometría visible sobre el terreno. La medición se contrasta con títulos, cartografía y demás antecedentes disponibles.
@@ -177,7 +178,7 @@ export default function ServiciosPage() {
                         <div className="w-full md:w-1/2 space-y-6">
                             <h2 className="text-3xl md:text-4xl font-bold text-primary">
                                 GML de <br />
-                                <span className="text-accent">Edificios e Ingeniería</span>
+                                <span className="text-accent">Edificios e Ingeniería</span>.
                             </h2>
                             <p className="text-lg text-slate-600 leading-relaxed">
                                 Generamos archivos GML específicos para construcciones, cumpliendo rigurosamente con los requisitos de la Sede Electrónica del Catastro para su validación inmediata.
@@ -213,16 +214,24 @@ export default function ServiciosPage() {
             <section id="todos-los-servicios" className="py-16 bg-white">
                 <div className="container mx-auto px-4">
                     <h2 className="text-3xl md:text-4xl font-bold text-primary text-center">
-                        Todos nuestros <span className="text-accent">servicios</span>
+                        Todos nuestros <span className="text-accent">servicios</span>.
                     </h2>
                     <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {SERVICIOS.map((servicio) => (
                             <Link key={servicio.slug} href={`/servicios/${servicio.slug}`} className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-colors hover:border-accent">
-                                <h3 className="text-lg font-bold text-primary group-hover:underline">{servicio.nombre}</h3>
+                                <h3 className="text-lg font-bold text-primary group-hover:underline">{servicio.nombre}.</h3>
                                 <p className="mt-3 text-sm leading-relaxed text-slate-600">{servicio.description}</p>
                             </Link>
                         ))}
                     </div>
+                    <h2 className="mt-12 text-center text-2xl font-bold text-primary">Topografía y Catastro por municipio.</h2>
+                    <ul className="mt-4 flex flex-wrap justify-center gap-3">
+                        {LOCALIDADES_MENU.map(({ nombre, slug }) => (
+                            <li key={slug}>
+                                <Link href={`/topografo-catastro/${slug}`} className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 font-semibold text-primary hover:border-accent">{nombre}</Link>
+                            </li>
+                        ))}
+                    </ul>
                     <div className="mt-10 text-center">
                         <a href="/#tramites" className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-8 py-3 font-bold text-white">
                             Pedir presupuesto sin compromiso

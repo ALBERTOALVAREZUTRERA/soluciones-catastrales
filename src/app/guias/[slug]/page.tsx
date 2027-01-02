@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { whatsappUrl } from "@/components/shared/whatsapp-fallback";
 import { GUIAS, getGuia } from "@/data/guias";
 import { getServicio } from "@/data/servicios";
+import { PERSONA_JSONLD } from "@/lib/legal-config";
 import {
   absoluteUrl,
   createPageMetadata,
@@ -64,12 +65,7 @@ export default async function GuiaPage({ params }: Props) {
               datePublished: guia.publishedAt,
               dateModified: guia.updatedAt,
               image: absoluteUrl(SOCIAL_IMAGE_PATH),
-              author: {
-                "@type": "Person",
-                name: "Alberto Álvarez Utrera",
-                jobTitle: "Ingeniero técnico forestal",
-                url: SITE_URL,
-              },
+              author: PERSONA_JSONLD,
               publisher: {
                 "@id": `${SITE_URL}/#business`,
                 name: SITE_NAME,
@@ -107,10 +103,10 @@ export default async function GuiaPage({ params }: Props) {
 
         <header className="mt-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-            Guía técnica · Lectura {guia.tiempoLectura} · Por Alberto Álvarez Utrera
+            Guía técnica · Lectura {guia.tiempoLectura} · Por Alberto Álvarez Utrera.
           </p>
           <h1 className="mt-2 font-headline text-3xl font-bold text-primary md:text-5xl">
-            {guia.title}
+            {guia.title}{/[.?!]$/.test(guia.title) ? "" : "."}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-700">
             {guia.resumen}
@@ -127,14 +123,40 @@ export default async function GuiaPage({ params }: Props) {
             Consultar mi caso por WhatsApp
           </a>
           <Link
-            href="/#tramites"
+            href="/presupuesto"
             className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-6 py-3 font-bold text-white"
           >
             Pedir presupuesto previo
           </Link>
         </div>
 
-        <h2 className={h2}>Situaciones habituales en las que aparece este problema</h2>
+        {guia.tabla && (
+          <>
+            <h2 className={h2}>{guia.tabla.titulo}</h2>
+            <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={guia.tabla.titulo}>
+              <table className="w-full min-w-[36rem] border-collapse text-left text-sm text-slate-700">
+                <thead>
+                  <tr>
+                    {guia.tabla.cabeceras.map((cabecera) => (
+                      <th key={cabecera} scope="col" className="border border-slate-200 bg-slate-100 p-3 font-bold text-primary">{cabecera}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {guia.tabla.filas.map((fila) => (
+                    <tr key={fila[0]}>
+                      {fila.map((celda, index) => (
+                        <td key={index} className="border border-slate-200 p-3 align-top">{celda}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        <h2 className={h2}>Situaciones habituales en las que aparece este problema.</h2>
         <ul className="mt-4 space-y-3 text-slate-700">
           {guia.sintomas.map((sintoma) => (
             <li key={sintoma} className="flex gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
@@ -144,7 +166,7 @@ export default async function GuiaPage({ params }: Props) {
           ))}
         </ul>
 
-        <h2 className={h2}>Procedimiento técnico paso a paso</h2>
+        <h2 className={h2}>Procedimiento técnico paso a paso.</h2>
         <div className="mt-5 space-y-4">
           {guia.pasos.map((paso) => (
             <section
@@ -161,7 +183,21 @@ export default async function GuiaPage({ params }: Props) {
           ))}
         </div>
 
-        <h2 className={h2}>Documentación necesaria para estudiar el expediente</h2>
+        {guia.secciones?.map((seccion) => (
+          <section key={seccion.titulo}>
+            <h2 className={h2}>{seccion.titulo}</h2>
+            {seccion.parrafos?.map((parrafo) => (
+              <p key={parrafo} className="mt-4 leading-relaxed text-slate-700">{parrafo}</p>
+            ))}
+            {seccion.lista && (
+              <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+                {seccion.lista.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        <h2 className={h2}>Documentación necesaria para estudiar el expediente.</h2>
         <ul className="mt-4 space-y-2.5 pl-1 text-slate-700">
           {guia.documentacion.map((doc) => (
             <li key={doc} className="flex items-start gap-3">
@@ -171,7 +207,7 @@ export default async function GuiaPage({ params }: Props) {
           ))}
         </ul>
 
-        <h2 className={h2}>Herramientas gratuitas para comprobar su inmueble</h2>
+        <h2 className={h2}>Herramientas gratuitas para comprobar su inmueble.</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {guia.herramientas.map((tool) => (
             <Link
@@ -196,7 +232,7 @@ export default async function GuiaPage({ params }: Props) {
 
         <div className="mt-12 rounded-2xl bg-primary p-8 text-white">
           <h2 className="font-headline text-2xl font-bold">
-            Estudio previo con su referencia catastral
+            Estudio previo con su referencia catastral.
           </h2>
           <p className="mt-3 text-blue-100 leading-relaxed">
             Indíquenos la referencia catastral o la localización de su finca o vivienda. Analizamos la cartografía, le explicamos el procedimiento aplicable y le facilitamos presupuesto cerrado sin compromiso en Jaén y Andalucía.
@@ -225,7 +261,7 @@ export default async function GuiaPage({ params }: Props) {
           </div>
         </div>
 
-        <h2 className={h2}>Preguntas frecuentes</h2>
+        <h2 className={h2}>Preguntas frecuentes.</h2>
         <div className="mt-4 space-y-6">
           {guia.faqs.map((faq) => (
             <div key={faq.question} className="rounded-xl border border-slate-200 p-5">
@@ -238,7 +274,7 @@ export default async function GuiaPage({ params }: Props) {
         <div className="mt-12 grid gap-8 sm:grid-cols-2 border-t border-slate-200 pt-10">
           <div>
             <h2 className="font-headline text-xl font-bold text-primary">
-              Servicios técnicos relacionados
+              Servicios técnicos relacionados.
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
               {servicios.map((servicio) => (
@@ -260,7 +296,7 @@ export default async function GuiaPage({ params }: Props) {
 
           <div>
             <h2 className="font-headline text-xl font-bold text-primary">
-              Otras guías relacionadas
+              Otras guías relacionadas.
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
               {otrasGuias.map((otra) => (
@@ -280,6 +316,19 @@ export default async function GuiaPage({ params }: Props) {
             </ul>
           </div>
         </div>
+
+        {guia.fuentes && (
+          <>
+            <h2 className={h2}>Normativa consultada.</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-6 text-sm text-slate-700">
+              {guia.fuentes.map((fuente) => (
+                <li key={fuente.href}>
+                  <a href={fuente.href} target="_blank" rel="noopener noreferrer" className="underline">{fuente.nombre}</a>.
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <p className="mt-10 text-sm text-slate-600">
           Información técnica de carácter orientativo conforme a la normativa catastral e hipotecaria vigente. La solución aplicable a cada inmueble requiere revisar su título, su parcela y la ponencia o cartografía oficial correspondiente.

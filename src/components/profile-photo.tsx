@@ -1,8 +1,11 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Image from "next/image";
 import { Landmark } from "lucide-react";
 
-/** Foto real de Alberto, en /public. Con null se muestra el emblema de la marca. */
-const FOTO_PROFESIONAL: string | null = null;
+/** Foto real de Alberto. Mientras no exista el archivo se muestra el emblema de la marca. */
+const FOTO = "/images/alberto-alvarez.jpg";
+const FOTO_PROFESIONAL = existsSync(join(process.cwd(), "public", FOTO)) ? FOTO : null;
 
 export function ProfilePhoto() {
   return (

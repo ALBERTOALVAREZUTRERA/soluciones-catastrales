@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Landmark } from "lucide-react";
+import { LOCALIDADES_MENU } from "@/data/localidades-tipos";
 import {
   GOOGLE_BUSINESS_MAPS_URL,
   GOOGLE_BUSINESS_REVIEW_URL,
@@ -38,17 +39,6 @@ const RECURSOS = [
   { nombre: "Trámites catastrales", href: "/tramites-catastrales" },
   { nombre: "Trámites registrales", href: "/tramites-registrales" },
   { nombre: "Presupuesto paso a paso", href: "/presupuesto" },
-];
-
-const MUNICIPIOS = [
-  ["Andújar", "andujar"],
-  ["Jaén", "jaen"],
-  ["Linares", "linares"],
-  ["Úbeda", "ubeda"],
-  ["Martos", "martos"],
-  ["Alcalá la Real", "alcala-la-real"],
-  ["Bailén", "bailen"],
-  ["Baeza", "baeza"],
 ];
 
 const LINK = "inline-block py-1.5 underline-offset-4 hover:text-white hover:underline";
@@ -122,9 +112,15 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="IBI por municipio" className="mt-8 flex flex-wrap items-center gap-x-4 border-t border-white/20 pt-4">
-          <span className="font-semibold text-white">IBI y topografía en Jaén:</span>
-          {MUNICIPIOS.map(([nombre, slug]) => (
+        <nav aria-label="Topografía y Catastro por municipio" className="mt-8 flex flex-wrap items-center gap-x-4 border-t border-white/20 pt-4">
+          <span className="font-semibold text-white">Topografía y Catastro en:</span>
+          {LOCALIDADES_MENU.map(({ nombre, slug }) => (
+            <Link key={slug} href={`/topografo-catastro/${slug}`} className={LINK}>{nombre}</Link>
+          ))}
+        </nav>
+        <nav aria-label="IBI por municipio" className="flex flex-wrap items-center gap-x-4">
+          <span className="font-semibold text-white">IBI en:</span>
+          {LOCALIDADES_MENU.map(({ nombre, slug }) => (
             <Link key={slug} href={`/ibi/${slug}`} className={LINK}>{nombre}</Link>
           ))}
           <Link href="/ibi" className={`${LINK} font-semibold text-emerald-200`}>Los 97 municipios</Link>

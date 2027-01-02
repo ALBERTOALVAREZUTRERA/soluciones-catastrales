@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ProfilePhoto } from "@/components/profile-photo";
-import { COLEGIACION } from "@/lib/legal-config";
+import { CREDENCIAL } from "@/lib/legal-config";
 
 export function AboutSection() {
   return (
@@ -10,8 +10,7 @@ export function AboutSection() {
         <ProfilePhoto />
         <div className="max-w-2xl">
           <h2 className="font-headline text-2xl font-bold text-primary md:text-3xl">Alberto Álvarez Utrera.</h2>
-          <p className="mt-1 font-semibold text-accent">Ingeniero Técnico Forestal.</p>
-          {COLEGIACION && <p className="text-sm text-slate-700">{COLEGIACION}</p>}
+          <p className="mt-1 font-semibold text-accent">{CREDENCIAL}</p>
           <p className="mt-3 text-slate-700">
             Trabajo en topografía, Catastro, Registro de la Propiedad e informes periciales. Tengo el despacho en Andújar y atiendo cada consulta personalmente.
           </p>

@@ -264,7 +264,7 @@ export function ServicesSection() {
                 key={idx}
                 title={service.title}
                 description={service.description}
-                imageUrl={imgData.imageUrl}
+                imageUrl={imgData.imageUrl} imageAlt={imgData.description}
                 imageHint={imgData.imageHint}
                 detailedContent={service.detailedContent}
               />

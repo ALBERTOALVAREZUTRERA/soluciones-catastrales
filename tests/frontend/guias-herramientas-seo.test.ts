@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 
 import sitemap from "../../src/app/sitemap";
 import { GUIAS, getGuia } from "../../src/data/guias";
+import { GUIAS_NOTIFICACIONES } from "../../src/data/guias-notificaciones";
 import { HERRAMIENTAS_SEO } from "../../src/data/herramientas-seo";
 import {
   UNIDADES_AGRARIAS,
@@ -42,6 +43,24 @@ describe("guías prácticas SEO", () => {
       }
     }
   });
+});
+
+test("las guías de notificaciones tienen extensión, tabla, fuentes y preguntas suficientes", () => {
+  assert.equal(GUIAS_NOTIFICACIONES.length, 4);
+  for (const guia of GUIAS_NOTIFICACIONES) {
+    const texto = [
+      guia.resumen, ...guia.sintomas, ...guia.documentacion,
+      ...guia.pasos.flatMap((paso) => [paso.titulo, paso.detalle]),
+      ...(guia.secciones ?? []).flatMap((s) => [s.titulo, ...(s.parrafos ?? []), ...(s.lista ?? [])]),
+      guia.tabla?.titulo ?? "", ...(guia.tabla?.cabeceras ?? []), ...(guia.tabla?.filas.flat() ?? []),
+      ...guia.faqs.flatMap((faq) => [faq.question, faq.answer]),
+    ];
+    const palabras = texto.join(" ").split(/\s+/).length;
+    assert.ok(palabras >= 1100 && palabras <= 1300, `${guia.slug}: ${palabras} palabras`);
+    assert.ok(guia.faqs.length >= 5 && guia.fuentes?.length, guia.slug);
+    for (const fila of guia.tabla?.filas ?? []) assert.equal(fila.length, guia.tabla?.cabeceras.length, guia.slug);
+    for (const frase of texto) assert.match(frase, /[.?]$/, frase);
+  }
 });
 
 describe("contenido SEO en herramientas", () => {
