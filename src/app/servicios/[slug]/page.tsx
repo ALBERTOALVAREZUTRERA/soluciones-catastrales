@@ -84,7 +84,7 @@ export default async function ServicioPage({ params }: Props) {
           <Link href="/servicios" className="underline">Servicios</Link> · {servicio.nombre}
         </nav>
 
-        <h1 className="mt-4 font-headline text-3xl font-bold text-primary md:text-5xl">{servicio.title}</h1>
+        <h1 className="mt-4 font-headline text-3xl font-bold text-primary md:text-5xl">{/[.?!]$/.test(servicio.title) ? servicio.title : `${servicio.title}.`}</h1>
         <p className="mt-6 text-lg leading-relaxed text-slate-700">{servicio.intro}</p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -101,12 +101,12 @@ export default async function ServicioPage({ params }: Props) {
           </Link>
         </div>
 
-        <h2 className={h2}>Cuándo se necesita</h2>
+        <h2 className={h2}>Cuándo se necesita.</h2>
         <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
           {servicio.cuando.map((item) => <li key={item}>{item}</li>)}
         </ul>
 
-        <h2 className={h2}>Qué incluye el trabajo</h2>
+        <h2 className={h2}>Qué incluye el trabajo.</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {servicio.incluye.map((item) => (
             <li key={item} className="rounded-xl border bg-slate-50 p-4 text-slate-700">{item}</li>
@@ -115,7 +115,7 @@ export default async function ServicioPage({ params }: Props) {
 
         {servicio.secciones?.map((seccion) => (
           <section key={seccion.titulo}>
-            <h2 className={h2}>{seccion.titulo}</h2>
+            <h2 className={h2}>{/[.?!]$/.test(seccion.titulo) ? seccion.titulo : `${seccion.titulo}.`}</h2>
             {seccion.parrafos?.map((parrafo) => (
               <p key={parrafo} className="mt-4 leading-relaxed text-slate-700">{parrafo}</p>
             ))}
@@ -129,7 +129,7 @@ export default async function ServicioPage({ params }: Props) {
 
         {guias.length > 0 && (
           <>
-            <h2 className={h2}>Guías paso a paso</h2>
+            <h2 className={h2}>Guías paso a paso.</h2>
             <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
               {guias.map((guia) => (
                 <li key={guia.slug}>
@@ -141,7 +141,7 @@ export default async function ServicioPage({ params }: Props) {
         )}
 
         <div className="mt-10 rounded-2xl bg-primary p-8 text-white">
-          <h2 className="font-headline text-2xl font-bold">Presupuesto previo y sin compromiso</h2>
+          <h2 className="font-headline text-2xl font-bold">Presupuesto previo y sin compromiso.</h2>
           <p className="mt-3 text-blue-100">
             Indíquenos la referencia catastral o la localización y qué necesita. Le
             decimos alcance, plazo y precio antes de empezar. Atención directa del
@@ -157,7 +157,7 @@ export default async function ServicioPage({ params }: Props) {
           </div>
         </div>
 
-        <h2 className={h2}>Preguntas frecuentes</h2>
+        <h2 className={h2}>Preguntas frecuentes.</h2>
         <div className="mt-4 space-y-6">
           {servicio.faqs.map((faq) => (
             <div key={faq.question}>
@@ -167,7 +167,7 @@ export default async function ServicioPage({ params }: Props) {
           ))}
         </div>
 
-        <h2 className={h2}>Servicios relacionados</h2>
+        <h2 className={h2}>Servicios relacionados.</h2>
         <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
           {relacionados.map((item) => (
             <li key={item.slug}>
@@ -177,7 +177,7 @@ export default async function ServicioPage({ params }: Props) {
           <li><Link href="/servicios" className="font-semibold underline">Ver todos los servicios</Link>.</li>
         </ul>
 
-        <h2 className={h2}>Herramientas gratuitas y guías prácticas</h2>
+        <h2 className={h2}>Herramientas gratuitas y guías prácticas.</h2>
         <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
           <li>
             <Link href="/herramientas/conversor-gml" className="underline">Generador GML de parcela</Link> y{" "}
@@ -195,7 +195,7 @@ export default async function ServicioPage({ params }: Props) {
 
         {servicio.fuentes && (
           <>
-            <h2 className={h2}>Normativa consultada</h2>
+            <h2 className={h2}>Normativa consultada.</h2>
             <ul className="mt-4 list-disc space-y-2 pl-6 text-sm text-slate-700">
               {servicio.fuentes.map((fuente) => (
                 <li key={fuente.href}>

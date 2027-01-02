@@ -205,6 +205,69 @@ export const SERVICIOS: readonly Servicio[] = [
       "Informe de Validación Gráfica Alternativa de la Sede del Catastro.",
       "Informe técnico que justifica la delimitación.",
     ],
+    secciones: [
+      {
+        titulo: "Cuándo la admite la ley",
+        parrafos: [
+          "La base gráfica del Registro es la cartografía catastral. Por eso la regla general es aportar la certificación catastral descriptiva y gráfica. El artículo 10 de la Ley Hipotecaria solo permite una representación distinta en dos grupos de casos.",
+        ],
+        lista: [
+          "Procedimientos para concordar el Registro con la realidad que la admiten expresamente, como el del artículo 199, cuando el titular manifiesta que Catastro no refleja su finca.",
+          "Segregaciones, divisiones, agrupaciones, agregaciones, parcelaciones y deslindes judiciales que reordenan los terrenos.",
+        ],
+      },
+      {
+        titulo: "Qué requisitos debe cumplir",
+        lista: [
+          "Respetar el perímetro de la finca matriz o del conjunto de fincas que resulte de Catastro, salvo que se tramite la rectificación de ese perímetro.",
+          "Precisar qué parte de cada parcela catastral queda afectada y cuál no.",
+          "Estar georreferenciada en ETRS89 y entregarse en formato GML.",
+          "Si procede de una medición, indicar la fecha, el método y las coordenadas, e ir suscrita por técnico competente.",
+          "Cumplir los requisitos técnicos para incorporarse a Catastro, lo que se acredita con el informe de validación.",
+        ],
+      },
+      {
+        titulo: "Cómo se tramita en el Registro",
+        parrafos: [
+          "Cuando la finca no coincide con Catastro, se sigue el procedimiento del artículo 199.2. El registrador notifica a los titulares registrales y catastrales de las fincas colindantes afectadas, que disponen de veinte días para alegar.",
+          "Después decide de forma motivada. Debe denegar la inscripción si la representación coincide, en todo o en parte, con otra base gráfica inscrita o con dominio público. La negativa puede recurrirse.",
+          "Desde la inscripción, la superficie registral de la finca es la que resulta de la representación. El Registro la comunica a Catastro para que, en su caso, modifique su cartografía.",
+        ],
+      },
+      {
+        titulo: "El margen de tolerancia",
+        parrafos: [
+          "Desde 2020 existe un margen de tolerancia gráfica. Si la diferencia entre su medición y Catastro queda dentro de ese margen, se considera que hay identidad gráfica. Usted puede elegir entre aceptar la delimitación catastral, que simplifica el trámite, o pedir que se inscriba la suya, más precisa.",
+          "Le indicamos en qué situación está antes de decidir, porque a veces no compensa iniciar un procedimiento por una diferencia mínima.",
+        ],
+      },
+      {
+        titulo: "Documentos necesarios",
+        lista: [
+          "Escritura y nota simple de la finca.",
+          "Referencia catastral.",
+          "Nota de calificación del registrador, si ya hubo una suspensión.",
+          "Planos o mediciones anteriores.",
+          "Datos de contacto de los colindantes y acuerdos sobre linderos, si existen.",
+        ],
+      },
+      {
+        titulo: "Errores habituales",
+        lista: [
+          "Usar la representación para incorporar terreno que pertenece a otra finca. El registrador puede rechazarla por encubrir una transmisión.",
+          "Medir solo lo que indica el propietario, sin contrastar títulos, mojones ni ocupación.",
+          "No explicar en el informe por qué Catastro está equivocado.",
+          "No hablar antes con los vecinos. Una oposición documentada complica el expediente.",
+        ],
+      },
+    ],
+    guias: ["diferencia-metros-escritura-catastro-registro", "errores-validacion-gml-catastro-ivga"],
+    updatedAt: "2027-01-01",
+    fuentes: [
+      { nombre: "Ley Hipotecaria, artículos 9, 10 y 199", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
+      { nombre: "Resolución conjunta de 26 de octubre de 2015, requisitos de la representación gráfica alternativa", href: "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-11655" },
+      { nombre: "Resolución conjunta de 23 de septiembre de 2020, margen de tolerancia gráfica", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2020-12111" },
+    ],
     faqs: [
       {
         question: "¿Cuándo es obligatoria la representación gráfica alternativa?",
@@ -214,7 +277,17 @@ export const SERVICIOS: readonly Servicio[] = [
       {
         question: "¿Qué ocurre si el informe de validación es negativo?",
         answer:
-          "Indica que la delimitación afecta a parcelas colindantes o a dominio público. Hay que revisar la medición o tramitar la corrección catastral que proceda.",
+          "Suele indicar que la delimitación afecta a parcelas colindantes o a dominio público, aunque también puede deberse a un desplazamiento de la cartografía catastral. Hay que averiguar la causa y corregir la medición, justificar el desplazamiento o tramitar la rectificación que proceda. El resultado negativo impide la coordinación con Catastro, pero no supone por sí solo que se deniegue la inscripción.",
+      },
+      {
+        question: "¿Necesito el consentimiento de los vecinos?",
+        answer:
+          "No es un requisito previo, pero se les notifica y pueden oponerse. La oposición de quien no acredite ser titular registral no obliga a denegar la inscripción. La de un colindante con finca inscrita pesa más y puede llevar a la denegación si genera dudas fundadas sobre el lindero. El registrador decide de forma motivada.",
+      },
+      {
+        question: "¿Qué gano si la finca queda coordinada con Catastro?",
+        answer:
+          "La ley presume que la finca tiene la ubicación y la delimitación que figuran en la representación inscrita. Da más seguridad en una venta, en una herencia o frente a un conflicto de lindes.",
       },
     ],
     relacionados: ["gml-parcela-catastral", "plano-georreferenciado", "segregacion-de-fincas"],
@@ -224,7 +297,7 @@ export const SERVICIOS: readonly Servicio[] = [
     nombre: "GML de parcela catastral",
     title: "Archivo GML de parcela catastral con informe de validación",
     description:
-      "Generamos el archivo GML de parcela catastral a partir de una medición real y obtenemos el Informe de Validación Gráfica Alternativa (IVGA) que exigen notarías y registros.",
+      "Generamos el archivo GML de parcela catastral a partir de una medición real y obtenemos el Informe de Validación Gráfica Alternativa (IVGA) que se aporta a la notaría y al Registro cuando la finca no coincide con Catastro o se divide.",
     intro:
       "El GML de parcela catastral es el archivo que contiene las coordenadas del perímetro de una finca en el formato oficial de Catastro. Es el soporte técnico de la representación gráfica que se incorpora a la escritura y al Registro.",
     cuando: [
@@ -239,16 +312,89 @@ export const SERVICIOS: readonly Servicio[] = [
       "Informe de Validación Gráfica Alternativa con su código de verificación.",
       "Plano de la finca y listado de coordenadas.",
     ],
+    secciones: [
+      {
+        titulo: "Qué contiene el archivo",
+        parrafos: [
+          "Un GML de parcela no es un plano ni un dibujo. Es un archivo de texto con las coordenadas de cada vértice del perímetro, la superficie y la identificación de la parcela. Catastro y Registro lo leen de forma automática, y por eso un error pequeño en la geometría basta para que lo rechacen.",
+          "Las coordenadas deben estar en el sistema oficial ETRS89 con proyección UTM. En la provincia de Jaén corresponde el huso 30. Un archivo en otro sistema coloca la finca en un lugar equivocado.",
+        ],
+      },
+      {
+        titulo: "De dónde pueden salir las coordenadas",
+        parrafos: [
+          "La norma técnica de 2015 admite dos orígenes principales, con exigencias distintas.",
+        ],
+        lista: [
+          "Levantamiento topográfico suscrito por técnico competente: el error máximo debe ser inferior a 25 cm, y el 85 % de los puntos no puede superar los 20 cm.",
+          "Digitalización sobre la cartografía catastral: la precisión es de 20 cm en urbana y de 40 cm en rústica. Sirve cuando se respeta lo que ya dibuja Catastro, por ejemplo al dividir una parcela bien representada.",
+        ],
+      },
+      {
+        titulo: "Cómo trabajamos",
+        lista: [
+          "Revisamos la escritura, la nota simple y la parcela catastral.",
+          "Medimos los linderos en campo, salvo que la operación permita partir de la cartografía catastral.",
+          "Dibujamos la finca y comprobamos que no queden huecos ni solapes con las parcelas vecinas.",
+          "Generamos el GML y solicitamos el informe de validación en la Sede del Catastro.",
+          "Le entregamos el archivo, el informe, el plano y el listado de coordenadas, listos para la notaría.",
+        ],
+      },
+      {
+        titulo: "Qué significa el resultado del informe",
+        parrafos: [
+          "El Informe de Validación Gráfica Alternativa comprueba si la delimitación reúne los requisitos técnicos para incorporarse a Catastro. Si es positivo, la representación puede llegar a coordinarse con la cartografía catastral. Si es negativo o no se aporta, esa coordinación no es posible. El resultado negativo no impide por sí solo la inscripción, que decide el registrador.",
+          "El informe no resuelve cuestiones de propiedad. Tampoco obliga al registrador a inscribir: este debe comprobar, además, que la representación corresponde a la finca inscrita y que no invade fincas vecinas ni dominio público.",
+        ],
+      },
+      {
+        titulo: "Documentos necesarios",
+        lista: [
+          "Referencia catastral de la finca.",
+          "Escritura o nota simple.",
+          "Plano o archivo DXF de una medición anterior, si existe.",
+          "Licencia o declaración de innecesariedad, si va a segregar o dividir.",
+          "Indicaciones de la notaría o nota de calificación del Registro, si las ha recibido.",
+        ],
+      },
+      {
+        titulo: "Errores habituales",
+        lista: [
+          "Polígonos sin cerrar, vértices repetidos o líneas que se cruzan.",
+          "Huecos o solapes de pocos centímetros con las parcelas colindantes.",
+          "Presentar solo la parte segregada y olvidar el resto de la finca matriz.",
+          "Confundir el GML de parcela, que define el suelo, con el GML de edificio, que define la construcción.",
+          "Ajustar el dibujo a la superficie de la escritura en lugar de a los linderos reales.",
+        ],
+      },
+    ],
+    guias: ["errores-validacion-gml-catastro-ivga", "diferencia-metros-escritura-catastro-registro"],
+    updatedAt: "2027-01-01",
+    fuentes: [
+      { nombre: "Ley Hipotecaria, artículos 9, 10 y 199", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
+      { nombre: "Resolución conjunta de 26 de octubre de 2015, requisitos de la representación gráfica alternativa", href: "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-11655" },
+      { nombre: "Resolución conjunta de 23 de septiembre de 2020, especificaciones técnicas complementarias", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2020-12111" },
+    ],
     faqs: [
       {
         question: "¿Puedo hacer yo el GML con una herramienta gratuita?",
         answer:
-          "Puede prepararlo con nuestro conversor si dispone de coordenadas fiables. Para una escritura, la representación debe proceder de una medición real y estar suscrita por técnico competente.",
+          "Puede prepararlo con nuestro conversor si dispone de coordenadas fiables. Si la finca no coincide con Catastro, la representación debe apoyarse en un trabajo topográfico suscrito por técnico competente.",
       },
       {
         question: "¿Cuánto tarda el informe de validación?",
         answer:
-          "La Sede del Catastro lo emite en el momento. El plazo real lo marca la medición previa de la finca.",
+          "La norma prevé que la Sede del Catastro lo remita en 24 horas. El plazo real lo marca la medición previa de la finca.",
+      },
+      {
+        question: "¿Sirve el GML que se descarga de Catastro?",
+        answer:
+          "Sirve si la parcela catastral coincide con su finca. En ese caso suele bastar la certificación catastral descriptiva y gráfica, sin elaborar un archivo nuevo.",
+      },
+      {
+        question: "Ya tengo un GML y lo han rechazado. ¿Pueden revisarlo?",
+        answer:
+          "Sí. Envíenos el archivo y el informe o los errores que muestra la Sede. Comprobamos si es un defecto del dibujo, que se corrige pronto, o una diferencia real con las parcelas vecinas.",
       },
     ],
     relacionados: ["representacion-grafica-alternativa", "informe-catastral-ubicacion-construcciones", "plano-georreferenciado"],
@@ -273,6 +419,77 @@ export const SERVICIOS: readonly Servicio[] = [
       "Informe Catastral de Ubicación de las Construcciones de la Sede del Catastro.",
       "Comprobación de que la edificación queda dentro de la finca.",
     ],
+    secciones: [
+      {
+        titulo: "Qué exige la ley",
+        parrafos: [
+          "El artículo 202 de la Ley Hipotecaria ordena que la porción de suelo ocupada por cualquier edificación, instalación o plantación quede identificada con sus coordenadas. Sin ellas, el Registro no puede inscribir la obra nueva.",
+          "El Informe Catastral de Ubicación de las Construcciones es el servicio de la Sede del Catastro que da soporte a esa exigencia. Sitúa la huella de cada construcción sobre la parcela catastral y genera un documento con código de verificación.",
+        ],
+      },
+      {
+        titulo: "Qué construcciones hay que incluir",
+        parrafos: [
+          "Las coordenadas deben corresponder a lo que describe la escritura. Si el título declara una vivienda y una piscina, las dos deben estar situadas.",
+        ],
+        lista: [
+          "Vivienda y sus ampliaciones.",
+          "Garajes, almacenes, naves y casetas.",
+          "Piscinas y otras instalaciones fijas que se declaren en la escritura.",
+          "Porches y volúmenes cubiertos, según la descripción de la obra.",
+        ],
+      },
+      {
+        titulo: "Cómo trabajamos",
+        lista: [
+          "Revisamos la nota simple, la descripción de la obra y la parcela catastral.",
+          "Medimos en campo la huella de cada construcción y, si hace falta, los linderos.",
+          "Generamos un archivo GML para cada edificación.",
+          "Obtenemos el informe en la Sede del Catastro y revisamos que cada elemento quede dentro de la parcela.",
+          "Entregamos el informe, los archivos y el plano, para incorporarlos a la escritura.",
+        ],
+      },
+      {
+        titulo: "Si la obra es antigua y no tiene licencia",
+        parrafos: [
+          "La Ley del Suelo permite inscribir construcciones sobre las que ya no caben medidas que impliquen su demolición, por haber transcurrido los plazos. Hay que acreditar la fecha de terminación y la descripción de la obra, por ejemplo con un certificado de técnico competente o con la certificación catastral.",
+          "Las coordenadas de la huella también hacen falta en estos casos. La inscripción no legaliza la construcción ni modifica su situación urbanística, que debe estudiarse aparte.",
+        ],
+      },
+      {
+        titulo: "Cuando la construcción queda cerca del lindero",
+        parrafos: [
+          "Es el caso que más problemas da. La cartografía catastral puede estar desplazada y situar un muro propio en la parcela del vecino sin que exista una invasión real. Si ocurre, medimos también los linderos para distinguir un desplazamiento del mapa de un problema de verdad.",
+          "Según el resultado, puede ser necesario aportar una representación gráfica de la finca o corregir antes la parcela en Catastro.",
+        ],
+      },
+      {
+        titulo: "Documentos necesarios",
+        lista: [
+          "Referencia catastral.",
+          "Nota simple o escritura del terreno.",
+          "Licencia, proyecto o certificado final de obra, si existen.",
+          "Borrador de la escritura de obra nueva, si la notaría ya lo ha preparado.",
+          "Planos en formato DXF, si los conserva.",
+        ],
+      },
+      {
+        titulo: "Errores habituales",
+        lista: [
+          "Medir el edificio sin comprobar su posición dentro de la finca.",
+          "Dejar fuera la piscina o el almacén que sí aparecen en la escritura.",
+          "Utilizar las medidas del proyecto cuando la obra se ejecutó de otra forma.",
+          "Creer que el informe da de alta la construcción en Catastro. La declaración catastral es un trámite distinto.",
+        ],
+      },
+    ],
+    guias: ["declarar-obra-nueva-piscina-nave-catastro-icuc"],
+    updatedAt: "2027-01-01",
+    fuentes: [
+      { nombre: "Ley Hipotecaria, artículo 202", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
+      { nombre: "Texto refundido de la Ley de Suelo y Rehabilitación Urbana, artículo 28", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723" },
+      { nombre: "Resolución conjunta de 23 de septiembre de 2020, apartado undécimo", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2020-12111" },
+    ],
     faqs: [
       {
         question: "¿Es obligatorio para escriturar una obra nueva?",
@@ -284,6 +501,16 @@ export const SERVICIOS: readonly Servicio[] = [
         answer:
           "El informe lo pondrá de manifiesto y la inscripción puede quedar suspendida. Habrá que estudiar si el error está en Catastro, en la medición o en la propia obra.",
       },
+      {
+        question: "¿En qué se diferencia del informe de validación gráfica?",
+        answer:
+          "El informe de validación gráfica se refiere al terreno: comprueba el perímetro de la parcela. El de ubicación de construcciones se refiere a lo edificado: comprueba dónde está la huella dentro de ella.",
+      },
+      {
+        question: "¿Hace falta ir a la finca?",
+        answer:
+          "Sí, salvo que exista una medición fiable y reciente. La posición de la construcción respecto a los linderos no puede deducirse con seguridad de una fotografía aérea.",
+      },
     ],
     relacionados: ["gml-parcela-catastral", "certificado-de-superficie", "declaracion-catastral"],
   },
@@ -294,11 +521,11 @@ export const SERVICIOS: readonly Servicio[] = [
     description:
       "Corregimos los errores de Catastro en superficie, linderos, uso, antigüedad o construcciones. Preparamos el expediente técnico y lo tramitamos ante la Gerencia del Catastro.",
     intro:
-      "La subsanación de discrepancias es el procedimiento para que Catastro corrija la descripción de un inmueble cuando no coincide con la realidad. Un dato erróneo afecta al valor catastral y, con él, al IBI y a otros impuestos.",
+      "La subsanación de discrepancias es el procedimiento para que Catastro corrija la descripción de un inmueble cuando no coincide con la realidad. Un dato erróneo puede afectar al valor catastral y, con él, al IBI y a otros impuestos.",
     cuando: [
       "La superficie de suelo o construida es mayor o menor que la real.",
       "Una nave o almacén figura como vivienda, o al revés.",
-      "Constan construcciones demolidas o faltan las existentes.",
+      "Constan construcciones que no existen o faltan otras, sin que se deba a una obra o demolición pendiente de declarar.",
       "La parcela está mal dibujada o invade la del vecino.",
     ],
     incluye: [
@@ -307,16 +534,87 @@ export const SERVICIOS: readonly Servicio[] = [
       "Informe técnico y documentación gráfica.",
       "Presentación y seguimiento del expediente.",
     ],
+    secciones: [
+      {
+        titulo: "Subsanar no es lo mismo que declarar",
+        parrafos: [
+          "Son dos procedimientos distintos y conviene no confundirlos. La subsanación corrige un error de Catastro que no viene de una declaración que usted debía presentar: una superficie mal calculada, un lindero mal dibujado o un uso equivocado.",
+          "En cambio, si construyó una piscina, amplió la vivienda, dividió la finca o cambió el cultivo y no lo comunicó, lo que procede es una declaración catastral. Presentar una cosa por otra retrasa el expediente. Por eso revisamos primero el origen de la diferencia.",
+        ],
+      },
+      {
+        titulo: "Cómo se tramita el expediente",
+        parrafos: [
+          "El procedimiento está en el artículo 18 de la Ley del Catastro Inmobiliario. Formalmente lo inicia la propia Administración cuando conoce la discrepancia. En la práctica, el propietario la comunica y aporta las pruebas.",
+        ],
+        lista: [
+          "Se presenta el escrito con la documentación técnica que acredita el error.",
+          "Catastro comunica el inicio a los interesados, también a los colindantes si la corrección les afecta, y da quince días para alegar.",
+          "Si no hay terceros afectados, puede notificar directamente una propuesta de resolución. Sin alegaciones en quince días, la propuesta pasa a ser definitiva.",
+          "La resolución debe notificarse en un máximo de seis meses desde la notificación del inicio. Si se supera ese plazo, el expediente caduca y se archiva.",
+        ],
+      },
+      {
+        titulo: "Desde cuándo tiene efecto la corrección",
+        parrafos: [
+          "En Catastro, la resolución surte efecto desde el día siguiente a la fecha en que tuvo constancia documentada de la discrepancia. Por eso conviene presentar pruebas completas cuanto antes. La devolución del IBI de ejercicios anteriores no prescritos se estudia aparte y depende de cada caso.",
+          "El IBI se devenga el 1 de enero de cada año. El derecho a solicitar la devolución de ingresos indebidos prescribe a los cuatro años. Si procede devolución, se pide aparte, ante el ayuntamiento o el organismo que gestiona el impuesto.",
+        ],
+      },
+      {
+        titulo: "También puede corregirse en la notaría",
+        parrafos: [
+          "Si va a firmar una escritura, el notario puede subsanar en ese momento la configuración o la superficie de la parcela. Hay que acreditar la diferencia. El notario avisa a los colindantes que puedan resultar afectados, que tienen veinte días para alegar. Si alguno se opone, no se rectifica por esa vía y el notario informa a Catastro.",
+        ],
+      },
+      {
+        titulo: "Documentos necesarios",
+        lista: [
+          "Referencia catastral o recibo del IBI.",
+          "Escritura, nota simple u otro título de propiedad.",
+          "Planos, licencias o certificados de obra, si los conserva.",
+          "Fotografías actuales y, si existen, antiguas.",
+          "Notificaciones recibidas de Catastro, con su fecha de recepción.",
+        ],
+      },
+      {
+        titulo: "Errores habituales",
+        lista: [
+          "Enviar solo un escrito de queja, sin medición ni plano que demuestre la diferencia.",
+          "Pedir que Catastro copie los metros de la escritura sin comprobar cuáles son los reales.",
+          "Corregir los linderos sin contar con el vecino al que también le cambia la parcela.",
+          "Dejar pasar los quince días de alegaciones por no revisar la notificación.",
+          "Dar por hecho que el Registro de la Propiedad se actualiza a la vez. Es un trámite distinto.",
+        ],
+      },
+    ],
+    guias: ["catastro-mas-metros-reales-bajar-ibi", "vecino-mueve-linde-catastro-olivar-finca"],
+    updatedAt: "2027-01-01",
+    fuentes: [
+      { nombre: "Texto refundido de la Ley del Catastro Inmobiliario, artículos 13, 16 y 18", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4163" },
+      { nombre: "Ley General Tributaria, artículo 66", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186" },
+      { nombre: "Texto refundido de la Ley Reguladora de las Haciendas Locales, artículo 75", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214" },
+    ],
     faqs: [
       {
         question: "¿Cuánto tarda Catastro en resolver?",
         answer:
-          "Son procedimientos lentos, que con frecuencia superan los seis meses. El plazo depende de la Gerencia y de la complejidad del caso.",
+          "El plazo máximo es de seis meses desde que notifica el inicio del procedimiento. A ese tiempo hay que sumar el que transcurre entre la presentación de las pruebas y ese inicio, que depende de cada Gerencia.",
       },
       {
         question: "¿Se puede recuperar el IBI pagado de más?",
         answer:
           "Corregido el valor, puede estudiarse la devolución de ingresos indebidos de los ejercicios no prescritos. Es un expediente posterior y su resultado depende de cada caso.",
+      },
+      {
+        question: "¿Y si la corrección me perjudica?",
+        answer:
+          "Puede ocurrir. Si la superficie real es mayor que la catastral, el valor puede subir. Por eso comparamos los datos antes de presentar nada y le explicamos las consecuencias previsibles.",
+      },
+      {
+        question: "¿Qué hago si no estoy de acuerdo con la resolución?",
+        answer:
+          "La notificación indica los recursos disponibles y su plazo. Conviene enviárnosla en cuanto la reciba, porque los plazos se cuentan desde esa fecha.",
       },
     ],
     relacionados: ["revision-valor-catastral-ibi", "declaracion-catastral", "certificado-de-superficie"],
@@ -539,7 +837,7 @@ export const SERVICIOS: readonly Servicio[] = [
       {
         titulo: "Si un colindante se opone",
         parrafos: [
-          "En el procedimiento del artículo 199, los notificados tienen veinte días para alegar. La oposición no paraliza por sí sola la inscripción: el registrador decide de forma motivada. La denegará si la finca coincide en todo o en parte con otra base gráfica inscrita o con dominio público.",
+          "En el procedimiento del artículo 199, los notificados tienen veinte días para alegar. La oposición de quien no acredite ser titular registral no obliga a denegar la inscripción. La de un colindante con finca inscrita puede llevar a la denegación si genera dudas fundadas. El registrador decide de forma motivada. La denegará si la finca coincide en todo o en parte con otra base gráfica inscrita o con dominio público.",
           "Si la inscripción se deniega por posible invasión de una finca colindante, la ley permite acudir al deslinde o aportar el consentimiento del colindante afectado.",
         ],
       },
