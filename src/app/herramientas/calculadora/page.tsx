@@ -714,7 +714,7 @@ export default function CalculadoraPage() {
                                 </div>
 
                                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-8 justify-end border-t pt-6 border-slate-200">
-                                    <Button asChild variant="outline" className="flex items-center gap-2 border-[#25D366] text-[#128C7E] hover:bg-[#25D366]/10">
+                                    <Button asChild variant="outline" className="flex items-center gap-2 border-[#25D366] text-[#116b40] hover:bg-[#25D366]/10">
                                         <a
                                             href={`https://wa.me/?text=${encodeURIComponent(
                                                 `Estimación orientativa de Valor Catastral en ${formData.municipio}: ${Number(result.valor_catastral_total).toLocaleString("es-ES")} € (cuota aprox. IBI: ${Number(result.cuota_ibi_anual).toLocaleString("es-ES")} €). Compruébalo gratis en https://www.solucionescatastrales.app/herramientas/calculadora`,

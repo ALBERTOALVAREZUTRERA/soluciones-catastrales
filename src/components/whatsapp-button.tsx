@@ -27,7 +27,7 @@ export function WhatsAppButton() {
       </div>
       <Button
         size="icon"
-        className="pointer-events-auto h-14 w-14 rounded-full bg-[#25D366] hover:bg-[#128C7E] shadow-md"
+        className="pointer-events-auto h-14 w-14 rounded-full bg-[#128C7E] hover:bg-[#116b40] shadow-md"
         asChild
       >
         <a

@@ -292,7 +292,7 @@ export function CatastroMap({ className = "" }: CatastroMapProps) {
                     </div>
                 )}
 
-                <p className="text-slate-500 text-xs">
+                <p className="text-slate-300 text-xs">
                     También puede{" "}
                     <span className="text-accent">hacer clic directamente sobre cualquier parcela</span>{" "}
                     en el mapa para identificarla.

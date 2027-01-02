@@ -337,7 +337,7 @@ export function AgrarianConverter() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center justify-center rounded-md bg-[#25D366] px-4 py-2 text-xs font-bold text-white"
+                        className="inline-flex min-h-10 items-center justify-center rounded-md bg-[#116b40] px-4 py-2 text-xs font-bold text-white hover:bg-[#0d5432]"
                       >
                         Consultar este desajuste por WhatsApp
                       </a>
@@ -356,7 +356,7 @@ export function AgrarianConverter() {
                 <Button
                   asChild
                   variant="outline"
-                  className="gap-2 border-[#25D366] text-[#128C7E] hover:bg-[#25D366]/10"
+                  className="gap-2 border-[#25D366] text-[#116b40] hover:bg-[#25D366]/10"
                 >
                   <a href={whatsappShareCalculation} target="_blank" rel="noopener noreferrer">
                     <Share2 className="h-4 w-4" aria-hidden="true" />

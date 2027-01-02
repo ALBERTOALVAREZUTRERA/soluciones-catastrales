@@ -693,7 +693,7 @@ export function RusticCalculator() {
                                 )
                             })}
                             <button type="button" onClick={addSubparcela}
-                                className="flex items-center gap-2 text-sm font-medium text-emerald-600 hover:text-emerald-800 transition-colors px-3 py-2 rounded-lg hover:bg-emerald-50">
+                                className="flex items-center gap-2 text-sm font-medium text-emerald-700 hover:text-emerald-800 transition-colors px-3 py-2 rounded-lg hover:bg-emerald-50">
                                 <Plus className="w-4 h-4" /> Añadir subparcela
                             </button>
                         </CardContent>
@@ -710,7 +710,7 @@ export function RusticCalculator() {
                                 </CardTitle>
                                 {suelosOcupados.length === 0 && (
                                     <button type="button" onClick={addSueloOcupado}
-                                        className="flex items-center gap-1.5 text-sm font-medium text-sky-600 hover:text-sky-800 px-3 py-1.5 rounded-lg hover:bg-sky-50 transition-colors">
+                                        className="flex items-center gap-1.5 text-sm font-medium text-sky-700 hover:text-sky-800 px-3 py-1.5 rounded-lg hover:bg-sky-50 transition-colors">
                                         <Plus className="w-4 h-4" /> Añadir
                                     </button>
                                 )}
@@ -756,7 +756,7 @@ export function RusticCalculator() {
                                     </div>
                                 ))}
                                 <button type="button" onClick={addSueloOcupado}
-                                    className="flex items-center gap-2 text-sm font-medium text-sky-600 hover:text-sky-800 transition-colors px-3 py-2 rounded-lg hover:bg-sky-50">
+                                    className="flex items-center gap-2 text-sm font-medium text-sky-700 hover:text-sky-800 transition-colors px-3 py-2 rounded-lg hover:bg-sky-50">
                                     <Plus className="w-4 h-4" /> Añadir suelo ocupado
                                 </button>
                             </CardContent>
@@ -774,7 +774,7 @@ export function RusticCalculator() {
                                 </CardTitle>
                                 {construcciones.length === 0 && (
                                     <button type="button" onClick={addConstruccion}
-                                        className="flex items-center gap-1.5 text-sm font-medium text-amber-600 hover:text-amber-800 px-3 py-1.5 rounded-lg hover:bg-amber-50 transition-colors">
+                                        className="flex items-center gap-1.5 text-sm font-medium text-amber-700 hover:text-amber-800 px-3 py-1.5 rounded-lg hover:bg-amber-50 transition-colors">
                                         <Plus className="w-4 h-4" /> Añadir
                                     </button>
                                 )}
@@ -849,7 +849,7 @@ export function RusticCalculator() {
                                     </div>
                                 ))}
                                 <button type="button" onClick={addConstruccion}
-                                    className="flex items-center gap-2 text-sm font-medium text-amber-600 hover:text-amber-800 transition-colors px-3 py-2 rounded-lg hover:bg-amber-50">
+                                    className="flex items-center gap-2 text-sm font-medium text-amber-700 hover:text-amber-800 transition-colors px-3 py-2 rounded-lg hover:bg-amber-50">
                                     <Plus className="w-4 h-4" /> Añadir construcción
                                 </button>
                             </CardContent>
@@ -878,7 +878,7 @@ export function RusticCalculator() {
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs text-muted-foreground">Base: {formatEuros(calc.valorSueloBase)}</span>
-                                        <span className="text-lg font-semibold text-emerald-600">{formatEuros(calc.valorSueloActualizado)}</span>
+                                        <span className="text-lg font-semibold text-emerald-700">{formatEuros(calc.valorSueloActualizado)}</span>
                                     </div>
                                     <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
                                         <Info className="w-3 h-3" />
@@ -891,7 +891,7 @@ export function RusticCalculator() {
                                     <div className="pt-4 border-t border-dashed">
                                         <div className="flex justify-between items-end mb-1">
                                             <span className="text-sm font-medium text-slate-600">Suelo ocupado por const.</span>
-                                            <span className="text-lg font-semibold text-sky-600">{formatEuros(calc.valorSueloOcupado)}</span>
+                                            <span className="text-lg font-semibold text-sky-700">{formatEuros(calc.valorSueloOcupado)}</span>
                                         </div>
                                         <p className="text-xs text-muted-foreground">
                                             MBR × Coef.Uso × RM({parametrosMunicipales.RM})
@@ -904,7 +904,7 @@ export function RusticCalculator() {
                                     <div className="pt-4 border-t border-dashed">
                                         <div className="flex justify-between items-end mb-1">
                                             <span className="text-sm font-medium text-slate-600">Construcción</span>
-                                            <span className="text-lg font-semibold text-amber-600">{formatEuros(calc.valorConstruccion)}</span>
+                                            <span className="text-lg font-semibold text-amber-700">{formatEuros(calc.valorConstruccion)}</span>
                                         </div>
                                         <p className="text-xs text-muted-foreground">
                                             MBC({parametrosMunicipales.MBC}€) × Tipo × H × I × RM({parametrosMunicipales.RM})

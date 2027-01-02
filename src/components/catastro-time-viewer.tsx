@@ -458,17 +458,17 @@ export default function CatastroTimeViewer() {
 
                                 {/* Slider de año */}
                                 <div className="flex items-center gap-2 flex-1">
-                                    <span className="text-[10px] text-slate-400">{MIN_YEAR}</span>
+                                    <span className="text-[10px] text-slate-200">{MIN_YEAR}</span>
                                     <input type="range" min={MIN_YEAR} max={CURRENT_YEAR} value={selectedYear}
                                         onChange={(e) => setSelectedYear(parseInt(e.target.value))}
                                         className="flex-1 h-1.5 rounded-full appearance-none cursor-pointer accent-amber-400"
                                         style={{ background: `linear-gradient(to right, #f59e0b 0%, #f59e0b ${((selectedYear - MIN_YEAR) / (CURRENT_YEAR - MIN_YEAR)) * 100}%, #475569 ${((selectedYear - MIN_YEAR) / (CURRENT_YEAR - MIN_YEAR)) * 100}%, #475569 100%)` }} />
-                                    <span className="text-[10px] text-slate-400">{CURRENT_YEAR}</span>
+                                    <span className="text-[10px] text-slate-200">{CURRENT_YEAR}</span>
                                 </div>
 
                                 {/* Opacidad histórica */}
                                 <div className="flex items-center gap-1.5 shrink-0">
-                                    <span className="text-[10px] text-slate-400">Opac.</span>
+                                    <span className="text-[10px] text-slate-200">Opac.</span>
                                     <input type="range" min={0} max={100} value={historicOpacity * 100}
                                         onChange={(e) => setHistoricOpacity(parseInt(e.target.value) / 100)}
                                         className="w-14 h-1.5 rounded-full appearance-none cursor-pointer accent-sky-400"
@@ -478,7 +478,7 @@ export default function CatastroTimeViewer() {
                         )}
 
                         {!timeEnabled && (
-                            <span className="text-[11px] text-slate-400 italic">
+                            <span className="text-[11px] text-slate-200 italic">
                                 Active para comparar el parcelario catastral entre {MIN_YEAR} y {CURRENT_YEAR}
                             </span>
                         )}
@@ -521,7 +521,7 @@ export default function CatastroTimeViewer() {
                     <div ref={mapContainerRef} className="w-full" style={{ height: '550px' }} />
 
                     {/* ── Pie ── */}
-                    <div className="bg-slate-50 px-4 py-2 flex flex-wrap items-center justify-between text-[11px] text-slate-400 border-t gap-2">
+                    <div className="bg-slate-50 px-4 py-2 flex flex-wrap items-center justify-between text-[11px] text-slate-600 border-t gap-2">
                         <div className="flex items-center gap-4 flex-wrap">
                             <div className="flex items-center gap-1.5">
                                 <div className="w-3 h-2 border border-slate-400 bg-slate-200 rounded-sm"></div>

@@ -168,7 +168,7 @@ const services = [
   {
     title: "Valoraciones Agrarias",
     description: "Valoración de fincas rústicas, cultivos, plantaciones y construcciones agrarias para herencias, compraventas, expropiaciones, daños y repartos.",
-    imgId: "revision-ibi",
+    imgId: "segregacion",
     detailedContent: {
       subtitle: "Informe de valoración de la explotación a una fecha y para una finalidad concretas.",
       points: [
@@ -258,14 +258,14 @@ export function ServicesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, idx) => {
-            const imgData = PlaceHolderImages.find(img => img.id === service.imgId);
+            const imgData = PlaceHolderImages.find(img => img.id === service.imgId)!;
             return (
               <ServiceCard
                 key={idx}
                 title={service.title}
                 description={service.description}
-                imageUrl={imgData?.imageUrl || `https://picsum.photos/seed/${service.imgId}/600/400`}
-                imageHint={imgData?.imageHint || "land surveying"}
+                imageUrl={imgData.imageUrl}
+                imageHint={imgData.imageHint}
                 detailedContent={service.detailedContent}
               />
             );

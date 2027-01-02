@@ -122,7 +122,7 @@ export default async function GuiaPage({ params }: Props) {
             href={whatsappUrl(`Hola, he leído la guía "${guia.nombreCorto}" y quiero consultar mi caso.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#25D366] px-6 py-3 font-bold text-white"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#116b40] px-6 py-3 font-bold text-white hover:bg-[#0d5432]"
           >
             Consultar mi caso por WhatsApp
           </a>
@@ -212,7 +212,7 @@ export default async function GuiaPage({ params }: Props) {
               href={whatsappUrl(`Hola, quiero consultar un expediente sobre: ${guia.nombreCorto}.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#25D366] px-6 py-3 font-bold text-white"
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#116b40] px-6 py-3 font-bold text-white hover:bg-[#0d5432]"
             >
               Escribir por WhatsApp
             </a>
