@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { absoluteUrl } from '@/lib/site-config'
 import { IBI_MUNICIPIOS } from '@/lib/ibi-municipios'
 import { SERVICIOS } from '@/data/servicios'
+import { LOCALIDADES, LOCALIDADES_UPDATED_AT } from '@/data/localidades'
 import { GUIAS } from '@/data/guias'
 import { JAEN_MUNICIPAL_IBI_VERIFIED_ON } from '@/data/cadastral-municipal-ibi'
 
@@ -9,7 +10,7 @@ const SITE_UPDATED_AT = new Date('2026-12-03T09:00:00Z')
 const SERVICES_UPDATED_AT = new Date('2026-11-11T09:00:00Z')
 const CONTENT_UPDATED_AT = new Date('2026-12-30T00:00:00Z')
 const REVIEW_UPDATED_AT = new Date('2027-01-01T09:00:00Z')
-const HOME_UPDATED_AT = new Date('2027-01-01T18:00:00Z')
+const HOME_UPDATED_AT = new Date('2027-01-02T12:00:00Z')
 const IBI_UPDATED_AT = new Date(Math.max(
     REVIEW_UPDATED_AT.getTime(),
     Date.parse(`${JAEN_MUNICIPAL_IBI_VERIFIED_ON}T09:00:00Z`),
@@ -50,6 +51,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.85,
             changeFreq: 'monthly' as const,
             lastModified: servicio.updatedAt ? new Date(`${servicio.updatedAt}T09:00:00Z`) : SERVICES_UPDATED_AT,
+        })),
+        // Topografía y Catastro por municipio
+        ...LOCALIDADES.map((item) => ({
+            path: `/topografo-catastro/${item.slug}`,
+            priority: 0.85,
+            changeFreq: 'monthly' as const,
+            lastModified: new Date(`${LOCALIDADES_UPDATED_AT}T09:00:00Z`),
         })),
         { path: '/tramites-registrales',                priority: 0.9,  changeFreq: 'monthly', lastModified: new Date('2026-12-22T09:00:00Z') },
         { path: '/tramites-catastrales',                priority: 0.9,  changeFreq: 'monthly', lastModified: new Date('2026-12-22T09:00:00Z') },

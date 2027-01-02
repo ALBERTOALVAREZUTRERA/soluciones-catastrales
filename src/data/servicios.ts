@@ -260,9 +260,27 @@ export const SERVICIOS: readonly Servicio[] = [
           "No hablar antes con los vecinos. Una oposición documentada complica el expediente.",
         ],
       },
+      {
+        titulo: "Cómo trabajamos",
+        lista: [
+          "Estudiamos la escritura, la nota simple y la parcela catastral.",
+          "Medimos los linderos en campo y recogemos mojones, muros y otros indicios.",
+          "Dibujamos la finca y la comparamos con las parcelas vecinas.",
+          "Generamos el GML, solicitamos el informe de validación y redactamos el informe técnico.",
+        ],
+      },
+      {
+        titulo: "De qué depende el precio",
+        lista: [
+          "Superficie, relieve y vegetación de la finca.",
+          "Número de parcelas colindantes afectadas.",
+          "Claridad de los linderos y de los títulos.",
+          "Desplazamiento y documentos que pida la notaría o el Registro.",
+        ],
+      },
     ],
     guias: ["diferencia-metros-escritura-catastro-registro", "errores-validacion-gml-catastro-ivga"],
-    updatedAt: "2027-01-01",
+    updatedAt: "2027-01-02",
     fuentes: [
       { nombre: "Ley Hipotecaria, artículos 9, 10 y 199", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
       { nombre: "Resolución conjunta de 26 de octubre de 2015, requisitos de la representación gráfica alternativa", href: "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-11655" },
@@ -288,6 +306,11 @@ export const SERVICIOS: readonly Servicio[] = [
         question: "¿Qué gano si la finca queda coordinada con Catastro?",
         answer:
           "La ley presume que la finca tiene la ubicación y la delimitación que figuran en la representación inscrita. Da más seguridad en una venta, en una herencia o frente a un conflicto de lindes.",
+      },
+      {
+        question: "¿Cuánto tarda el procedimiento?",
+        answer:
+          "La medición y el informe de validación son la parte previa. En el Registro, los colindantes notificados tienen veinte días para alegar, y después resuelve el registrador. El tiempo total depende de las notificaciones y de si hay oposición.",
       },
     ],
     relacionados: ["gml-parcela-catastral", "plano-georreferenciado", "segregacion-de-fincas"],
@@ -367,9 +390,18 @@ export const SERVICIOS: readonly Servicio[] = [
           "Ajustar el dibujo a la superficie de la escritura en lugar de a los linderos reales.",
         ],
       },
+      {
+        titulo: "De qué depende el precio",
+        lista: [
+          "Necesidad de medir en campo o posibilidad de usar la cartografía catastral.",
+          "Superficie, relieve y vegetación.",
+          "Número de fincas resultantes y de parcelas colindantes.",
+          "Desplazamiento e informes que haya que añadir.",
+        ],
+      },
     ],
     guias: ["errores-validacion-gml-catastro-ivga", "diferencia-metros-escritura-catastro-registro"],
-    updatedAt: "2027-01-01",
+    updatedAt: "2027-01-02",
     fuentes: [
       { nombre: "Ley Hipotecaria, artículos 9, 10 y 199", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
       { nombre: "Resolución conjunta de 26 de octubre de 2015, requisitos de la representación gráfica alternativa", href: "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-11655" },
@@ -395,6 +427,11 @@ export const SERVICIOS: readonly Servicio[] = [
         question: "Ya tengo un GML y lo han rechazado. ¿Pueden revisarlo?",
         answer:
           "Sí. Envíenos el archivo y el informe o los errores que muestra la Sede. Comprobamos si es un defecto del dibujo, que se corrige pronto, o una diferencia real con las parcelas vecinas.",
+      },
+      {
+        question: "¿Cuándo es obligatorio el GML?",
+        answer:
+          "Cuando hay que inscribir una operación que cambia el terreno, como una segregación, una división o una agrupación, y la certificación catastral no sirve por sí sola. Para inscribir una finca por primera vez se exige, como regla general, que la certificación catastral coincida con ella. En una compraventa o una herencia sin cambios en la finca no suele ser obligatorio.",
       },
     ],
     relacionados: ["representacion-grafica-alternativa", "informe-catastral-ubicacion-construcciones", "plano-georreferenciado"],
@@ -482,9 +519,18 @@ export const SERVICIOS: readonly Servicio[] = [
           "Creer que el informe da de alta la construcción en Catastro. La declaración catastral es un trámite distinto.",
         ],
       },
+      {
+        titulo: "De qué depende el precio",
+        lista: [
+          "Número y forma de las construcciones.",
+          "Necesidad de medir también los linderos.",
+          "Desplazamiento y accesos.",
+          "Certificados que pida la notaría, como el de antigüedad.",
+        ],
+      },
     ],
     guias: ["declarar-obra-nueva-piscina-nave-catastro-icuc"],
-    updatedAt: "2027-01-01",
+    updatedAt: "2027-01-02",
     fuentes: [
       { nombre: "Ley Hipotecaria, artículo 202", href: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" },
       { nombre: "Texto refundido de la Ley de Suelo y Rehabilitación Urbana, artículo 28", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723" },
@@ -510,6 +556,11 @@ export const SERVICIOS: readonly Servicio[] = [
         question: "¿Hace falta ir a la finca?",
         answer:
           "Sí, salvo que exista una medición fiable y reciente. La posición de la construcción respecto a los linderos no puede deducirse con seguridad de una fotografía aérea.",
+      },
+      {
+        question: "¿Cuánto tarda el informe?",
+        answer:
+          "El informe se obtiene en la Sede del Catastro una vez preparado el archivo. Lo que marca el plazo es la medición previa y, si aparece una diferencia en el lindero, el estudio de su causa.",
       },
     ],
     relacionados: ["gml-parcela-catastral", "certificado-de-superficie", "declaracion-catastral"],
@@ -587,9 +638,27 @@ export const SERVICIOS: readonly Servicio[] = [
           "Dar por hecho que el Registro de la Propiedad se actualiza a la vez. Es un trámite distinto.",
         ],
       },
+      {
+        titulo: "Cómo trabajamos",
+        lista: [
+          "Comparamos la ficha catastral con los títulos y con el recibo.",
+          "Medimos el inmueble y hacemos las fotografías.",
+          "Redactamos el informe, con planos y, si cambia la parcela, el archivo GML.",
+          "Presentamos el expediente y revisamos las notificaciones hasta la resolución.",
+        ],
+      },
+      {
+        titulo: "De qué depende el precio",
+        lista: [
+          "Tipo de error: un dato de la ficha o la forma de la parcela.",
+          "Superficie y número de construcciones que haya que medir.",
+          "Número de colindantes afectados.",
+          "Desplazamiento y necesidad de validación gráfica.",
+        ],
+      },
     ],
     guias: ["catastro-mas-metros-reales-bajar-ibi", "vecino-mueve-linde-catastro-olivar-finca"],
-    updatedAt: "2027-01-01",
+    updatedAt: "2027-01-02",
     fuentes: [
       { nombre: "Texto refundido de la Ley del Catastro Inmobiliario, artículos 13, 16 y 18", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4163" },
       { nombre: "Ley General Tributaria, artículo 66", href: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186" },
@@ -615,6 +684,11 @@ export const SERVICIOS: readonly Servicio[] = [
         question: "¿Qué hago si no estoy de acuerdo con la resolución?",
         answer:
           "La notificación indica los recursos disponibles y su plazo. Conviene enviárnosla en cuanto la reciba, porque los plazos se cuentan desde esa fecha.",
+      },
+      {
+        question: "¿Es obligatorio corregir un error de Catastro?",
+        answer:
+          "Los titulares deben declarar las alteraciones de sus inmuebles y colaborar con Catastro. Si el error no procede de un cambio suyo, corregirlo evita que siga afectando al IBI y a trámites posteriores.",
       },
     ],
     relacionados: ["revision-valor-catastral-ibi", "declaracion-catastral", "certificado-de-superficie"],

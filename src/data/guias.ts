@@ -1,3 +1,5 @@
+import { GUIAS_NOTIFICACIONES } from "./guias-notificaciones";
+
 export interface GuiaPaso {
   titulo: string;
   detalle: string;
@@ -25,9 +27,16 @@ export interface Guia {
   serviciosRelacionados: string[];
   guiasRelacionadas: string[];
   faqs: { question: string; answer: string }[];
+  /** Tabla resumen, situada tras la introducción. */
+  tabla?: { titulo: string; cabeceras: string[]; filas: string[][] };
+  /** Apartados de desarrollo, situados tras el procedimiento. */
+  secciones?: { titulo: string; parrafos?: string[]; lista?: string[] }[];
+  /** Normativa oficial consultada. */
+  fuentes?: { nombre: string; href: string }[];
 }
 
 export const GUIAS: readonly Guia[] = [
+  ...GUIAS_NOTIFICACIONES,
   {
     slug: "catastro-mas-metros-reales-bajar-ibi",
     nombreCorto: "Catastro me atribuye más metros",

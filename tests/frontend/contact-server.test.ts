@@ -11,6 +11,7 @@ import {
   isHoneypotFilled,
   leadMagnetRequestSchema,
   rateLimitHeaders,
+  readContactRequest,
   readLimitedJson,
 } from "../../src/lib/contact-server";
 
@@ -221,4 +222,36 @@ test("controla el tamaño real, el tipo y el origen de la solicitud", async () =
   await assert.rejects(readLimitedJson(request("á".repeat(10000))), { status: 413 });
   await assert.rejects(readLimitedJson(request("{}", "text/plain")), { status: 415 });
   await assert.rejects(readLimitedJson(request("{}", "application/json", "cross-site")), { status: 403 });
+});
+
+describe("adjuntos del formulario", () => {
+  const PDF = "%PDF-1.7 prueba";
+  const send = (files: [string, string | Uint8Array][], datos = '{"name":"Laura"}') => {
+    const form = new FormData();
+    form.append("datos", datos);
+    for (const [name, content] of files) form.append("adjuntos", new File([content as BlobPart], name));
+    return readContactRequest(new Request("https://example.test/api/contact", { method: "POST", body: form }));
+  };
+
+  test("entrega los datos y los archivos con un nombre seguro", async () => {
+    const { body, adjuntos } = await send([["../reci<b>o.html", PDF]]);
+    assert.deepEqual(body, { name: "Laura" });
+    assert.equal(adjuntos[0].filename.endsWith(".pdf"), true);
+    assert.doesNotMatch(adjuntos[0].filename, /[\/<>]|\.\./);
+    assert.equal(adjuntos[0].contentType, "application/pdf");
+    assert.equal(adjuntos[0].content.toString(), PDF);
+  });
+
+  test("rechaza formatos disfrazados, más de tres archivos y envíos demasiado grandes", async () => {
+    await assert.rejects(send([["virus.pdf", "MZ ejecutable"]]), { status: 415 });
+    await assert.rejects(send(Array.from({ length: 4 }, () => ["a.pdf", PDF] as [string, string])), { status: 400 });
+    await assert.rejects(send([["a.pdf", new Uint8Array(4.5 * 1024 * 1024)]]), { status: 413 });
+  });
+
+  test("sigue aceptando el envío JSON sin adjuntos", async () => {
+    const request = new Request("https://example.test/api/contact", {
+      method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+    });
+    assert.deepEqual(await readContactRequest(request), { body: {}, adjuntos: [] });
+  });
 });

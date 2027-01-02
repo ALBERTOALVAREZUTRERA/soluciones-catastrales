@@ -7,7 +7,7 @@ import {
   getMailAddresses,
   isHoneypotFilled,
   rateLimitHeaders,
-  readLimitedJson,
+  readContactRequest,
 } from "@/lib/contact-server";
 import {
   apiError,
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const rawBody = await readLimitedJson(req);
+    const { body: rawBody, adjuntos } = await readContactRequest(req);
     if (isHoneypotFilled(rawBody)) {
       return apiJson({ success: true }, requestId, { headers: quotaHeaders });
     }
@@ -72,6 +72,7 @@ export async function POST(req: Request) {
     const safeMunicipality = escapeHtml(municipality || "No indicado");
     const safeRef = escapeHtml(ref || "No especificada");
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
+    const nombresAdjuntos = adjuntos.map(({ filename }) => filename).join(", ") || "Ninguno";
     const subjectType = type.replace(/[\r\n]/g, " ");
     const subjectName = name.replace(/[\r\n]/g, " ");
 
@@ -80,6 +81,7 @@ export async function POST(req: Request) {
       to: recipient,
       ...(email ? { replyTo: email } : {}),
       subject: `NUEVO EXPEDIENTE WEB: ${subjectType.toUpperCase()} - ${subjectName}`,
+      attachments: adjuntos,
       text: [
         "Has recibido un nuevo contacto desde la web:",
         "",
@@ -89,6 +91,7 @@ export async function POST(req: Request) {
         `Tipo de trámite: ${type}`,
         `Municipio: ${municipality || "No indicado"}`,
         `Referencia catastral: ${ref || "No especificada"}`,
+        `Archivos adjuntos: ${nombresAdjuntos}`,
         "",
         "Mensaje:",
         message,
@@ -101,6 +104,7 @@ export async function POST(req: Request) {
         <p><strong>Tipo de trámite:</strong> ${safeType}</p>
         <p><strong>Municipio:</strong> ${safeMunicipality}</p>
         <p><strong>Referencia catastral:</strong> ${safeRef}</p>
+        <p><strong>Archivos adjuntos:</strong> ${escapeHtml(nombresAdjuntos)}</p>
         <hr />
         <h3>Mensaje / descripción del caso:</h3>
         <p>${safeMessage}</p>

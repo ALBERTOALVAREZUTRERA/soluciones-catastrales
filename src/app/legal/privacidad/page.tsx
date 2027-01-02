@@ -12,7 +12,7 @@ export default function Privacidad() {
         <main id="contenido-principal" tabIndex={-1} className="max-w-4xl mx-auto px-6 py-20 font-sans text-slate-800">
             <h1 className="text-3xl font-bold mb-8 border-b pb-4 text-primary">Política de Privacidad</h1>
 
-            <p className="mb-6 italic">Última actualización: Febrero 2026</p>
+            <p className="mb-6 italic">Última actualización: Enero de 2027.</p>
 
             <section className="mb-8">
                 <h2 className="text-xl font-bold mb-4">1. Responsable del Tratamiento</h2>
@@ -26,6 +26,7 @@ export default function Privacidad() {
                 <p className="mb-4">Tratamos los datos que nos facilita con las siguientes finalidades:</p>
                 <ul className="list-disc pl-6 space-y-2">
                     <li>Atender sus consultas enviadas a través del formulario de contacto o herramientas de la web.</li>
+                    <li>Estudiar los documentos que decida adjuntar a su consulta, como un recibo del IBI, una notificación, una nota simple o un plano. Llegan por correo electrónico al responsable y no se publican.</li>
                     <li>Gestionar la relación profesional derivada de las solicitudes de informes técnicos y GML.</li>
                     <li>Envío de información sobre nuestros servicios si así lo ha consentido expresamente.</li>
                 </ul>

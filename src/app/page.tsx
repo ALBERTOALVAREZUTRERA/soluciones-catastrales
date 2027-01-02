@@ -4,6 +4,7 @@ import { ProblemsSection } from "@/components/problems-section";
 import { AboutSection } from "@/components/about-section";
 import { ToolsSection } from "@/components/tools-section";
 import { CasesSection } from "@/components/cases-section";
+import { ExamplesSection } from "@/components/examples-section";
 import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { ProcessPortal } from "@/components/process-portal";
 import { GuidesFaqSection } from "@/components/guides-faq-section";
@@ -19,6 +20,7 @@ export default function Home() {
       <AboutSection />
       <ToolsSection />
       <CasesSection />
+      <ExamplesSection />
       <GoogleReviewsSection />
       <ProcessPortal />
       <GuidesFaqSection />

@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { JsonLd } from "@/components/json-ld";
 import { whatsappUrl } from "@/components/shared/whatsapp-fallback";
+import { getLocalidad } from "@/data/localidades";
 import {
   JAEN_MUNICIPAL_IBI_TAX_YEAR,
   JAEN_MUNICIPAL_IBI_VERIFIED_ON,
@@ -222,6 +223,11 @@ export default async function IbiMunicipioPage({ params }: Props) {
           Topografía y Catastro en {item.name}
         </h2>
         <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+          {getLocalidad(item.slug) && (
+            <li>
+              <Link href={`/topografo-catastro/${item.slug}`} className="font-semibold underline">Servicios de topografía y Catastro en {item.name}</Link>.
+            </li>
+          )}
           <li>
             <Link href="/herramientas/calculadora" className="underline">Calculadora de valor catastral urbano</Link> y{" "}
             <Link href="/herramientas/calculadora-rustica" className="underline">calculadora rústica</Link> para estimar su caso.

@@ -62,7 +62,7 @@ export default function GuiasIndexPage() {
             Ingeniería catastral y registral
           </span>
           <h1 className="mt-4 font-headline text-3xl font-bold text-primary md:text-5xl">
-            Guías prácticas de Catastro, linderos, archivos GML e IBI
+            Guías prácticas de Catastro, linderos, archivos GML e IBI.
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-700">
             Respuestas técnicas directas a los problemas más habituales de propietarios, herederos, compradores y profesionales ante la Gerencia del Catastro, notarías y Registros de la Propiedad en Jaén y Andalucía.
@@ -80,7 +80,7 @@ export default function GuiasIndexPage() {
               </p>
               <h2 className="mt-2 font-headline text-xl font-bold text-primary">
                 <Link href={`/guias/${guia.slug}`} className="hover:text-accent">
-                  {guia.title}
+                  {guia.title}{/[.?!]$/.test(guia.title) ? "" : "."}
                 </Link>
               </h2>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
@@ -103,7 +103,7 @@ export default function GuiasIndexPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-8">
             <h2 className="flex items-center gap-2 font-headline text-2xl font-bold text-primary">
               <Calculator className="h-6 w-6 text-accent" aria-hidden="true" />
-              Compruebe primero su inmueble gratis
+              Compruebe primero su inmueble gratis.
             </h2>
             <p className="mt-3 text-slate-700 leading-relaxed">
               Antes de iniciar un expediente puede revisar los datos de su parcela en nuestras herramientas gratuitas de valoración catastral, visor oficial y conversión a GML INSPIRE.

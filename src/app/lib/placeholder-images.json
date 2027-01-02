@@ -2,61 +2,61 @@
   "placeholderImages": [
     {
       "id": "visor-catastral",
-      "description": "Captura del visor de la web con parcelario catastral sobre ortofotografía de olivar",
+      "description": "Captura del visor de la web: parcelas de Catastro dibujadas sobre una ortofotografía de olivar.",
       "imageUrl": "/servicios/visor_catastral.webp",
       "imageHint": "cadastral viewer"
     },
     {
       "id": "hero-bg",
-      "description": "Ortofotografía aérea con superposición de parcelas catastrales",
+      "description": "Técnico con estación total en una parcela de campo.",
       "imageUrl": "/servicios/hero_servicios.webp",
       "imageHint": "cadastral map"
     },
     {
       "id": "gml-parcela",
-      "description": "Salida gráfica técnica de parcela catastral con delimitación de linderos ETRS89",
+      "description": "Pantalla con una parcela delimitada sobre ortofotografía y su archivo GML.",
       "imageUrl": "/servicios/gml_v4_real.webp",
       "imageHint": "cadastral parcel"
     },
     {
       "id": "gml-edificio",
-      "description": "Informe Catastral de Ubicación de las Construcciones (ICUC) mostrando la huella georreferenciada",
+      "description": "Sede del Catastro con las construcciones de una parcela situadas en el plano para el informe ICUC.",
       "imageUrl": "/servicios/gml_edificio_real.webp",
       "imageHint": "cadastre footprint"
     },
     {
       "id": "titularidad",
-      "description": "Documentación oficial de cambio de titularidad catastral",
+      "description": "Plano catastral y documentos del Registro de la Propiedad sobre una mesa.",
       "imageUrl": "/servicios/img_extra_2.webp",
       "imageHint": "property documents"
     },
     {
       "id": "revision-ibi",
-      "description": "Análisis técnico de valores catastrales y recibos de IBI",
+      "description": "Notificación de valor catastral, recibo del IBI y calculadora.",
       "imageUrl": "/servicios/topografia_real.webp",
       "imageHint": "tax audit"
     },
     {
       "id": "ivga",
-      "description": "Informe de Validación Gráfica Alternativa con resultado Positivo",
+      "description": "Informe de validación gráfica frente a parcelario catastral con resultado positivo.",
       "imageUrl": "/servicios/ivga_real.webp",
       "imageHint": "validation report"
     },
     {
       "id": "segregacion",
-      "description": "Plano técnico de segregación y división de fincas",
+      "description": "Finca de olivar dividida en dos porciones sobre ortofotografía.",
       "imageUrl": "/servicios/segregacion_real.webp",
       "imageHint": "land division"
     },
     {
       "id": "pericial",
-      "description": "Informe pericial de ingeniería visado",
+      "description": "Documentos del Registro, plano de la parcela y pantalla con su delimitación.",
       "imageUrl": "/servicios/validacion_real.webp",
       "imageHint": "engineer report"
     },
     {
       "id": "levantamiento-topografico",
-      "description": "Levantamiento topográfico de precisión con GPS y estación total",
+      "description": "Técnico con estación total durante un levantamiento topográfico en el campo.",
       "imageUrl": "/servicios/hero_servicios.webp",
       "imageHint": "land surveying gps"
     }
